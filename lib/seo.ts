@@ -130,6 +130,7 @@ export function topicMetadata(slug: string): Metadata {
  */
 const SORU_TIPLERI_SHORT_TITLE: Record<string, string> = {
   "birinci-derece-problemler-9": "Denklem ve Eşitsizlik Problemleri Soru Tipleri (9. Sınıf)",
+  "dik-ucgen-trigonometri-10": "Dik Üçgende Trigonometri Soru Tipleri (10. Sınıf)",
 };
 
 export function soruTipleriMetadata(slug: string): Metadata {
@@ -150,7 +151,7 @@ export function soruTipleriMetadata(slug: string): Metadata {
   const title: Metadata["title"] =
     tm.kind !== "grade"
       ? `${topic.title} — Soru Tipleri ve Tuzaklar`
-      : gradeTitle ?? (shortTitle ? { absolute: shortTitle } : `${topic.title} Soru Tipleri (${tm.label})`);
+      : gradeTitle ?? (shortTitle ? (shortTitle.length <= room ? shortTitle : { absolute: shortTitle }) : `${topic.title} Soru Tipleri (${tm.label})`);
   const titleText = typeof title === "string" ? title : shortTitle!;
   const description =
     tm.kind === "grade"
