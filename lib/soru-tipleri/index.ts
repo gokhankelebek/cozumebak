@@ -83,6 +83,10 @@ import gercekSayilar from "./gercek-sayilar";
 import usluIfadeler9 from "./uslu-ifadeler-9";
 import kokluIfadeler9 from "./koklu-ifadeler-9";
 import kumelerdeTemelKavramlar from "./kumelerde-temel-kavramlar";
+import dikUcgenTrigonometri10 from "./dik-ucgen-trigonometri-10";
+import ucgendeYardimciElemanlar10 from "./ucgende-yardimci-elemanlar-10";
+import ucgendeAlan10 from "./ucgende-alan-10";
+import sinusKosinusTeoremi10 from "./sinus-kosinus-teoremi-10";
 
 // Curriculum order (limit → türev), matching the AYT ünite flow.
 const KB: Record<string, TopicSoruTipleri> = {
@@ -168,6 +172,11 @@ const KB: Record<string, TopicSoruTipleri> = {
   [dogrusalFonksiyonlar9.slug]: dogrusalFonksiyonlar9,
   [mutlakDegerFonksiyonlari9.slug]: mutlakDegerFonksiyonlari9,
   [birinciDereceProblemler9.slug]: birinciDereceProblemler9,
+  // 10. sınıf (Maarif) — 2026-11-28. Aynı yaklaşım: programın öğrenme çıktıları.
+  [dikUcgenTrigonometri10.slug]: dikUcgenTrigonometri10,
+  [ucgendeYardimciElemanlar10.slug]: ucgendeYardimciElemanlar10,
+  [ucgendeAlan10.slug]: ucgendeAlan10,
+  [sinusKosinusTeoremi10.slug]: sinusKosinusTeoremi10,
 };
 
 export function getSoruTipleri(slug: string): TopicSoruTipleri | undefined {

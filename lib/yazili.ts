@@ -194,7 +194,7 @@ export const YAZILILAR: YaziliGrade[] = [
       { soru: "1. yazılı ne zaman yapılacak?", cevap: "Okul düzeyinde ortak sınav olduğu için tarihini okul belirler; genelde kasımın ilk yarısında yapılır ve en az bir hafta önceden duyurulur." },
       { soru: "Sınav test mi, klasik mi olacak?", cevap: "Çoğu okul yazılısı açık uçlu (klasik) ve çözüm adımlarının puanlandığı sorulardan oluşur; bazı okullar karma yapar. Geometride her adımı ve çizimi göstermeyi alışkanlık hâline getir." },
     ],
-    soruTipleri: ["dik-ucgen-pisagor", "ucgenler-tyt"],
+    soruTipleri: ["dik-ucgen-trigonometri-10", "ucgende-yardimci-elemanlar-10", "ucgende-alan-10", "sinus-kosinus-teoremi-10"],
   },
   // ── 11. Sınıf ──────────────────────────────────────────────────────────────
   {
@@ -392,6 +392,7 @@ YAZILILAR.push(
       { soru: "Kaç soru sorulacak?", cevap: "MEB'in konu–soru dağılım tablolarına göre senaryoya bağlı olarak 7 ile 11 arasında açık uçlu soru. Hangi senaryonun kullanılacağını okulunun matematik zümresi belirler." },
       { soru: "Üçgen konuları yine çıkar mı?", cevap: "Evet. İkinci yazılının tablosunda üçgen kazanımları da yer alıyor; yalnızca soru ağırlığı senaryoya göre değişiyor." },
     ],
+    soruTipleri: ["dik-ucgen-trigonometri-10", "ucgende-yardimci-elemanlar-10", "ucgende-alan-10", "sinus-kosinus-teoremi-10"],
   },
   // ── 11. Sınıf ──────────────────────────────────────────────────────────────
   {
