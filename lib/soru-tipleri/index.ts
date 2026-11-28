@@ -80,6 +80,9 @@ import dogrusalFonksiyonlar9 from "./dogrusal-fonksiyonlar-9";
 import mutlakDegerFonksiyonlari9 from "./mutlak-deger-fonksiyonlari-9";
 import birinciDereceProblemler9 from "./birinci-derece-problemler-9";
 import gercekSayilar from "./gercek-sayilar";
+import usluIfadeler9 from "./uslu-ifadeler-9";
+import kokluIfadeler9 from "./koklu-ifadeler-9";
+import kumelerdeTemelKavramlar from "./kumelerde-temel-kavramlar";
 
 // Curriculum order (limit → türev), matching the AYT ünite flow.
 const KB: Record<string, TopicSoruTipleri> = {
@@ -158,7 +161,10 @@ const KB: Record<string, TopicSoruTipleri> = {
   [katiCisimlerTyt.slug]: katiCisimlerTyt,
   // 9. sınıf (Maarif) — 2026-11-27. Okul yazılıları ve ülke geneli ortak sınav
   // için; arketipler ÖSYM kataloğundan değil, programın öğrenme çıktılarından.
+  [kumelerdeTemelKavramlar.slug]: kumelerdeTemelKavramlar,
   [gercekSayilar.slug]: gercekSayilar,
+  [usluIfadeler9.slug]: usluIfadeler9,
+  [kokluIfadeler9.slug]: kokluIfadeler9,
   [dogrusalFonksiyonlar9.slug]: dogrusalFonksiyonlar9,
   [mutlakDegerFonksiyonlari9.slug]: mutlakDegerFonksiyonlari9,
   [birinciDereceProblemler9.slug]: birinciDereceProblemler9,

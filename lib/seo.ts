@@ -128,6 +128,10 @@ export function topicMetadata(slug: string): Metadata {
  * Metadata for a /soru-tipleri/<slug> page. Targets the high-intent
  * "<konu> soru tipleri / tuzaklar" query family, which the lesson pages don't.
  */
+const SORU_TIPLERI_SHORT_TITLE: Record<string, string> = {
+  "birinci-derece-problemler-9": "Denklem ve Eşitsizlik Problemleri Soru Tipleri (9. Sınıf)",
+};
+
 export function soruTipleriMetadata(slug: string): Metadata {
   const topic = getTopic(slug);
   if (!topic) {
@@ -135,19 +139,25 @@ export function soruTipleriMetadata(slug: string): Metadata {
   }
   const tm = trackMeta(topic.track);
   const unit = getUnit(topic.unit);
-  const title =
-    tm.kind === "grade"
-      ? [
-          `${topic.title} Soru Tipleri ve Çözümleri (${tm.label})`,
-          `${topic.title} Soru Tipleri (${tm.label})`,
-        ].find((c, i, a) => c.length <= TITLE_MAX - ` | ${SITE_NAME}`.length || i === a.length - 1)!
-      : `${topic.title} — Soru Tipleri ve Tuzaklar`;
+  const room = TITLE_MAX - ` | ${SITE_NAME}`.length;
+  const gradeTitle = [
+    `${topic.title} Soru Tipleri ve Çözümleri (${tm.label})`,
+    `${topic.title} Soru Tipleri (${tm.label})`,
+  ].find((c) => c.length <= room);
+  // A long topic name fits in neither form: use a short hand-written title
+  // and drop the site-name suffix so the whole thing stays under TITLE_MAX.
+  const shortTitle = SORU_TIPLERI_SHORT_TITLE[slug];
+  const title: Metadata["title"] =
+    tm.kind !== "grade"
+      ? `${topic.title} — Soru Tipleri ve Tuzaklar`
+      : gradeTitle ?? (shortTitle ? { absolute: shortTitle } : `${topic.title} Soru Tipleri (${tm.label})`);
+  const titleText = typeof title === "string" ? title : shortTitle!;
   const description =
     tm.kind === "grade"
       ? `${topic.title} konusunda yazılıda çıkan soru tipleri, adım adım çözüm yöntemleri ve sık yapılan hatalar. ${tm.label} matematik${unit ? " · " + unit.title : ""}.`
       : `${topic.title} konusunda ÖSYM'nin sorduğu soru tipleri, adım adım çözüm yöntemleri ve öğrencilerin düştüğü tuzaklar. ${tm.label}${unit ? " · " + unit.title : ""}.`;
   const url = `/soru-tipleri/${slug}`;
-  const ogImage = { url: `/api/og?slug=${slug}`, width: 1200, height: 630, alt: title };
+  const ogImage = { url: `/api/og?slug=${slug}`, width: 1200, height: 630, alt: titleText };
 
   return {
     title,
@@ -162,14 +172,14 @@ export function soruTipleriMetadata(slug: string): Metadata {
     alternates: { canonical: url },
     openGraph: {
       type: "article",
-      title,
+      title: titleText,
       description,
       url,
       siteName: SITE_NAME,
       locale: "tr_TR",
       images: [ogImage],
     },
-    twitter: { card: "summary_large_image", title, description, images: [ogImage.url] },
+    twitter: { card: "summary_large_image", title: titleText, description, images: [ogImage.url] },
   };
 }
 
