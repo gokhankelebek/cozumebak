@@ -132,6 +132,7 @@ const SORU_TIPLERI_SHORT_TITLE: Record<string, string> = {
   "birinci-derece-problemler-9": "Denklem ve Eşitsizlik Problemleri Soru Tipleri (9. Sınıf)",
   "dik-ucgen-trigonometri-10": "Dik Üçgende Trigonometri Soru Tipleri (10. Sınıf)",
   "karesel-fonksiyonlar-10": "Parabol ve Karesel Fonksiyon Soru Tipleri (10. Sınıf)",
+  "toplam-fark-formulleri": "Toplam-Fark Formülleri Soru Tipleri (11. Sınıf)",
 };
 
 export function soruTipleriMetadata(slug: string): Metadata {

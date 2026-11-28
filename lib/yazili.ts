@@ -435,7 +435,7 @@ YAZILILAR.push(
       { soru: "Kaç soru sorulacak?", cevap: "Senaryoya göre 6 ile 10 arasında açık uçlu soru. Çokgenlerle ilgili kazanımlar bütün senaryolarda yer alıyor." },
       { soru: "11. sınıfın ülke geneli ortak matematik sınavı var mı?", cevap: "Hayır. 2026-2027'de 11. sınıfın bütün matematik yazılıları okul düzeyindedir." },
     ],
-    soruTipleri: ["dortgenler-tyt"],
+    soruTipleri: ["dortgenler-tyt", "yonlu-acilar", "trigonometrik-fonksiyonlar"],
   },
   // ── 12. Sınıf ──────────────────────────────────────────────────────────────
   {

@@ -91,6 +91,10 @@ import asalCarpanlarBolenler10 from "./asal-carpanlar-bolenler-10";
 import ebobEkok10 from "./ebob-ekok-10";
 import bolunebilmeKurallari10 from "./bolunebilme-kurallari-10";
 import kareselFonksiyonlar10 from "./karesel-fonksiyonlar-10";
+import yonluAcilar from "./yonlu-acilar";
+import trigonometrikFonksiyonlar from "./trigonometrik-fonksiyonlar";
+import toplamFarkFormulleri from "./toplam-fark-formulleri";
+import trigonometrikDenklemler from "./trigonometrik-denklemler";
 
 // Curriculum order (limit → türev), matching the AYT ünite flow.
 const KB: Record<string, TopicSoruTipleri> = {
@@ -185,6 +189,11 @@ const KB: Record<string, TopicSoruTipleri> = {
   [ebobEkok10.slug]: ebobEkok10,
   [bolunebilmeKurallari10.slug]: bolunebilmeKurallari10,
   [kareselFonksiyonlar10.slug]: kareselFonksiyonlar10,
+  // 11. sınıf (Maarif) — 2026-11-28
+  [yonluAcilar.slug]: yonluAcilar,
+  [trigonometrikFonksiyonlar.slug]: trigonometrikFonksiyonlar,
+  [toplamFarkFormulleri.slug]: toplamFarkFormulleri,
+  [trigonometrikDenklemler.slug]: trigonometrikDenklemler,
 };
 
 export function getSoruTipleri(slug: string): TopicSoruTipleri | undefined {
