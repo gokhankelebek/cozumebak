@@ -87,6 +87,10 @@ import dikUcgenTrigonometri10 from "./dik-ucgen-trigonometri-10";
 import ucgendeYardimciElemanlar10 from "./ucgende-yardimci-elemanlar-10";
 import ucgendeAlan10 from "./ucgende-alan-10";
 import sinusKosinusTeoremi10 from "./sinus-kosinus-teoremi-10";
+import asalCarpanlarBolenler10 from "./asal-carpanlar-bolenler-10";
+import ebobEkok10 from "./ebob-ekok-10";
+import bolunebilmeKurallari10 from "./bolunebilme-kurallari-10";
+import kareselFonksiyonlar10 from "./karesel-fonksiyonlar-10";
 
 // Curriculum order (limit → türev), matching the AYT ünite flow.
 const KB: Record<string, TopicSoruTipleri> = {
@@ -177,6 +181,10 @@ const KB: Record<string, TopicSoruTipleri> = {
   [ucgendeYardimciElemanlar10.slug]: ucgendeYardimciElemanlar10,
   [ucgendeAlan10.slug]: ucgendeAlan10,
   [sinusKosinusTeoremi10.slug]: sinusKosinusTeoremi10,
+  [asalCarpanlarBolenler10.slug]: asalCarpanlarBolenler10,
+  [ebobEkok10.slug]: ebobEkok10,
+  [bolunebilmeKurallari10.slug]: bolunebilmeKurallari10,
+  [kareselFonksiyonlar10.slug]: kareselFonksiyonlar10,
 };
 
 export function getSoruTipleri(slug: string): TopicSoruTipleri | undefined {

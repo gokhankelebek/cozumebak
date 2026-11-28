@@ -392,7 +392,7 @@ YAZILILAR.push(
       { soru: "Kaç soru sorulacak?", cevap: "MEB'in konu–soru dağılım tablolarına göre senaryoya bağlı olarak 7 ile 11 arasında açık uçlu soru. Hangi senaryonun kullanılacağını okulunun matematik zümresi belirler." },
       { soru: "Üçgen konuları yine çıkar mı?", cevap: "Evet. İkinci yazılının tablosunda üçgen kazanımları da yer alıyor; yalnızca soru ağırlığı senaryoya göre değişiyor." },
     ],
-    soruTipleri: ["dik-ucgen-trigonometri-10", "ucgende-yardimci-elemanlar-10", "ucgende-alan-10", "sinus-kosinus-teoremi-10"],
+    soruTipleri: ["dik-ucgen-trigonometri-10", "ucgende-yardimci-elemanlar-10", "ucgende-alan-10", "sinus-kosinus-teoremi-10", "asal-carpanlar-bolenler-10", "ebob-ekok-10", "bolunebilme-kurallari-10", "karesel-fonksiyonlar-10"],
   },
   // ── 11. Sınıf ──────────────────────────────────────────────────────────────
   {
