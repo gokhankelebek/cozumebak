@@ -133,6 +133,9 @@ const SORU_TIPLERI_SHORT_TITLE: Record<string, string> = {
   "dik-ucgen-trigonometri-10": "Dik Üçgende Trigonometri Soru Tipleri (10. Sınıf)",
   "karesel-fonksiyonlar-10": "Parabol ve Karesel Fonksiyon Soru Tipleri (10. Sınıf)",
   "toplam-fark-formulleri": "Toplam-Fark Formülleri Soru Tipleri (11. Sınıf)",
+  "iki-nokta-arasi-uzaklik": "Uzaklık ve Doğru Denklemi Soru Tipleri (11. Sınıf)",
+  "cemberin-analitik-incelenmesi": "Çember Denklemi Soru Tipleri (11. Sınıf)",
+  "ikinci-derece-fonksiyonlar": "İkinci Dereceden Fonksiyon Soru Tipleri (11. Sınıf)",
 };
 
 export function soruTipleriMetadata(slug: string): Metadata {
