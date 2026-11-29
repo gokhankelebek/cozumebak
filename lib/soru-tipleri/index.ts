@@ -95,6 +95,10 @@ import yonluAcilar from "./yonlu-acilar";
 import trigonometrikFonksiyonlar from "./trigonometrik-fonksiyonlar";
 import toplamFarkFormulleri from "./toplam-fark-formulleri";
 import trigonometrikDenklemler from "./trigonometrik-denklemler";
+import ikiNoktaArasiUzaklik from "./iki-nokta-arasi-uzaklik";
+import cemberinAnalitikIncelenmesi from "./cemberin-analitik-incelenmesi";
+import ikinciDereceFonksiyonlar from "./ikinci-derece-fonksiyonlar";
+import fonksiyonlarinDonusumleri from "./fonksiyonlarin-donusumleri";
 
 // Curriculum order (limit → türev), matching the AYT ünite flow.
 const KB: Record<string, TopicSoruTipleri> = {
@@ -194,6 +198,10 @@ const KB: Record<string, TopicSoruTipleri> = {
   [trigonometrikFonksiyonlar.slug]: trigonometrikFonksiyonlar,
   [toplamFarkFormulleri.slug]: toplamFarkFormulleri,
   [trigonometrikDenklemler.slug]: trigonometrikDenklemler,
+  [ikiNoktaArasiUzaklik.slug]: ikiNoktaArasiUzaklik,
+  [cemberinAnalitikIncelenmesi.slug]: cemberinAnalitikIncelenmesi,
+  [ikinciDereceFonksiyonlar.slug]: ikinciDereceFonksiyonlar,
+  [fonksiyonlarinDonusumleri.slug]: fonksiyonlarinDonusumleri,
 };
 
 export function getSoruTipleri(slug: string): TopicSoruTipleri | undefined {
