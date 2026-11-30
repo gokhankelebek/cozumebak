@@ -47,6 +47,28 @@ const kb: TopicSoruTipleri = {
       ornek: { soru: "√48 + √27 − √75 işleminin sonucu kaçtır?", cevap: "4√3 + 3√3 − 5√3 = 2√3" },
     },
     {
+      id: "koklu-ifadeler-08-tam-kare-toplam-ic-kok",
+      ad: "Tam karelerin kökleri toplamının kökü (sonucu tam sayı yapma)",
+      aciklama:
+        "Dış kökün içinde tam kare sayıların kökleri toplanır: √(√4 + √9 + …). Sayılardan biri değiştirildiğinde (yerine 0 yazıldığında ya da silindiğinde) sonucun tam sayı olması istenir. İç kökler tek tek hesaplanır, toplam bulunur ve hangi terim çıkınca toplamın tam kare kaldığına bakılır.",
+      yontem: [
+        "İç kökleri hesapla ve topla (√4 + √9 + √16 + √25 + √36 = 2 + 3 + 4 + 5 + 6 = 20).",
+        "Yerine 0 yazılan sayının kökü 0 olur; toplamdan o sayının KÖKÜ çıkar, kendisi değil.",
+        "Toplamdan küçük tam kareleri yaz (16, 9, 4, …) ve aradaki farkı bul: 20 − 16 = 4.",
+        "Kökü bu farka eşit olan sayıyı seç (kökü 4 olan sayı 16'dır).",
+      ],
+      celdiriciler: [
+        { hata: "Toplamdan sayının kökünü değil kendisini çıkarmak (20 − 4 = 16)", uretir: "4" },
+        { hata: "√0 = 1 sanmak (20 − 5 + 1 = 16)", uretir: "25" },
+      ],
+      zorluk: "Kolay",
+      sikCikar: false,
+      ornek: {
+        soru: "√(√4 + √9 + √16 + √25 + √36) işlemindeki beş sayıdan hangisinin yerine 0 yazılırsa işlemin sonucu bir tam sayı olur? A) 4  B) 9  C) 16  D) 25  E) 36",
+        cevap: "Kökler 2, 3, 4, 5, 6; toplam 20. Tam kare kalması için 20 − 4 = 16 olmalı; kökü 4 olan sayı 16'dır. √16 yerine √0 = 0 gelir: √(2 + 3 + 5 + 6) = √16 = 4 ⇒ cevap C) 16",
+      },
+    },
+    {
       id: "koklu-ifadeler-03-kok-icine-alma-karsilastirma",
       ad: "Kök içine alma ve köklü büyüklük karşılaştırma (a√b = √(a²b))",
       aciklama:
