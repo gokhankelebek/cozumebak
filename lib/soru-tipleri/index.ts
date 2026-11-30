@@ -85,6 +85,11 @@ import tekDegiskenliVeri9 from "./tek-degiskenli-veri-9";
 import veriYorumlama9 from "./veri-yorumlama-9";
 import deneyeDayaliOlasilik9 from "./deneye-dayali-olasilik-9";
 import olasilikAkilYurutme9 from "./olasilik-akil-yurutme-9";
+import ucgendeAcilar from "./ucgende-acilar";
+import ucgendeKenarAciBagintilari from "./ucgende-kenar-aci-bagintilari";
+import geometrikDonusumler9 from "./geometrik-donusumler-9";
+import ucgendeEslikBenzerlik9 from "./ucgende-eslik-benzerlik-9";
+import talesOklidPisagor9 from "./tales-oklid-pisagor-9";
 import gercekSayilar from "./gercek-sayilar";
 import usluIfadeler9 from "./uslu-ifadeler-9";
 import kokluIfadeler9 from "./koklu-ifadeler-9";
@@ -216,6 +221,11 @@ const KB: Record<string, TopicSoruTipleri> = {
   [veriYorumlama9.slug]: veriYorumlama9,
   [deneyeDayaliOlasilik9.slug]: deneyeDayaliOlasilik9,
   [olasilikAkilYurutme9.slug]: olasilikAkilYurutme9,
+  [ucgendeAcilar.slug]: ucgendeAcilar,
+  [ucgendeKenarAciBagintilari.slug]: ucgendeKenarAciBagintilari,
+  [geometrikDonusumler9.slug]: geometrikDonusumler9,
+  [ucgendeEslikBenzerlik9.slug]: ucgendeEslikBenzerlik9,
+  [talesOklidPisagor9.slug]: talesOklidPisagor9,
   // 10. sınıf (Maarif) — 2026-11-28. Aynı yaklaşım: programın öğrenme çıktıları.
   [dikUcgenTrigonometri10.slug]: dikUcgenTrigonometri10,
   [ucgendeYardimciElemanlar10.slug]: ucgendeYardimciElemanlar10,
