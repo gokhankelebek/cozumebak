@@ -79,6 +79,12 @@ import integraldeAlan from "./integralde-alan";
 import dogrusalFonksiyonlar9 from "./dogrusal-fonksiyonlar-9";
 import mutlakDegerFonksiyonlari9 from "./mutlak-deger-fonksiyonlari-9";
 import birinciDereceProblemler9 from "./birinci-derece-problemler-9";
+import mantikOnermeler9 from "./mantik-onermeler-9";
+import algoritmikDusunme9 from "./algoritmik-dusunme-9";
+import tekDegiskenliVeri9 from "./tek-degiskenli-veri-9";
+import veriYorumlama9 from "./veri-yorumlama-9";
+import deneyeDayaliOlasilik9 from "./deneye-dayali-olasilik-9";
+import olasilikAkilYurutme9 from "./olasilik-akil-yurutme-9";
 import gercekSayilar from "./gercek-sayilar";
 import usluIfadeler9 from "./uslu-ifadeler-9";
 import kokluIfadeler9 from "./koklu-ifadeler-9";
@@ -204,6 +210,12 @@ const KB: Record<string, TopicSoruTipleri> = {
   [dogrusalFonksiyonlar9.slug]: dogrusalFonksiyonlar9,
   [mutlakDegerFonksiyonlari9.slug]: mutlakDegerFonksiyonlari9,
   [birinciDereceProblemler9.slug]: birinciDereceProblemler9,
+  [mantikOnermeler9.slug]: mantikOnermeler9,
+  [algoritmikDusunme9.slug]: algoritmikDusunme9,
+  [tekDegiskenliVeri9.slug]: tekDegiskenliVeri9,
+  [veriYorumlama9.slug]: veriYorumlama9,
+  [deneyeDayaliOlasilik9.slug]: deneyeDayaliOlasilik9,
+  [olasilikAkilYurutme9.slug]: olasilikAkilYurutme9,
   // 10. sınıf (Maarif) — 2026-11-28. Aynı yaklaşım: programın öğrenme çıktıları.
   [dikUcgenTrigonometri10.slug]: dikUcgenTrigonometri10,
   [ucgendeYardimciElemanlar10.slug]: ucgendeYardimciElemanlar10,

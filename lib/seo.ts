@@ -130,6 +130,12 @@ export function topicMetadata(slug: string): Metadata {
  */
 const SORU_TIPLERI_SHORT_TITLE: Record<string, string> = {
   "birinci-derece-problemler-9": "Denklem ve Eşitsizlik Problemleri Soru Tipleri (9. Sınıf)",
+  "mantik-onermeler-9": "Mantık ve Önermeler Soru Tipleri (9. Sınıf)",
+  "algoritmik-dusunme-9": "Algoritma ve Akış Şeması Soru Tipleri (9. Sınıf)",
+  "tek-degiskenli-veri-9": "Ortalama, Ortanca, Tepe Değer Soru Tipleri (9. Sınıf)",
+  "veri-yorumlama-9": "Grafik ve Veri Yorumlama Soru Tipleri (9. Sınıf)",
+  "deneye-dayali-olasilik-9": "Deneysel ve Teorik Olasılık Soru Tipleri (9. Sınıf)",
+  "olasilik-akil-yurutme-9": "Olasılıkta Akıl Yürütme Soru Tipleri (9. Sınıf)",
   "dik-ucgen-trigonometri-10": "Dik Üçgende Trigonometri Soru Tipleri (10. Sınıf)",
   "karesel-fonksiyonlar-10": "Parabol ve Karesel Fonksiyon Soru Tipleri (10. Sınıf)",
   "ikinci-derece-denklem-esitsizlik-10": "2. Derece Denklem–Eşitsizlik Soru Tipleri (10. Sınıf)",
