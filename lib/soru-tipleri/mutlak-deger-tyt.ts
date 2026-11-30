@@ -119,6 +119,29 @@ const kb: TopicSoruTipleri = {
       ornek: { soru: "x < 0 olduğuna göre |x − 3| + |x| ifadesinin eşiti nedir?", cevap: "x−3 < 0 ⇒ |x−3| = 3−x; |x| = −x ⇒ (3−x) + (−x) = 3 − 2x" },
     },
     {
+      id: "mutlak-deger-08-eksik-cizgi",
+      ad: "Eksik mutlak değer çizgisinin yerini bulma",
+      aciklama:
+        "Bir eşitlikte mutlak değerin sol çizgisi yazılmış, sağ çizgisi unutulmuştur; eşitliğin doğru olması için çizginin hangi sayıdan sonra gelmesi gerektiği sorulur. Çizginin yeri değiştikçe mutlak değerin içinde kalan toplam ve dışarıda kalan terimler değişir; her konum sırayla denenir.",
+      yontem: [
+        "Soldan başlayarak ara toplamları yaz (−4, −1, −7, −5, −13).",
+        "Her konum için: ara toplamın mutlak değerini al, dışarıda kalan terimleri işaretleriyle ekle.",
+        "Sonucu eşitliğin sağ tarafıyla karşılaştır; tutan konumu seç.",
+        "Dışarıda kalan terimlerin işareti değişmez; yalnızca çizgilerin içindeki toplam pozitife döner.",
+      ],
+      celdiriciler: [
+        { hata: "Çizgiyi en sona koyup tüm ifadenin mutlak değerini almak (sonuç 13 çıkar)", uretir: "8" },
+        { hata: "Yalnızca ilk sayıyı mutlak değere almak (sonuç −5 çıkar)", uretir: "4" },
+        { hata: "Dışarıda kalan terimleri de pozitif almak", uretir: "Hiçbir konumda tutmayan büyük bir toplam" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "|−4 + 3 − 6 + 2 − 8 = 1 eşitliğinde mutlak değerin sağ çizgisi yazılmamıştır. Eşitlik doğru olduğuna göre sağ çizgi hangi doğal sayının hemen sağında yer almalıdır? A) 4  B) 3  C) 6  D) 2  E) 8",
+        cevap: "Konumlar: 4'ten sonra 4 + 3 − 6 + 2 − 8 = −5; 3'ten sonra 1 − 6 + 2 − 8 = −11; 6'dan sonra |−7| + 2 − 8 = 1 ✓; 2'den sonra 5 − 8 = −3; 8'den sonra 13 ⇒ cevap C) 6",
+      },
+    },
+    {
       id: "mutlak-deger-07-kritik-nokta",
       ad: "Kritik nokta tablosuyla çok parçalı denklem",
       aciklama:

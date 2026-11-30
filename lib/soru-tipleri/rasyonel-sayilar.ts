@@ -78,6 +78,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "rasyonel-09-ondalik-esitleme",
+      ad: "Ondalık uzunlukları eşitleme (kesilen parçaların toplamı)",
+      aciklama:
+        "Ondalık gösterimle verilen birkaç uzunluk, en kısasına eşitlenecek biçimde kısaltılır ve kesilen parçaların toplamı istenir. İşlem ondalık çıkarma ve toplamadır; asıl karar hangi uzunluğa eşitleneceğidir: yalnızca kesme yapılabildiği için hedef en kısa olandır.",
+      yontem: [
+        "En kısa uzunluğu bul; ona dokunulmaz, diğerleri ona iner.",
+        "Her uzunluktan en kısayı çıkar (virgülleri alt alta getir).",
+        "Farkları topla.",
+        "Kısa yol: tüm uzunlukların toplamından, en kısanın adet katını çıkar.",
+      ],
+      celdiriciler: [
+        { hata: "En uzuna eşitlemek (kesmek yerine eklemek gibi düşünmek)", uretir: "4,8" },
+        { hata: "Ondalık toplamada eldeyi fazladan eklemek", uretir: "6,6" },
+        { hata: "Farklardan birini unutmak (iki parça toplamak)", uretir: "3,7" },
+      ],
+      zorluk: "Kolay",
+      sikCikar: false,
+      ornek: {
+        soru: "Bir marangoz dört çıtanın boyunu 24,6 cm, 23,5 cm, 26,1 cm ve 25,4 cm olarak ölçüyor. Boyları eşitlemek için üç çıtadan birer parça kesip atıyor. Kesilen parçaların uzunlukları toplamı kaç cm'dir? A) 3,7  B) 4,8  C) 5,6  D) 6,6  E) 7,6",
+        cevap: "En kısa 23,5 cm. Farklar: 24,6 − 23,5 = 1,1; 26,1 − 23,5 = 2,6; 25,4 − 23,5 = 1,9. Toplam 1,1 + 2,6 + 1,9 = 5,6 ⇒ cevap C (kontrol: 99,6 − 4 ⋅ 23,5 = 5,6)",
+      },
+    },
+    {
       id: "rasyonel-03-devirli-ondalik",
       ad: "Ondalık ↔ kesir çevirme (devirli ondalık dahil)",
       aciklama:

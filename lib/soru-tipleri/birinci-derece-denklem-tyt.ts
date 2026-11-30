@@ -81,6 +81,31 @@ const kb: TopicSoruTipleri = {
       ornek: { soru: "x ∈ [−1, 3] olduğuna göre 2x − 3 ifadesi hangi aralıktadır?", cevap: "−1 ≤ x ≤ 3 ⇒ −2 ≤ 2x ≤ 6 ⇒ −5 ≤ 2x−3 ≤ 3; aralık [−5, 3]" },
     },
     {
+      id: "birinci-derece-denklem-07-yanlis-islem-ayni-sonuc",
+      ad: "Yanlış işlemle aynı sonuç (iki koşuldan sayıları bulma)",
+      aciklama:
+        "İki sayı arasında yapılması gereken işlem yerine başka bir işlem yapılır ve sonuç yine doğru çıkar. Bu, iki sayı için iki denklem demektir: doğru işlem = verilen değer, yanlış işlem = aynı değer. Sayılar bulunduktan sonra ikinci bir işlem çifti (çarpma yerine toplama gibi) için fark sorulur.",
+      yontem: [
+        "İki koşulu yaz: A ÷ B = k ve A − B = k.",
+        "Birinciden A = k ⋅ B al, ikincide yerine koy: k ⋅ B − B = k ⇒ B = k ⁄ (k − 1).",
+        "A'yı bul; sayılar genellikle kesirli çıkar, bu normaldir.",
+        "İstenen iki işlemi ayrı ayrı hesapla ve farkını al.",
+      ],
+      celdiriciler: [
+        { hata: "Farkı almadan toplamı cevap diye vermek", uretir: "20⁄3" },
+        { hata: "Farkı almadan çarpımı cevap diye vermek", uretir: "64⁄9" },
+        { hata: "B'yi bulup orada durmak", uretir: "4⁄3" },
+        { hata: "A'yı bulup orada durmak", uretir: "16⁄3" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      kombinasyon: ["rasyonel-sayilar"],
+      ornek: {
+        soru: "A ve B gerçel sayılardır. A ÷ B işlemini yapması gereken Ece, bölme yerine çıkarma yapıyor ve yine doğru cevap olan 4'ü buluyor. Ece daha sonra A × B işlemi yerine toplama yapıyor. Ece'nin bulduğu sonuç doğru cevaptan ne kadar azdır? A) 4⁄9  B) 4⁄3  C) 16⁄3  D) 20⁄3  E) 64⁄9",
+        cevap: "A ⁄ B = 4 ve A − B = 4 ⇒ A = 4B, 3B = 4, B = 4⁄3, A = 16⁄3. A ⋅ B = 64⁄9, A + B = 20⁄3 = 60⁄9. Fark 64⁄9 − 60⁄9 = 4⁄9 ⇒ cevap A",
+      },
+    },
+    {
       id: "birinci-derece-denklem-05-cozum-kosulu",
       ad: "Çözümün olmaması / sonsuz olması (katsayı analizi)",
       aciklama:

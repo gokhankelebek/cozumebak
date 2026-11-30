@@ -182,6 +182,30 @@ const kb: TopicSoruTipleri = {
         cevap: "(p ∨ q)' = 1 ⇒ p' ∧ q' = 1 ⇒ Ali kırmızı DEĞİL ve Berk mavi DEĞİL. Can yeşil ⇒ Ali'ye kalan kırmızı veya mavi; kırmızı yasak ⇒ Ali MAVİ, Berk kırmızı (Berk mavi değil koşulu sağlanır)",
       },
     },
+    {
+      id: "mantik-tyt-08-dizilim-onermeleri",
+      ad: "Önermeler dizilim koşulu olunca (sıradaki yerleri bulma)",
+      aciklama:
+        "Yan yana dizilmiş kişi ya da nesneler için 'X ile Y arasında tam k kişi vardır' biçiminde önermeler verilir; bileşik önermenin doğruluk değeri bilinir ve dizilimle ilgili bir soru sorulur. Önce mantık adımıyla her önermenin değeri bulunur, sonra doğru olanlar konum koşuluna, yanlış olanlar yasağa çevrilir.",
+      yontem: [
+        "Bileşik önermeden her önermenin değerini çıkar: (p ∧ q) ⇒ r yanlışsa p ve q doğru, r yanlıştır.",
+        "Doğru önermeleri konum farkına çevir: arada tam 1 kişi varsa sıra numaraları 2 farklıdır.",
+        "En kısıtlı kişiyi yerleştir (iki koşulda birden geçen kişi).",
+        "Yanlış önermeyi yasak olarak uygula ve kalan yerleri doldur; dizilimin ayna görüntüsü aynı cevabı verir.",
+      ],
+      celdiriciler: [
+        { hata: "Yanlış olan r önermesini doğru gibi kullanmak", uretir: "N" },
+        { hata: "'Arasında tam 1 kişi var' ifadesini yan yana olmak diye okumak", uretir: "L" },
+        { hata: "Koşullu önermenin yanlışlığında öncülü de yanlış almak", uretir: "Tek dizilime inmeyen, belirsiz sonuç" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      kombinasyon: ["permutasyon-kombinasyon-tyt"],
+      ornek: {
+        soru: "K, L, M, N ve P adlı beş kişi yan yana dizilmiştir. p: \"K ile L arasında tam olarak 1 kişi vardır\", q: \"L ile M arasında tam olarak 1 kişi vardır\", r: \"M ile N yan yanadır\" önermeleri veriliyor. (p ∧ q) ⇒ r önermesi yanlış olduğuna göre M'nin hemen yanında kim durmaktadır? A) K  B) L  C) N  D) P  E) Belirlenemez",
+        cevap: "Koşullu yanlış ⇒ p ve q doğru, r yanlış. K ve M, L'den ikişer sıra uzakta ⇒ L ortada (3.), K ve M uçlarda. M uçta olduğundan tek komşusu vardır; r yanlış olduğu için bu kişi N değildir, L ve K da değildir ⇒ P. Dizilim: M P L N K (ya da tersi) ⇒ cevap D",
+      },
+    },
   ],
 };
 

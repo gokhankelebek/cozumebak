@@ -130,6 +130,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "kumeler-tyt-08-uyelikten-kume-eslestirme",
+      ad: "Üyelik ipuçlarından kümeleri eşleştirme",
+      aciklama:
+        "Elemanları açıkça yazılmış üç küme verilir, ama hangisinin A, hangisinin B, hangisinin C olduğu söylenmez. 'x ∈ B \\ A' ya da 'y ∉ A ∩ C' gibi iki üyelik bilgisiyle eşleştirme istenir. Her ipucu bir kümeyi eler; fark ve kesişim ifadelerinin anlamını doğru açmak yeterlidir.",
+      yontem: [
+        "x ∈ B \\ A ifadesini aç: x, B'de vardır ve A'da yoktur.",
+        "x'i içeren kümeleri işaretle; içermeyen tek küme varsa o A'dır.",
+        "y ∉ A ∩ C ifadesini aç: y, A ve C'nin ikisinde birden bulunamaz. A'da varsa C'de yoktur.",
+        "Kalan kümeyi kalan harfe ver ve iki ipucunu yeniden kontrol et.",
+      ],
+      celdiriciler: [
+        { hata: "B \\ A ifadesini A \\ B gibi okumak", uretir: "A ve B'nin yer değiştirdiği eşleştirme" },
+        { hata: "y ∉ A ∩ C ifadesini 'y ne A'da ne C'de' diye okumak", uretir: "Hiçbir eşleştirmenin uymadığı sonucu" },
+        { hata: "Yalnızca ilk ipucunu kullanıp B ile C'yi rastgele atamak", uretir: "III − I − II" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "I = {1, 3, 5}, II = {2, 3, 6, 7}, III = {5, 6, 7, 9} kümelerinden her biri A, B ve C kümelerinden farklı birini göstermektedir. 3 ∈ B \\ A ve 7 ∉ A ∩ C olduğu biliniyor. Buna göre A, B ve C kümeleri sırasıyla hangileridir?",
+        cevap: "3, I ve II'de var; A'da olmadığına göre A = III. 7, A = III'te var; A ∩ C'de olmadığına göre C'de yok ⇒ C = I. Kalan B = II (3 ∈ II ✓) ⇒ III − II − I",
+      },
+    },
+    {
       id: "kumeler-tyt-06-kartezyen-listeden-kume-kurma",
       ad: "Kartezyen çarpım listesinden kümeleri geri kurma",
       aciklama:
