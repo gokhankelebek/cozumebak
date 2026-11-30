@@ -136,6 +136,7 @@ const SORU_TIPLERI_SHORT_TITLE: Record<string, string> = {
   "veri-yorumlama-9": "Grafik ve Veri Yorumlama Soru Tipleri (9. Sınıf)",
   "deneye-dayali-olasilik-9": "Deneysel ve Teorik Olasılık Soru Tipleri (9. Sınıf)",
   "olasilik-akil-yurutme-9": "Olasılıkta Akıl Yürütme Soru Tipleri (9. Sınıf)",
+  "tales-oklid-pisagor-9": "Tales, Öklid ve Pisagor Soru Tipleri (9. Sınıf)",
   "dik-ucgen-trigonometri-10": "Dik Üçgende Trigonometri Soru Tipleri (10. Sınıf)",
   "karesel-fonksiyonlar-10": "Parabol ve Karesel Fonksiyon Soru Tipleri (10. Sınıf)",
   "ikinci-derece-denklem-esitsizlik-10": "2. Derece Denklem–Eşitsizlik Soru Tipleri (10. Sınıf)",
