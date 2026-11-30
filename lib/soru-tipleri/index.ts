@@ -97,6 +97,14 @@ import tersFonksiyon from "./ters-fonksiyon";
 import saymaPermutasyon10 from "./sayma-permutasyon-10";
 import kombinasyon10 from "./kombinasyon-10";
 import islemlerinAlgoritmasi10 from "./islemlerin-algoritmasi-10";
+import ikiNoktaUzaklik10 from "./iki-nokta-uzaklik-10";
+import dogruyuOranlaBolme10 from "./dogruyu-oranla-bolme-10";
+import koordinattaDogru10 from "./koordinatta-dogru-10";
+import ikiKategorikDegisken10 from "./iki-kategorik-degisken-10";
+import veriSurec10 from "./veri-surec-10";
+import kosulluOlasilik from "./kosullu-olasilik";
+import bagimliBagimsizOlaylar10 from "./bagimli-bagimsiz-olaylar-10";
+import bayesTeoremi10 from "./bayes-teoremi-10";
 import yonluAcilar from "./yonlu-acilar";
 import trigonometrikFonksiyonlar from "./trigonometrik-fonksiyonlar";
 import toplamFarkFormulleri from "./toplam-fark-formulleri";
@@ -211,6 +219,14 @@ const KB: Record<string, TopicSoruTipleri> = {
   [saymaPermutasyon10.slug]: saymaPermutasyon10,
   [kombinasyon10.slug]: kombinasyon10,
   [islemlerinAlgoritmasi10.slug]: islemlerinAlgoritmasi10,
+  [ikiNoktaUzaklik10.slug]: ikiNoktaUzaklik10,
+  [dogruyuOranlaBolme10.slug]: dogruyuOranlaBolme10,
+  [koordinattaDogru10.slug]: koordinattaDogru10,
+  [ikiKategorikDegisken10.slug]: ikiKategorikDegisken10,
+  [veriSurec10.slug]: veriSurec10,
+  [kosulluOlasilik.slug]: kosulluOlasilik,
+  [bagimliBagimsizOlaylar10.slug]: bagimliBagimsizOlaylar10,
+  [bayesTeoremi10.slug]: bayesTeoremi10,
   // 11. sınıf (Maarif) — 2026-11-28
   [yonluAcilar.slug]: yonluAcilar,
   [trigonometrikFonksiyonlar.slug]: trigonometrikFonksiyonlar,
