@@ -136,6 +136,8 @@ const SORU_TIPLERI_SHORT_TITLE: Record<string, string> = {
   "iki-nokta-arasi-uzaklik": "Uzaklık ve Doğru Denklemi Soru Tipleri (11. Sınıf)",
   "cemberin-analitik-incelenmesi": "Çember Denklemi Soru Tipleri (11. Sınıf)",
   "ikinci-derece-fonksiyonlar": "İkinci Dereceden Fonksiyon Soru Tipleri (11. Sınıf)",
+  "ikinci-derece-denklem-sistemleri-11": "2. Derece Denklem Sistemleri Soru Tipleri (11. Sınıf)",
+  "ikinci-derece-esitsizlikler-11": "İkinci Dereceden Eşitsizlik Soru Tipleri (11. Sınıf)",
 };
 
 export function soruTipleriMetadata(slug: string): Metadata {

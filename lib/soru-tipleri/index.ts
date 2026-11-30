@@ -99,6 +99,12 @@ import ikiNoktaArasiUzaklik from "./iki-nokta-arasi-uzaklik";
 import cemberinAnalitikIncelenmesi from "./cemberin-analitik-incelenmesi";
 import ikinciDereceFonksiyonlar from "./ikinci-derece-fonksiyonlar";
 import fonksiyonlarinDonusumleri from "./fonksiyonlarin-donusumleri";
+import ikinciDereceDenklemSistemleri11 from "./ikinci-derece-denklem-sistemleri-11";
+import ikinciDereceEsitsizlikler11 from "./ikinci-derece-esitsizlikler-11";
+import cemberdeAcilar from "./cemberde-acilar";
+import dairedeAlanCevre from "./dairede-alan-cevre";
+import prizmaPiramit11 from "./prizma-piramit-11";
+import silindirKoniKure11 from "./silindir-koni-kure-11";
 
 // Curriculum order (limit → türev), matching the AYT ünite flow.
 const KB: Record<string, TopicSoruTipleri> = {
@@ -202,6 +208,12 @@ const KB: Record<string, TopicSoruTipleri> = {
   [cemberinAnalitikIncelenmesi.slug]: cemberinAnalitikIncelenmesi,
   [ikinciDereceFonksiyonlar.slug]: ikinciDereceFonksiyonlar,
   [fonksiyonlarinDonusumleri.slug]: fonksiyonlarinDonusumleri,
+  [ikinciDereceDenklemSistemleri11.slug]: ikinciDereceDenklemSistemleri11,
+  [ikinciDereceEsitsizlikler11.slug]: ikinciDereceEsitsizlikler11,
+  [cemberdeAcilar.slug]: cemberdeAcilar,
+  [dairedeAlanCevre.slug]: dairedeAlanCevre,
+  [prizmaPiramit11.slug]: prizmaPiramit11,
+  [silindirKoniKure11.slug]: silindirKoniKure11,
 };
 
 export function getSoruTipleri(slug: string): TopicSoruTipleri | undefined {
