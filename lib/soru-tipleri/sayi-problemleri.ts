@@ -131,6 +131,30 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "sayi-problemleri-08-ayni-uzunluk-iki-yazim",
+      ad: "Aynı uzunluğu farklı sıralardan yazma (bilinmeyenler sadeleşir)",
+      aciklama:
+        "Bir duvara, rafa ya da şeride eş parçalar birkaç sıra hâlinde yerleştirilir; her sıra aynı toplam genişliği verir. Parçanın kenarı ve parçalar arası boşluk bilinmez, ama sıralar birbirine eşitlenince bu bilinmeyenler sadeleşir ve istenen uzaklık tek başına kalır. Öğrenciyi yanıltan şey 'veri eksik' duygusudur.",
+      yontem: [
+        "Parçanın kenarına s, komşu parçalar arası boşluğa d de.",
+        "Her sıra için toplam genişliği yaz (kenar boşlukları + parçalar + ara boşluklar).",
+        "İki sırayı eşitleyip d'yi s cinsinden bul.",
+        "Üçüncü sırada yerine koy; s sadeleşir ve istenen uzaklık sayı olarak çıkar.",
+      ],
+      celdiriciler: [
+        { hata: "Son sırayı simetrik sanıp soldaki uzaklığı aynen yazmak", uretir: "6" },
+        { hata: "Üçüncü sırada ara boşluğu bir kez saymak", uretir: "s'ye bağlı, sabit olmayan bir sonuç" },
+        { hata: "s ve d bilinmediği için sorunun çözülemeyeceğini düşünmek", uretir: "Boş bırakılan soru" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      kombinasyon: ["birinci-derece-denklem-tyt"],
+      ornek: {
+        soru: "Dikdörtgen bir duvara eş kare tablolar üç sıra hâlinde asılmıştır. Birinci sırada bir tablo vardır ve duvarın sol ve sağ kenarına uzaklığı 40'ar cm'dir. İkinci sırada iki tablo vardır; soldaki tablo sol kenara 26 cm, sağdaki tablo sağ kenara 22 cm uzaklıktadır. Üçüncü sırada üç tablo vardır ve soldaki tablo sol kenara 6 cm uzaklıktadır. İkinci ve üçüncü sırada yan yana duran tablolar arasındaki uzaklıklar birbirine eşittir. Üçüncü sırada sağdaki tablonun duvarın sağ kenarına uzaklığı kaç cm'dir?",
+        cevap: "Tablo kenarı s, ara boşluk d olsun. 80 + s = 48 + 2s + d ⇒ d = 32 − s. Üçüncü sıra: 6 + 3s + 2d + x = 80 + s ⇒ x = 74 − 2s − 2(32 − s) = 10 cm",
+      },
+    },
+    {
       id: "sayi-problemleri-07-esitsizlik-en-az-en-cok",
       ad: "En az / en çok — eşitsizlikli sayı sorusu",
       aciklama:

@@ -117,6 +117,30 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "tek-cift-07-rakam-ifadeleri-paritesi",
+      ad: "Rakamlardan üretilen ifadelerin tek-çiftliği (sayıyı bulma)",
+      aciklama:
+        "İki basamaklı bir sayının kendisi, rakamları toplamı, çarpımı, farkı ve oranı yazılır; bunlardan kaçının tek, kaçının çift olduğu verilir ve sayı istenir. Anahtar gözlem: iki sayının toplamı ile farkı her zaman aynı paritededir. Bu, rakamların paritesini kilitler; gerisi küçük bir taramadır.",
+      yontem: [
+        "Toplam ile fark aynı paritededir: yalnızca bir tek sayı varsa ikisi de çift olmalı, yani rakamlar aynı paritededir.",
+        "İki rakam da tek olsa sayı ve çarpım da tek olur (çok fazla tek); demek ki iki rakam da çifttir.",
+        "Sayı, toplam, çarpım, fark çift oldu; tek olan oran olmalı.",
+        "Oranı tek doğal sayı yapan farklı çift rakam çiftini tara (2 ve 6: oran 3).",
+      ],
+      celdiriciler: [
+        { hata: "Oranın yönünü ters almak (62 yazmak)", uretir: "89" },
+        { hata: "Oranı da çift alıp beş sayıyı çift yapmak (24: oran 2)", uretir: "42" },
+        { hata: "Oranı toplamaya katmayı unutmak", uretir: "50" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      kombinasyon: ["sayi-basamaklari"],
+      ornek: {
+        soru: "Rakamları sıfırdan ve birbirinden farklı iki basamaklı bir doğal sayının kendisi, rakamları toplamı, rakamları çarpımı, rakamları arasındaki farkın mutlak değeri ve birler basamağındaki rakamın onlar basamağındaki rakama oranı bir kâğıda yazıldığında dördü çift, biri tek olan beş doğal sayı elde ediliyor. Kâğıda yazılan beş sayının toplamı kaçtır? A) 42  B) 50  C) 53  D) 89  E) 97",
+        cevap: "Toplam ve fark aynı paritede ⇒ ikisi de çift ⇒ rakamlar aynı paritede; ikisi de tek olamaz (sayı ve çarpım tek olurdu) ⇒ ikisi de çift. Tek olan oran: birler ⁄ onlar tek ⇒ rakamlar 2 ve 6, sayı 26. 26 + 8 + 12 + 4 + 3 = 53 ⇒ cevap C",
+      },
+    },
+    {
       id: "tek-cift-06-parite-zinciri-4-bolunebilme",
       ad: "Parite zinciri (a⋅b tek ⇒ (a+1)(b+1) tipi çıkarımlar)",
       aciklama:

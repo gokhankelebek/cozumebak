@@ -146,6 +146,28 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "asal-carpanlar-08-iki-asal-carpimi-kenar",
+      ad: "İki asalın çarpımı olan alan (tam sayı kenarları eşleştirme)",
+      aciklama:
+        "Kenarları 1'den büyük tam sayı olan dikdörtgenlerin alanları verilir; her alan iki asal sayının çarpımıdır, bu yüzden kenarlar tek biçimde belirlenir. Hangi alanın hangi dikdörtgene ait olduğu söylenmez; kısa kenarların sıralaması eşleştirmeyi yapar, uzun kenarların sıralaması sorulur.",
+      yontem: [
+        "Her alanı asal çarpanlarına ayır (38 = 2 ⋅ 19, 51 = 3 ⋅ 17, 55 = 5 ⋅ 11).",
+        "Kenarlar 1'den büyük olduğu için tek seçenek bu iki asaldır: küçüğü kısa, büyüğü uzun kenar.",
+        "Kısa kenar sıralamasıyla dikdörtgenleri eşleştir (en küçük kısa kenar A'nın).",
+        "Eşleşen uzun kenarları sırala.",
+      ],
+      celdiriciler: [
+        { hata: "Uzun kenarların da kısa kenarlarla aynı sırada olduğunu varsaymak", uretir: "A < B < C" },
+        { hata: "Kenarı 1 alıp alanın kendisini uzun kenar saymak", uretir: "A < B < C (38 < 51 < 55)" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Kenar uzunlukları birim türünden 1'den büyük tam sayılar olan A, B ve C dikdörtgenlerinden birinin alanı 38, birinin alanı 51, birinin alanı 55 birimkaredir. Kısa kenar uzunlukları için A < B < C sıralaması veriliyor. Buna göre uzun kenar uzunluklarının sıralaması nedir?",
+        cevap: "38 = 2 ⋅ 19, 51 = 3 ⋅ 17, 55 = 5 ⋅ 11. Kısa kenarlar 2 < 3 < 5 ⇒ A: 2 × 19, B: 3 × 17, C: 5 × 11. Uzun kenarlar 11 < 17 < 19 ⇒ C < B < A",
+      },
+    },
+    {
       id: "asal-carpanlar-07-faktoriyelde-us",
       ad: "Faktöriyelde asal çarpan üssü (Legendre'in basit hali)",
       aciklama:
