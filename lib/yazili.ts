@@ -480,7 +480,7 @@ YAZILILAR.push(
       { soru: "Kaç soru sorulacak?", cevap: "Senaryoya göre 5 ile 9 arasında açık uçlu soru. Hangi senaryonun kullanılacağını okulunun matematik zümresi belirler." },
       { soru: "Bu sınava çalışmak AYT'ye yarar mı?", cevap: "Evet. Logaritma, diziler ve trigonometri AYT'nin düzenli soru gelen konuları; yazılıya çalışırken sınava da çalışmış olursun." },
     ],
-    soruTipleri: ["logaritma-kavrami-ayt", "logaritmik-denklem-ayt"],
+    soruTipleri: ["logaritma-kavrami-ayt", "logaritmik-denklem-ayt", "aritmetik-dizi-ayt", "geometrik-dizi-ayt", "toplam-fark-formulleri", "trigonometrik-denklemler", "geometrik-donusumler-9"],
   },
 );
 
