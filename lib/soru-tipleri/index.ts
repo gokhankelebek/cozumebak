@@ -91,6 +91,12 @@ import asalCarpanlarBolenler10 from "./asal-carpanlar-bolenler-10";
 import ebobEkok10 from "./ebob-ekok-10";
 import bolunebilmeKurallari10 from "./bolunebilme-kurallari-10";
 import kareselFonksiyonlar10 from "./karesel-fonksiyonlar-10";
+import ikinciDereceDenklemEsitsizlik10 from "./ikinci-derece-denklem-esitsizlik-10";
+import karekokRasyonelFonksiyon10 from "./karekok-rasyonel-fonksiyon-10";
+import tersFonksiyon from "./ters-fonksiyon";
+import saymaPermutasyon10 from "./sayma-permutasyon-10";
+import kombinasyon10 from "./kombinasyon-10";
+import islemlerinAlgoritmasi10 from "./islemlerin-algoritmasi-10";
 import yonluAcilar from "./yonlu-acilar";
 import trigonometrikFonksiyonlar from "./trigonometrik-fonksiyonlar";
 import toplamFarkFormulleri from "./toplam-fark-formulleri";
@@ -199,6 +205,12 @@ const KB: Record<string, TopicSoruTipleri> = {
   [ebobEkok10.slug]: ebobEkok10,
   [bolunebilmeKurallari10.slug]: bolunebilmeKurallari10,
   [kareselFonksiyonlar10.slug]: kareselFonksiyonlar10,
+  [ikinciDereceDenklemEsitsizlik10.slug]: ikinciDereceDenklemEsitsizlik10,
+  [karekokRasyonelFonksiyon10.slug]: karekokRasyonelFonksiyon10,
+  [tersFonksiyon.slug]: tersFonksiyon,
+  [saymaPermutasyon10.slug]: saymaPermutasyon10,
+  [kombinasyon10.slug]: kombinasyon10,
+  [islemlerinAlgoritmasi10.slug]: islemlerinAlgoritmasi10,
   // 11. sınıf (Maarif) — 2026-11-28
   [yonluAcilar.slug]: yonluAcilar,
   [trigonometrikFonksiyonlar.slug]: trigonometrikFonksiyonlar,
