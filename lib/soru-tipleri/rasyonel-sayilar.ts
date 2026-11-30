@@ -1,7 +1,7 @@
 import type { TopicSoruTipleri } from "./types";
 
-// Rasyonel Sayılar (TYT · Sayılar). Kesir dört işlemi, devirli ondalıklar,
-// sıralama ve merdiven kesir; TYT'nin işlem hızını ölçtüğü zemin konu.
+// Rasyonel Sayılar (TYT · Sayılar). Kesir dört işlemi, basit kesir tanımı,
+// devirli ondalıklar, sıralama ve merdiven kesir; TYT'nin işlem hızını ölçtüğü zemin konu.
 // Ordered easy→hard. Every örnek is hand-verified; celdiriciler map each
 // classic wrong answer to the exact mistake that produces it.
 const kb: TopicSoruTipleri = {
@@ -51,6 +51,30 @@ const kb: TopicSoruTipleri = {
       ornek: {
         soru: "(x + 3) ⁄ (2x − 8) kesri x'in hangi değeri için tanımsızdır?",
         cevap: "Payda 0 olamaz: 2x − 8 = 0 ⇒ x = 4",
+      },
+    },
+    {
+      id: "rasyonel-08-basit-kesir-karsilastirma",
+      ad: "Verilen kesirden büyük basit kesir (iki koşullu seçim)",
+      aciklama:
+        "Şıklardan, verilen bir kesirden büyük (ya da küçük) olan basit kesir istenir. İki koşul birlikte aranır: basit kesirde pay paydadan küçüktür, yani değer 1'den küçüktür; karşılaştırma için de paydalar eşitlenir. İşlem yükü azdır, soru tanımı ve dikkatli okumayı ölçer.",
+      yontem: [
+        "Önce tanımla ele: payı paydasına eşit ya da paydasından büyük olan şıklar bileşik kesirdir, basit değildir.",
+        "Verilen kesri ve kalan şıkları ortak paydaya getir.",
+        "Payları karşılaştır; verilen kesirden büyük olanı seç.",
+        "Kısa yol: aranan sayı verilen kesir ile 1 arasındadır.",
+      ],
+      celdiriciler: [
+        { hata: "Yalnızca 'büyük' koşulunu okuyup bileşik kesri seçmek", uretir: "9⁄8" },
+        { hata: "Payı paydasına eşit kesri basit kesir saymak", uretir: "8⁄8" },
+        { hata: "Payda eşitlemeden, payı ve paydası büyük olanı büyük sanmak", uretir: "5⁄8" },
+        { hata: "Farklı paydalı kesirleri göz kararı karşılaştırmak", uretir: "2⁄3" },
+      ],
+      zorluk: "Kolay",
+      sikCikar: false,
+      ornek: {
+        soru: "Aşağıdakilerden hangisi 3⁄4 sayısından büyük, basit bir kesirdir? A) 2⁄3  B) 5⁄8  C) 7⁄8  D) 8⁄8  E) 9⁄8",
+        cevap: "8⁄8 ve 9⁄8 bileşik kesirdir, elenir. 3⁄4 = 6⁄8; 5⁄8 < 6⁄8 ve 2⁄3 < 3⁄4 (8⁄12 < 9⁄12). 6⁄8 < 7⁄8 < 1 ⇒ cevap C) 7⁄8",
       },
     },
     {

@@ -126,6 +126,31 @@ const kb: TopicSoruTipleri = {
       ornek: { soru: "a = 2ˣ olduğuna göre 8ˣ⁺¹ ifadesinin a cinsinden değeri nedir?", cevap: "8ˣ⁺¹ = 8ˣ⋅8 = (2ˣ)³⋅8 = 8a³" },
     },
     {
+      id: "uslu-ifadeler-08-sabit-oran-eksik-terim",
+      ad: "Sabit oranla büyüyen niceliklerde eksik değer (10'un kuvvetleriyle)",
+      aciklama:
+        "Art arda gelen değerlerin oranı sabittir; bir tabloda ya da listede aralarında boşluk olan iki değer 10'un kuvvetleriyle verilir ve eksik değerlerden biri istenir. Verilen iki değer arasında kaç adım olduğu sayılır, oranın o kadarıncı kuvveti bulunur, kök alınarak tek adımın oranına inilir. Günlük hayat bağlamıyla (işlemci hızı, kapasite, nüfus) sorulur.",
+      yontem: [
+        "Sabit orana r de; verilen iki değer arasındaki adım sayısını say (2. ve 4. değer arasında 2 adım).",
+        "Büyük değeri küçüğe böl: sonuç r'nin adım sayısı kadar kuvvetidir (r²).",
+        "Kök al: katsayının kökünü ayrı, 10'un üssünün yarısını ayrı bul (√(25 ⋅ 10⁴) = 5 ⋅ 10²).",
+        "İstenen değer geride ise r'ye böl, ileride ise r ile çarp.",
+      ],
+      celdiriciler: [
+        { hata: "Katsayıyı atlayıp oranı yalnızca 10'un kuvvetinden bulmak (r = 100)", uretir: "10⁵" },
+        { hata: "Kök alırken katsayının kökünü almayı unutmak (r = 25 ⋅ 10²)", uretir: "4 ⋅ 10³" },
+        { hata: "Kök almadan r² ile bölmek (tek adım saymak)", uretir: "40" },
+        { hata: "Yönü karıştırıp bir sonraki değeri hesaplamak (r ile çarpmak)", uretir: "5 ⋅ 10⁹" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      kombinasyon: ["oran-oranti-tyt"],
+      ornek: {
+        soru: "Bir depolama aygıtının art arda üretilen dört modelinde, 1. modelden sonraki her modelin kapasitesinin bir önceki modelin kapasitesine oranı aynıdır. 2. modelin kapasitesi 10⁷ bayt, 4. modelin kapasitesi 25 ⋅ 10¹¹ bayttır. Buna göre 1. modelin kapasitesi kaç bayttır? A) 40  B) 4 ⋅ 10³  C) 2 ⋅ 10⁴  D) 10⁵  E) 5 ⋅ 10⁹",
+        cevap: "İki adım: r² = (25 ⋅ 10¹¹) ⁄ 10⁷ = 25 ⋅ 10⁴ ⇒ r = 5 ⋅ 10² = 500. 1. model = 10⁷ ⁄ 500 = 2 ⋅ 10⁴ ⇒ cevap C",
+      },
+    },
+    {
       id: "uslu-ifadeler-07-buyukluk-karsilastirma",
       ad: "Üslü büyüklük karşılaştırma (üsleri veya tabanları eşitleme)",
       aciklama:
