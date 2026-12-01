@@ -69,6 +69,52 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "kati-cisimler-tyt-08-es-prizmalari-birlestirme",
+      ad: "Eş prizmaları birleştirince yüzey alanı oranı",
+      aciklama:
+        "Eş dikdörtgenler prizmaları yüz yüze birleştirilerek daha büyük bir prizma ya da küp elde edilir; büyük cismin yüzey alanının tek prizmanınkine oranı sorulur. Hacim adet kadar katlanır, yüzey alanı katlanmaz: birbirine yapışan yüzler kaybolur. Büyük cismin ayrıtları, küçük prizmaların nasıl dizildiğinden bulunur.",
+      yontem: [
+        "Küçük prizmanın yüzey alanını hesapla: 2(ab + bc + ca).",
+        "Büyük cismin ayrıtlarını bul: toplam hacim = adet × küçük hacim ve dizilişle tutarlı olmalı.",
+        "Büyük cismin yüzey alanını hesapla.",
+        "Oranı al; adet sayısına eşit çıkmadığını kontrol et.",
+      ],
+      celdiriciler: [
+        { hata: "Yüzey alanının da adet kadar katlandığını sanmak", uretir: "6" },
+        { hata: "Hacim oranının küp kökünü almak (benzer cisim gibi düşünmek)", uretir: "Tam sayı çıkmayan bir oran" },
+        { hata: "Küçük prizmada yalnızca üç yüzü toplamak (36)", uretir: "6" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Ayrıt uzunlukları 2, 3 ve 6 birim olan eş dikdörtgenler prizmalarından 6 tanesi yüz yüze birleştirilerek bir küp elde ediliyor. Buna göre küpün yüzey alanının, prizmalardan birinin yüzey alanına oranı kaçtır? A) 2  B) 3  C) 4  D) 5  E) 6",
+        cevap: "Toplam hacim 6 ⋅ 36 = 216 ⇒ küpün ayrıtı 6. Küpün yüzey alanı 6 ⋅ 36 = 216; prizmanın yüzey alanı 2(6 + 12 + 18) = 72. Oran 216 ⁄ 72 = 3 ⇒ cevap B",
+      },
+    },
+    {
+      id: "kati-cisimler-tyt-09-yuzey-hacim-yuz-alani",
+      ad: "Yüzey alanı, hacim ve bir yüzün alanından ayrıtlara ulaşma",
+      aciklama:
+        "Dikdörtgenler prizmasının yüzey alanı, hacmi ve bir yüzünün alanı verilir; o yüzün çevresi istenir. Ayrıtları tek tek bulmak gerekmez: hacim yüz alanına bölününce üçüncü ayrıt çıkar, yüzey alanı formülü de diğer iki ayrıtın toplamını verir.",
+      yontem: [
+        "Yüzün ayrıtlarına a ve b, üçüncü ayrıta c de: c = hacim ⁄ (a ⋅ b).",
+        "Yüzey alanını yarıya indir: ab + c(a + b) = yüzey alanı ⁄ 2.",
+        "Buradan a + b'yi çöz.",
+        "Yüzün çevresi 2(a + b)'dir.",
+      ],
+      celdiriciler: [
+        { hata: "Yüzey alanını yarıya indirmeden kullanmak (20 + 10(a + b) = 220)", uretir: "40" },
+        { hata: "a + b'yi bulup çevre için 2 ile çarpmamak", uretir: "9" },
+        { hata: "Üçüncü ayrıtı (10) çevreye katmak", uretir: "38" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Yüzey alanı 220 birimkare, hacmi 200 birimküp olan bir dikdörtgenler prizmasının yüzlerinden birinin alanı 20 birimkaredir. Buna göre bu yüzün çevre uzunluğu kaç birimdir? A) 9  B) 18  C) 24  D) 38  E) 40",
+        cevap: "ab = 20 ⇒ c = 200 ⁄ 20 = 10. ab + c(a + b) = 110 ⇒ 20 + 10(a + b) = 110 ⇒ a + b = 9. Çevre 2 ⋅ 9 = 18 ⇒ cevap B (ayrıtlar 4, 5 ve 10)",
+      },
+    },
+    {
       id: "kati-cisimler-tyt-03-hacim-esitliginden-oran",
       ad: "Hacim eşitliğinden oran çekme (taşan su, eşit hacimli cisimler)",
       aciklama:

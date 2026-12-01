@@ -142,6 +142,52 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "ucgenler-tyt-08-acilara-gore-siniflandirma",
+      ad: "Üçgenleri açılarına ve kenarlarına göre sınıflandırma",
+      aciklama:
+        "Birkaç üçgenin açıları (şekilde ya da doğrudan) verilir ve hangisinin dar açılı çeşitkenar üçgen olduğu sorulur. İki koşul birlikte aranır: üç açı da 90°'den küçük olmalı ve üç açı birbirinden farklı olmalıdır (açılar farklıysa kenarlar da farklıdır). Her üçgenin üçüncü açısı bulunmadan karar verilmez.",
+      yontem: [
+        "Her üçgenin üçüncü açısını bul: 180° − (diğer ikisinin toplamı).",
+        "Bir açısı 90° ya da daha büyük olanları ele (dik ya da geniş açılı).",
+        "İki açısı eşit olanları ele (ikizkenar ya da eşkenar).",
+        "Kalan üçgen dar açılı çeşitkenardır.",
+      ],
+      celdiriciler: [
+        { hata: "Verilen iki açı dar diye üçüncüye bakmadan dar açılı saymak", uretir: "D" },
+        { hata: "Üçüncü açının verilenlerden birine eşit çıktığını fark etmemek", uretir: "A" },
+        { hata: "Eşkenar üçgeni çeşitkenar saymak", uretir: "B" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Beş üçgenin ikişer açısı şöyle veriliyor: A üçgeni 50° ve 65°, B üçgeni 60° ve 60°, C üçgeni 90° ve 40°, D üçgeni 35° ve 40°, E üçgeni 45° ve 60°. Buna göre bu üçgenlerden hangisi dar açılı çeşitkenar üçgendir?",
+        cevap: "Üçüncü açılar: A 65° (ikizkenar), B 60° (eşkenar), C 50° (dik üçgen), D 105° (geniş açılı), E 75° (45°, 60°, 75°: hepsi dar ve farklı) ⇒ E",
+      },
+    },
+    {
+      id: "ucgenler-tyt-09-yer-degistiren-kenar-uzunluklari",
+      ad: "Yanlış yazılmış kenar uzunlukları (üçgen eşitsizliğiyle düzeltme)",
+      aciklama:
+        "Bir kenarı ortak olan iki üçgenin kenar uzunlukları şekle yazılmıştır; sayılardan ikisi birbirinin yerine yazılmıştır. Yazıldığı hâliyle üçgenler kurulamaz. Hangi iki sayı yer değiştirirse iki üçgenin de üçgen eşitsizliğini sağladığı aranır.",
+      yontem: [
+        "Her üçgeni yazıldığı hâliyle üçgen eşitsizliğiyle kontrol et: iki kısa kenarın toplamı uzun kenardan büyük olmalı.",
+        "İki üçgen de bozuksa yer değiştirme iki üçgen arasında olmalıdır.",
+        "Olası değişimleri dene: her denemede iki üçgeni de yeniden kontrol et.",
+        "Uyan değişimdeki iki sayıyı topla.",
+      ],
+      celdiriciler: [
+        { hata: "İki kenarın toplamı üçüncüye EŞİT olduğunda üçgen kurulabileceğini sanmak", uretir: "Hata yok sanmak" },
+        { hata: "Yalnızca bir üçgeni düzelten değişimi seçmek (4 ile 5)", uretir: "9" },
+        { hata: "Ortak kenarı değiştirmek (3 ile 8)", uretir: "11" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Bir kenarı ortak olan iki üçgenin kenar uzunlukları bir krokiye yazılmıştır. Ortak kenar 3, birinci üçgenin diğer kenarları 4 ve 7, ikinci üçgenin diğer kenarları 5 ve 8 birim olarak görünmektedir. Bu beş sayıdan üçü doğru, ikisi ise yanlışlıkla birbirinin yerine yazılmıştır. Buna göre birbirinin yerine yazılan iki sayının toplamı kaçtır? A) 9  B) 10  C) 11  D) 12  E) 13",
+        cevap: "Yazıldığı hâliyle 3 + 4 = 7 ve 3 + 5 = 8 olduğundan iki üçgen de kurulamaz. 4 ile 8 yer değişirse üçgenler (3, 8, 7) ve (3, 5, 4) olur; 7 ile 5 yer değişirse (3, 4, 5) ve (3, 7, 8) olur. İki durumda da toplam 12 ⇒ cevap D",
+      },
+    },
+    {
       id: "ucgenler-tyt-07-ic-merkez",
       ad: "İç açıortayların kesişimi: m(BPC) = 90° + A/2 kalıbı",
       aciklama:
