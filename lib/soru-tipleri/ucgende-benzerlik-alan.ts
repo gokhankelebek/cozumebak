@@ -143,6 +143,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "ucgende-benzerlik-08-katlama-benzerlik",
+      ad: "Dik üçgeni kenara paralel katlama (benzerlikle uzunluk ve alan)",
+      aciklama:
+        "Dik üçgen biçimindeki kâğıt, dik kenarlardan birine paralel bir doğru parçası boyunca katlanır. Katlama çizgisi küçük bir benzer üçgen ayırır; katlanan köşe, katlama çizgisine uzaklığının iki katı kadar yer değiştirir. İki ayrı katlama bilgisinden üçgenin kenarları bulunur.",
+      yontem: [
+        "Köşe karşı köşenin üstüne geliyorsa katlama çizgisi o kenarın orta dikmesidir: çizginin uzunluğu paralel olduğu kenarın yarısıdır.",
+        "İkinci katlamada çizginin uzunluğunu benzerlik oranına çevir (6 ⁄ 8 = 3 ⁄ 4): çizgi köşeden kenarın 3 ⁄ 4'ü kadar uzaktadır.",
+        "Katlanan köşe çizginin öbür yanında aynı uzaklığa gider; kâğıdın dışına taşan parçayı bul.",
+        "Taşan parça da benzer bir üçgendir: alanını yazıp bilinmeyen kenarı çöz.",
+      ],
+      celdiriciler: [
+        { hata: "İlk katlamada çizgiyi kenarın yarısı değil kendisi saymak (AB = 4)", uretir: "Benzerlik oranı 1'den büyük, çözümsüz" },
+        { hata: "Taşan üçgenin yüksekliğini katlama çizgisinin uzunluğu (6) almak", uretir: "32" },
+        { hata: "Katlanan köşenin yer değiştirmesini iki kat almamak", uretir: "Taşan parça yok sanmak" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "B köşesi dik olan ABC dik üçgeni biçimindeki bir kâğıt, AB kenarına paralel 4 birim uzunluğundaki doğru parçası boyunca katlandığında C köşesi B köşesinin üstüne geliyor. Kâğıt açılıp AB kenarına paralel 6 birim uzunluğundaki doğru parçası boyunca katlandığında, kâğıdın AB doğrusunun öbür yanına taşan üçgensel bölgesinin alanı 12 birimkare oluyor. Buna göre ABC üçgeninin alanı kaç birimkaredir?",
+        cevap: "İlk katlama BC'nin orta dikmesidir ⇒ AB = 2 ⋅ 4 = 8. İkinci çizgi C'den 6 ⁄ 8 = 3 ⁄ 4 ⋅ |BC| uzaktadır; C, B'yi |BC| ⁄ 2 kadar geçer. Taşan üçgen katlanan üçgene benzer: oran (1 ⁄ 2) ⁄ (3 ⁄ 4) = 2 ⁄ 3 ⇒ yüksekliği 4. Alan: 1 ⁄ 2 ⋅ |BC| ⁄ 2 ⋅ 4 = |BC| = 12. ABC'nin alanı 1 ⁄ 2 ⋅ 8 ⋅ 12 = 48",
+      },
+    },
+    {
       id: "ucgende-benzerlik-07-alandan-cevreye",
       ad: "Alan oranından çevre/kenar bulma (karekök yönü)",
       aciklama:

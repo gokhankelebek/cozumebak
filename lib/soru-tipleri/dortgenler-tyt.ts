@@ -140,6 +140,76 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "dortgenler-tyt-09-nokta-etrafinda-deltoidler",
+      ad: "Bir nokta etrafında birleşen eş deltoidler (köşegen uzunluğu)",
+      aciklama:
+        "Eş deltoidler, kısa kenarları ortak olacak biçimde bir nokta etrafında boşluk kalmadan birleştirilir. Bu, deltoidin o köşedeki açısını belirler: 360° deltoid sayısına bölünür. Açı bilinince kısa köşegen ve uzun köşegenin iki parçası dik üçgenlerle bulunur.",
+      yontem: [
+        "Ortak noktadaki açıyı bul: 360° ⁄ deltoid sayısı (üç deltoid için 120°).",
+        "Uzun köşegen bu açıyı ikiye böler ve kısa köşegeni dik keser: kısa kenarlı dik üçgende 60° vardır.",
+        "Kısa köşegenin yarısını ve uzun köşegenin ortak noktaya yakın parçasını bul (30-60-90).",
+        "Uzun kenarlı dik üçgende Pisagor ile uzun köşegenin diğer parçasını bul ve topla.",
+      ],
+      celdiriciler: [
+        { hata: "Uzun köşegenin yalnızca uzak parçasını (13) cevap vermek", uretir: "13" },
+        { hata: "Ortak noktadaki açıyı 60° almak", uretir: "Tam sayı çıkmayan bir uzunluk" },
+        { hata: "Uzun köşegeni iki kenarın toplamı sanmak (16 + 19)", uretir: "35" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      kombinasyon: ["dik-ucgen-pisagor"],
+      ornek: {
+        soru: "Kenar uzunlukları 19, 19, 16 ve 16 birim olan eş deltoidlerden üç tanesi, yan yana gelen her iki deltoidin birer kısa kenarı ortak olacak biçimde bir O noktası etrafında boşluk kalmadan birleştiriliyor. Buna göre deltoidlerden birinin uzun köşegeni kaç birimdir? A) 13  B) 19  C) 21  D) 24  E) 35",
+        cevap: "O'daki açı 360° ⁄ 3 = 120°; uzun köşegen bunu 60° + 60° böler. Kısa kenarlı dik üçgen: hipotenüs 16 ⇒ O'ya yakın parça 8, kısa köşegenin yarısı 8√3. Uzun kenarlı dik üçgen: √(19² − 192) = √169 = 13. Uzun köşegen 8 + 13 = 21 ⇒ cevap C",
+      },
+    },
+    {
+      id: "dortgenler-tyt-10-bolmeli-dikdortgen",
+      ad: "Bölmeli dikdörtgende alan–çevre ilişkisi (pencere, raf, pano)",
+      aciklama:
+        "Bir dikdörtgen, genişlikleri eşit büyük ve küçük dikdörtgen bölmelere ayrılmıştır. Büyük bölmenin alanı küçüğün alanının katı olarak, çevreleri arasındaki fark da sayı olarak verilir. Genişlik ortak olduğu için alan oranı yükseklik oranıdır; çevre farkı yükseklik farkının iki katıdır. Kalan bilinmeyen (genişlik) ayrı bir alan bilgisinden bulunur.",
+      yontem: [
+        "Ortak genişliğe w, küçük bölmenin yüksekliğine h de.",
+        "Alan oranından büyük bölmenin yüksekliğini yaz (3 katı ise 3h).",
+        "Çevre farkı = 2 × yükseklik farkı: buradan h'yi bul.",
+        "Verilen toplam alanı w cinsinden yaz, w'yi çöz ve istenen çevreyi hesapla.",
+      ],
+      celdiriciler: [
+        { hata: "Çevre farkını yükseklik farkına eşit almak (2 ile çarpmayı unutmak)", uretir: "h = 20 ile yanlış ölçüler" },
+        { hata: "Kapatılan kısımları görünen alandan düşmemek", uretir: "Daha küçük bir genişlik" },
+        { hata: "Küçük bölme yerine büyük bölmenin çevresini vermek", uretir: "100" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Bir pencere, üstte yan yana duran 2 özdeş büyük ve altta ikişerli iki sıra hâlinde duran 4 özdeş küçük dikdörtgen bölmeden oluşmaktadır; bütün bölmelerin genişlikleri eşittir. Bir büyük bölmenin alanı bir küçük bölmenin alanının 3 katı, çevresi ise bir küçük bölmenin çevresinden 40 cm fazladır. Büyük bölmelerden birinin üstten 12 cm'lik, diğerinin üstten 8 cm'lik kısmı perdeyle kapatıldığında pencerenin görünen kısımlarının alanları toplamı 1600 cm² oluyor. Buna göre küçük bölmelerden birinin çevresi kaç cm'dir? A) 50  B) 60  C) 70  D) 80  E) 100",
+        cevap: "Genişlik w, küçük yükseklik h ⇒ büyük yükseklik 3h. Çevre farkı 2(3h − h) = 40 ⇒ h = 10, büyük yükseklik 30. Görünen alan: (30 − 12)w + (30 − 8)w + 4 ⋅ 10w = 80w = 1600 ⇒ w = 20. Küçük bölmenin çevresi 2(20 + 10) = 60 ⇒ cevap B",
+      },
+    },
+    {
+      id: "dortgenler-tyt-11-yamuklardan-kemer",
+      ad: "Eş ikizkenar yamuklardan kemer (dış açıdan iç açıya)",
+      aciklama:
+        "Eş ikizkenar yamuklar, yan kenarları ortak olacak biçimde birleştirilerek düz bir zemine oturan yarım halka (kemer) oluşturur. Yan kenarların uzantıları ortak bir merkezde buluşur; kemer 180° taradığı için her yamuk merkezde 180° ⁄ yamuk sayısı kadar açı görür. Yamuğun taban açıları bu açıdan bulunur.",
+      yontem: [
+        "Bir yamuğun merkezde gördüğü açıyı bul: 180° ⁄ yamuk sayısı.",
+        "Yan kenarların uzantıları ile uzun taban ikizkenar bir üçgen oluşturur: tepe açısı az önce bulunan açıdır.",
+        "Küçük iç açı (uzun tabandaki açı) = (180° − tepe açısı) ⁄ 2.",
+        "Büyük iç açı bunun 180°'ye tamamlayanıdır.",
+      ],
+      celdiriciler: [
+        { hata: "Kemerin tam çember taradığını varsaymak (360° ⁄ 18 = 20°)", uretir: "80" },
+        { hata: "Büyük iç açıyı cevap diye vermek", uretir: "95" },
+        { hata: "Merkez açıyı 180°'den çıkarıp ikiye bölmeyi unutmak", uretir: "170" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "18 tane eş ikizkenar yamuk, yan kenarları ortak olacak ve aralarında boşluk kalmayacak biçimde birleştirilerek iki ucu düz bir zemine oturan bir kemer çiziliyor; yamukların kısa tabanları kemerin iç tarafında, uzun tabanları dış tarafındadır. Buna göre bu yamuklardan birinin en küçük iç açısı kaç derecedir? A) 80  B) 82  C) 85  D) 88  E) 95",
+        cevap: "Kemer 180° tarar ⇒ her yamuğun yan kenarları arasındaki açı 180° ⁄ 18 = 10°. Küçük iç açı (180° − 10°) ⁄ 2 = 85° ⇒ cevap C",
+      },
+    },
+    {
       id: "dortgenler-tyt-06-kosegen-alan-bolme",
       ad: "Köşegen ve iç noktayla alan bölme",
       aciklama:

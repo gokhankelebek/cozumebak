@@ -120,6 +120,52 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "dik-ucgen-pisagor-08-tam-sayi-alanli-ikizkenar",
+      ad: "Tam sayı kenarlı ve tam sayı alanlı ikizkenar üçgen",
+      aciklama:
+        "Soru yeni bir tanım verir: kenarları ve alanı tam sayı olan üçgen. Çevresi bilinen ikizkenar bir üçgenin kenarının hangi değerleri alabileceği sorulur. Tabana inen yükseklik üçgeni iki eş dik üçgene böler; alanın tam sayı olması için bu dik üçgenin kenarları bir Pisagor üçlüsü olmalıdır.",
+      yontem: [
+        "Verilen uzunluğu hem eş kenar hem taban olarak dene; çevreden diğer kenarları bul.",
+        "Taban tek sayı çıkarsa çevre koşulu bozulur (2a + b çift olmalı); o durumu ele.",
+        "Yüksekliği hesapla: h² = a² − (b ⁄ 2)². Tam kare değilse ele.",
+        "Tam kare ise alan (b ⁄ 2) ⋅ h tam sayıdır; değer uygundur.",
+      ],
+      celdiriciler: [
+        { hata: "Verilen uzunluğu yalnızca eş kenar olarak denemek", uretir: "Tabanda geçerli olan değerleri kaçırmak" },
+        { hata: "Kenarlar tam sayı ise alanın da tam sayı olacağını varsaymak", uretir: "I, II ve III" },
+        { hata: "Yükseklikte b yerine b ⁄ 2 almayı unutmak", uretir: "Hiçbiri" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      kombinasyon: ["ucgenler-tyt"],
+      ornek: {
+        soru: "Hem kenar uzunlukları birim türünden hem de alanı birimkare türünden tam sayı olan üçgene tam üçgen deniyor. Çevresi 64 birim olan ikizkenar bir tam üçgenin kenarlarından birinin uzunluğu I. 17, II. 20, III. 26 değerlerinden hangilerine eşit olabilir? A) Yalnız I  B) Yalnız II  C) I ve II  D) II ve III  E) I, II ve III",
+        cevap: "17: eş kenar ise taban 30, h² = 289 − 225 = 64 ⇒ h = 8, alan 120 ✓. 20: eş kenar ise taban 24, h² = 400 − 144 = 256 ⇒ h = 16, alan 192 ✓. 26: eş kenar ise taban 12, h² = 640 (tam kare değil); taban ise eş kenar 19, h² = 361 − 169 = 192 (değil) ✗ ⇒ cevap C",
+      },
+    },
+    {
+      id: "dik-ucgen-pisagor-09-merdiven-korkulugu",
+      ad: "Basamaklı yapıda eğik uzunluk (merdiven korkuluğu)",
+      aciklama:
+        "Eş basamaklı bir merdivenin basamak genişliği ve yüksekliği verilir; iki ucu basamakların belirli yükseklikteki noktalarına bağlı düz bir korkuluğun uzunluğu sorulur. Korkuluk bir dik üçgenin hipotenüsüdür: yatay kenar basamak genişliklerinin, düşey kenar basamak yüksekliklerinin toplamından ve uçlardaki yükseklik farkından oluşur.",
+      yontem: [
+        "Korkuluğun iki ucu arasındaki yatay uzaklığı bul: aradaki basamak genişliklerini say.",
+        "Düşey farkı bul: aradaki basamak yüksekliklerini topla, uçların basamaktan yüksekliklerinin farkını ekle ya da çıkar.",
+        "Pisagor'u uygula; önce ortak çarpanı ayırıp üçlüyü tanı (120 ve 50: 10 ⋅ (12, 5, 13)).",
+      ],
+      celdiriciler: [
+        { hata: "Uçlardaki yükseklik farkını hesaba katmamak (düşey 40)", uretir: "40√10" },
+        { hata: "Basamak yüksekliğini beş kez saymak (düşey 60)", uretir: "60√5" },
+        { hata: "Yatay ve düşey uzunlukları toplamak", uretir: "170" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Beş basamaklı bir merdivende her basamağın üst yüzünün genişliği 24 cm, yan yüzünün yüksekliği 10 cm'dir. Düz bir korkuluk, ilk basamağın ön ucunun 5 cm yukarısından başlayıp son basamağın arka ucunun 15 cm yukarısında bitmektedir. Buna göre korkuluğun uzunluğu kaç cm'dir? A) 120  B) 125  C) 130  D) 135  E) 170",
+        cevap: "Yatay uzaklık 5 ⋅ 24 = 120 cm. İlk ve son basamağın üst yüzleri arasında 4 basamak yüksekliği vardır: 40 cm; uçlardaki fark 15 − 5 = 10 cm ⇒ düşey 50 cm. √(120² + 50²) = 10 ⋅ 13 = 130 ⇒ cevap C",
+      },
+    },
+    {
       id: "dik-ucgen-pisagor-06-ic-ice",
       ad: "İç içe dik üçgenler (ortak kenar zinciri)",
       aciklama:
