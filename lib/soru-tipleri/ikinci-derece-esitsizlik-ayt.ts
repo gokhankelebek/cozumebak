@@ -114,6 +114,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "ikinci-derece-esitsizlik-08-iki-polinom-tek-tam-sayi",
+      ad: "İki polinom eşitsizliğini birlikte sağlayan tek tam sayı",
+      aciklama:
+        "İki ikinci dereceden polinom verilir; birinin negatif, diğerinin pozitif olduğu tek bir tam sayı vardır ve bu sayıdaki polinom değerleri sorulur. Her eşitsizlik bir aralık verir; aralıkların kesişimindeki tek tam sayı bulunur ve polinomlarda yerine konur.",
+      yontem: [
+        "Her polinomu çarpanlarına ayır ve köklerini bul.",
+        "Baş katsayının işaretine göre çözüm aralığını yaz (kollar yukarıysa kökler arasında negatif).",
+        "İki aralığın kesişimini al; uçlar dahil değildir.",
+        "Kesişimdeki tam sayıyı iki polinomda yerine koy ve topla.",
+      ],
+      celdiriciler: [
+        { hata: "Uç noktayı (kökü) çözüme dahil etmek (a = 5)", uretir: "4" },
+        { hata: "−x² + 10x − 21 > 0 eşitsizliğinde yönü ters almak", uretir: "Kesişimi boş bulmak" },
+        { hata: "Yalnızca P(a)'yı hesaplamak", uretir: "−7" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "P(x) = x² − 2x − 15 ve Q(x) = −x² + 10x − 21 polinomları için P(a) < 0 ve Q(a) > 0 koşullarını sağlayan yalnızca bir a tam sayısı vardır. Buna göre P(a) + Q(a) toplamı kaçtır? A) −7  B) −4  C) −3  D) 3  E) 4",
+        cevap: "P(x) = (x − 5)(x + 3) < 0 ⇒ −3 < x < 5. Q(x) > 0 ⇒ x² − 10x + 21 < 0 ⇒ 3 < x < 7. Kesişim 3 < x < 5 ⇒ a = 4. P(4) = −7, Q(4) = 3 ⇒ toplam −4 ⇒ cevap B",
+      },
+    },
+    {
       id: "ikinci-derece-esitsizlik-06-parametreli",
       ad: "Çözüm kümesinden katsayı bulma (ters problem)",
       aciklama:

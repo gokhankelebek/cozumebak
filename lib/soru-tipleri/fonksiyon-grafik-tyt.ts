@@ -167,6 +167,29 @@ const kb: TopicSoruTipleri = {
         cevap: "f bire bir ⇒ g(1) = h(1) ⇒ g ve h, bitişi 1⁄2 olan birinci ve üçüncü grafik; f ikinci grafik. (f∘g)(1) = f(1⁄2) = 3⁄8. g(1⁄2) = 3⁄8 olmalı: üçüncü grafikte 1⁄4 + 1⁄8 = 3⁄8 ✓ (birincide 3⁄4) ⇒ g üçüncü, h birinci. (g∘f)(1) = g(0) = 1⁄4, (h∘g)(1) = h(1⁄2) = 3⁄4 ⇒ toplam 1",
       },
     },
+    {
+      id: "fgrafik-tyt-08-etiketsiz-grafik-esitsizlik",
+      ad: "Etiketsiz grafikleri eşitsizliklerden eşleştirme (aralık bulma)",
+      aciklama:
+        "Aynı aralıkta tanımlı üç doğrusal fonksiyonun grafikleri verilir; hangisinin f, g, h olduğu söylenmez. a < b için verilen eşitsizlik zincirleri önce hangi fonksiyonların artan olduğunu, sonra grafiklerin birbirine göre konumunu belirler. Kesişim noktalarının apsisleri a ve b için aralık verir; a + b'nin alabileceği değer sorulur.",
+      yontem: [
+        "f(a) < f(b) ve h(a) < h(b) gibi eşitsizlikler f ve h'nin artan olduğunu söyler: azalan grafik g'dir.",
+        "g(a) < h(a): a noktasında h, g'nin üstündedir; iki aday için de bunun hangi aralıkta olduğunu kesişim noktasından oku.",
+        "f(b) < g(b): b noktasında f, g'nin altındadır; aynı şekilde aralığı oku.",
+        "a < b koşuluyla çelişen eşleştirmeyi ele; kalan eşleştirmede a + b'nin aralığını yaz.",
+      ],
+      celdiriciler: [
+        { hata: "f ile h'yi ters eşleştirmek (a < b ile çelişir)", uretir: "Çözümsüz sanmak" },
+        { hata: "a ve b'yi kesişim noktalarına eşit almak (a = 6, b = 9)", uretir: "Sınır değer olan 12 ya da 18" },
+        { hata: "Yalnızca a için aralık bulup b'yi serbest bırakmak", uretir: "Aralık dışı bir toplam" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "[0, 12] aralığında tanımlı doğrusal f, g ve h fonksiyonlarının grafikleri, hangisinin hangi fonksiyona ait olduğu belirtilmeden şöyle veriliyor: birinci grafik (0, 0) ve (12, 12) noktalarını, ikinci grafik (0, 8) ve (12, 4) noktalarını, üçüncü grafik (0, 2) ve (12, 6) noktalarını birleştiriyor. 0 < a < b < 12 olmak üzere f(a) < f(b) < g(b) ve g(a) < h(a) < h(b) eşitsizlikleri sağlanıyor. Buna göre a + b toplamı aşağıdakilerden hangisine eşit olabilir? A) 9  B) 11  C) 12  D) 15  E) 18",
+        cevap: "f ve h artan ⇒ g azalan olan ikinci grafik. İkinci grafik birinciyi x = 6'da, üçüncüyü x = 9'da keser. h birinci grafik ise g(a) < h(a) ⇒ a > 6; f üçüncü grafik olur ve f(b) < g(b) ⇒ b < 9: 6 < a < b < 9 ⇒ 12 < a + b < 18. Diğer eşleştirmede a > 9 ve b < 6 çıkar, a < b ile çelişir ⇒ cevap D) 15",
+      },
+    },
   ],
 };
 

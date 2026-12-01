@@ -142,6 +142,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "mutlak-deger-09-isaret-zinciri",
+      ad: "Mutlak değerli eşitliklerden işaret ve değer çıkarma (üç bilinmeyen)",
+      aciklama:
+        "Üç bilinmeyen için üç mutlak değerli eşitlik verilir. Her eşitlik ya bir işaret bilgisi ya da bir değer verir: |u| = u ise u ≥ 0, |u| = −u ise u ≤ 0; çarpımın mutlak değeri çarpanların mutlak değerlerinin çarpımıdır. Bilgiler sırayla birleştirilip sayılar bulunur.",
+      yontem: [
+        "Çarpımlı eşitliği parçala: |a ⋅ b ⋅ c| = −a ⋅ b ise |a ⋅ b| ⋅ |c| = −a ⋅ b ⇒ a ⋅ b < 0 ve |c| = 1.",
+        "|a + c| = |c| eşitliğini aç: a + c = c ya da a + c = −c; sıfır olmayan a için a = −2c.",
+        "|b − c| = b gibi bir eşitlik b'nin işaretini verir (b > 0); işaretleri birleştirip c'yi seç.",
+        "Son eşitliği iki dalda aç, tutanı al.",
+      ],
+      celdiriciler: [
+        { hata: "c = −1 dalını seçmek (a = 2, b < 0 olur ama |b − c| = b sağlanmaz)", uretir: "Çözümsüz dal" },
+        { hata: "|b − 1| = b eşitliğinde b − 1 = b dalında takılıp b'yi 1 almak", uretir: "0" },
+        { hata: "a = −2c yerine a = 2c almak", uretir: "7⁄2" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "a, b ve c sıfırdan farklı gerçel sayılar olmak üzere |a ⋅ b ⋅ c| = −a ⋅ b, |a + c| = |c| ve |b − c| = b eşitlikleri veriliyor. Buna göre a + b + c toplamı kaçtır?",
+        cevap: "Birinci eşitlik: a ⋅ b < 0 ve |c| = 1. İkinci: a = −2c. Üçüncü: b > 0 ⇒ a < 0 ⇒ c = 1, a = −2. |b − 1| = b ⇒ 1 − b = b ⇒ b = 1⁄2. Toplam −2 + 1⁄2 + 1 = −1⁄2",
+      },
+    },
+    {
       id: "mutlak-deger-07-kritik-nokta",
       ad: "Kritik nokta tablosuyla çok parçalı denklem",
       aciklama:
