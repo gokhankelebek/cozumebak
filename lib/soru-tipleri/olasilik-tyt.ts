@@ -163,6 +163,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "olasilik-tyt-09-bagimsizliktan-tablo-doldurma",
+      ad: "Bağımsız olaylardan sayıyı bulma (iki özellikli tablo)",
+      aciklama:
+        "Bir grubun elemanları iki özelliğe göre sınıflanır (etli–etsiz, acılı–acısız gibi); bazı hücrelerin sayısı verilir ve iki özelliğin bağımsız olduğu söylenir. Bağımsızlık, kesişimin olasılığının olasılıkların çarpımına eşit olması demektir; bu eşitlik eksik satır ya da sütun toplamını verir ve tablo tamamlanır.",
+      yontem: [
+        "Verilen hücrelerden bir satırın toplamını bul.",
+        "Bağımsızlık koşulunu yaz: (kesişim ⁄ toplam) = (satır ⁄ toplam) ⋅ (sütun ⁄ toplam).",
+        "Sadeleştir: sütun toplamı = kesişim ⋅ toplam ⁄ satır toplamı.",
+        "İstenen hücreyi sütun toplamından çıkararak bul.",
+      ],
+      celdiriciler: [
+        { hata: "Sütun toplamını (tüm ciltliler) cevap diye vermek", uretir: "24" },
+        { hata: "Diğer boş hücreyi (roman olmayan ciltsiz) hesaplamak", uretir: "10" },
+        { hata: "Bağımsızlığı kullanmadan kalan 25 kitabı ikiye bölmek", uretir: "12 ya da 13" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Bir raftaki 40 kitaptan 9 tanesi ciltli roman, 6 tanesi ise ciltsiz romandır. Bu raftan rastgele seçilen bir kitabın roman olması ile rastgele seçilen bir kitabın ciltli olması bağımsız olaylardır. Buna göre bu raftaki kitaplardan kaç tanesi roman olmayan ciltli kitaptır? A) 10  B) 12  C) 15  D) 16  E) 24",
+        cevap: "Roman sayısı 9 + 6 = 15. Ciltli sayısı C olsun: 9 ⁄ 40 = (15 ⁄ 40) ⋅ (C ⁄ 40) ⇒ C = 24. Roman olmayan ciltli: 24 − 9 = 15 ⇒ cevap C",
+      },
+    },
+    {
       id: "olasilik-tyt-06-toplam-olasilik-esit-olmayan-dallar",
       ad: "İki aşamalı seçim (dallar eşit olasılıklı değildir)",
       aciklama:

@@ -132,6 +132,29 @@ const kb: TopicSoruTipleri = {
       sikCikar: false,
       ornek: { soru: "f(x)=x³+ax ve f′(2)=15 ise a kaçtır?", cevap: "f′(x)=3x²+a, 12+a=15 ⇒ a=3" },
     },
+    {
+      id: "turev-alma-08-toplamdan-parametre-carpim-turevi",
+      ad: "Toplamın türevinden parametre, sonra çarpımın türevi",
+      aciklama:
+        "Aynı parametreyi hem üs hem katsayı olarak içeren iki fonksiyon verilir. Toplamlarının türevinin bir noktadaki değeri parametreyi verir; ardından çarpımlarının türevi aynı noktada istenir. Çarpımın türevi için iki fonksiyonun ve iki türevin o noktadaki değerleri ayrı ayrı hesaplanır.",
+      yontem: [
+        "Her fonksiyonun türevini al: (xᵃ)′ = a ⋅ xᵃ⁻¹, (√x)′ = 1 ⁄ (2√x).",
+        "(f + g)′(1) = f′(1) + g′(1) eşitliğinden parametreyi bul.",
+        "f(1), g(1), f′(1), g′(1) değerlerini yaz.",
+        "Çarpım kuralını uygula: (f ⋅ g)′(1) = f′(1) ⋅ g(1) + f(1) ⋅ g′(1).",
+      ],
+      celdiriciler: [
+        { hata: "Çarpımın türevini türevlerin çarpımı sanmak (f′(1) ⋅ g′(1))", uretir: "20" },
+        { hata: "Çarpım kuralında yalnızca ilk terimi yazmak", uretir: "24" },
+        { hata: "Sabit terimin türevini 1 almak", uretir: "Tam sayı olmayan a" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "a pozitif bir tam sayı olmak üzere pozitif gerçel sayılar kümesi üzerinde f(x) = xᵃ + 1 ve g(x) = 2√x + ax fonksiyonları tanımlanıyor. (f + g)′(1) = 9 olduğuna göre (f ⋅ g)′(1) ifadesinin değeri kaçtır? A) 20  B) 24  C) 30  D) 34  E) 40",
+        cevap: "f′(x) = a ⋅ xᵃ⁻¹, g′(x) = 1 ⁄ √x + a ⇒ (f + g)′(1) = 2a + 1 = 9 ⇒ a = 4. f(1) = 2, g(1) = 6, f′(1) = 4, g′(1) = 5 ⇒ (f ⋅ g)′(1) = 4 ⋅ 6 + 2 ⋅ 5 = 34 ⇒ cevap D",
+      },
+    },
   ],
 };
 

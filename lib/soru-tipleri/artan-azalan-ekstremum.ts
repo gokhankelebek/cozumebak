@@ -158,6 +158,29 @@ const kb: TopicSoruTipleri = {
         cevap: "f′(x)=4x³−12x²=4x²(x−3); x=0 çift katlı (− → −, ekstremum yok), x=3'te − → + ⇒ 1 tane (yerel min, f(3)=−27)",
       },
     },
+    {
+      id: "artan-azalan-08-turev-grafiginden-kok-yeri",
+      ad: "Türevin işaretinden kökün yerini belirleme (tek kök koşulu)",
+      aciklama:
+        "f′ fonksiyonunun grafiği (ya da işaret tablosu) verilir; f'nin bir aralıkta yalnızca bir kökü olduğu ve uçlardaki işaretleri bilinir. Kökün hangi alt aralıklarda olabileceği sorulur. f'nin artan-azalan olduğu parçalar çizilir; her aday aralık için 'kök burada olursa başka kök oluşur mu' diye bakılır.",
+      yontem: [
+        "f′'nin işaretinden f'nin artan ve azalan olduğu aralıkları yaz.",
+        "Uç değerlerin işaretini belirle (f(0) = f′(0) gibi eşitliklerden).",
+        "Kökün bir aralıkta olduğunu varsay; f'nin o aralığın uçlarındaki işaretlerini çıkar.",
+        "Sonraki artan-azalan parçalarda fazladan kök oluşuyorsa o aralığı ele.",
+      ],
+      celdiriciler: [
+        { hata: "f′'nin köklerini f'nin kökleri sanmak", uretir: "Kökü 1, 2 ya da 3'te aramak" },
+        { hata: "Tek kök koşulunu kullanmayıp işaret değiştirebilen her aralığı kabul etmek", uretir: "I, II ve III" },
+        { hata: "f'nin (0, 1)'de artan olduğunu görmeyip kökü orada aramak", uretir: "I'i içeren şıklar" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "Gerçel sayılarda türevlenebilir bir f fonksiyonunun türevi (0, 1) ve (2, 3) aralıklarında pozitif, (1, 2) ve (3, 4) aralıklarında negatiftir. [0, 4] aralığında yalnızca bir kökü olan f fonksiyonu için f(0) > 0 ve f(4) < 0'dır. Buna göre f'nin [0, 4] aralığındaki kökü I. (0, 1), II. (1, 2), III. (3, 4) aralıklarından hangilerinde olabilir? A) Yalnız II  B) Yalnız III  C) I ve II  D) II ve III  E) I, II ve III",
+        cevap: "(0, 1)'de f artan ve f(0) > 0 ⇒ kök yok (I olamaz). Kök (1, 2)'de ise f(2) < 0; f(3) < 0 kalırsa (2, 3) ve (3, 4)'te başka kök oluşmaz ✓. Kök (3, 4)'te ise f(2) > 0 ve f(3) > 0 olur, f yalnızca (3, 4)'te sıfırdan geçer ✓ ⇒ cevap D",
+      },
+    },
   ],
 };
 

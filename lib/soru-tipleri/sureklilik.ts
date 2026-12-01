@@ -159,6 +159,29 @@ const kb: TopicSoruTipleri = {
         cevap: "f, x=0'da tanımsız — süreksizlik aranmaz; tanım kümesinde süreklidir. g, x=0'da tanımlı ama limit yok (±∞) ⇒ g süreksizdir",
       },
     },
+    {
+      id: "sureklilik-08-kesismeyen-surekli-fonksiyon",
+      ad: "Sürekli fonksiyon bir doğruyu hiç kesmiyorsa (hep üstünde ya da hep altında)",
+      aciklama:
+        "Sürekli bir f fonksiyonu için 'her x için f(x) ≠ x' gibi bir koşul verilir. f(x) − x sürekli ve hiç sıfır olmadığından işaret değiştiremez: grafik y = x doğrusunun ya hep üstünde ya hep altındadır. Tek bir noktadaki değer hangisi olduğunu belirler; buradan başka noktalardaki değerler için eşitsizlik çıkar.",
+      yontem: [
+        "h(x) = f(x) − x fonksiyonunu düşün: sürekli ve hiç sıfır değil ⇒ işareti sabit.",
+        "Verilen noktada h'nin işaretini bul.",
+        "Aynı işareti istenen noktada kullan: f(x) > x ya da f(x) < x.",
+        "İkinci fonksiyon için aynı adımları kendi doğrusuyla (y = −x) tekrarla ve sıralamayı yaz.",
+      ],
+      celdiriciler: [
+        { hata: "f(x) ≠ x koşulunu yalnızca 'f(−2) ≠ −2' diye okumak", uretir: "Sıralama belirlenemez sanmak" },
+        { hata: "İki fonksiyonda da aynı doğruyu (y = x) kullanmak", uretir: "g(−2) < f(−2) < 0" },
+        { hata: "İşareti verilen noktada ters hesaplamak", uretir: "g(−2) < 0 < f(−2)" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "Gerçel sayılarda tanımlı ve sürekli f ve g fonksiyonları tüm x değerleri için f(x) ≠ x ve g(x) ≠ −x koşullarını sağlamaktadır. f(2) = g(2) = 0 olduğuna göre f(−2), g(−2) ve 0 sayılarının doğru sıralanışı nedir?",
+        cevap: "f(x) − x işaret değiştirmez; f(2) − 2 = −2 < 0 ⇒ her x için f(x) < x ⇒ f(−2) < −2. g(x) + x işaret değiştirmez; g(2) + 2 = 2 > 0 ⇒ her x için g(x) > −x ⇒ g(−2) > 2. Sıralama: f(−2) < 0 < g(−2)",
+      },
+    },
   ],
 };
 

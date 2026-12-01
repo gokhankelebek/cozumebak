@@ -120,6 +120,29 @@ const kb: TopicSoruTipleri = {
       kombinasyon: ["turev-alma-kurallari", "integral-kavrami"],
       ornek: { soru: "F(x) = ∫₁ˣ (t²+2t)dt ise F′(3) kaçtır?", cevap: "F′(x) = x²+2x, F′(3) = 9+6 = 15" },
     },
+    {
+      id: "belirli-integral-teoremi-07-parametreli-integral",
+      ad: "Parametreli belirli integral (çarpımı açıp parametreyi bulma)",
+      aciklama:
+        "İntegrali alınan ifade iki çarpandan oluşur ve içinde bir parametre vardır; belirli integralin değeri verilir, parametre istenir. Çarpım açılır, terim terim integral alınır ve sınırlar yerine konur. Sonuç parametreye göre birinci dereceden bir denklemdir.",
+      yontem: [
+        "Çarpımı aç ve x'in kuvvetlerine göre düzenle.",
+        "Terim terim integral al; parametre sabit gibi davranır.",
+        "Sınırları yerine koy.",
+        "Çıkan birinci dereceden denklemi çöz.",
+      ],
+      celdiriciler: [
+        { hata: "Çarpımın integralini integrallerin çarpımı sanmak", uretir: "Parametreye göre farklı bir denklem" },
+        { hata: "a ⋅ x teriminin integralinde 1⁄2 çarpanını unutmak", uretir: "a'lı terimlerin sadeleşmesi, çözümsüz" },
+        { hata: "Sabit kısmı (1) karşıya atarken işaret hatası yapmak", uretir: "26" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "a bir gerçel sayı olmak üzere (6x + a)(1 − x) ifadesinin 0'dan 1'e belirli integrali 12'ye eşittir. Buna göre a kaçtır? A) 20  B) 22  C) 24  D) 26  E) 28",
+        cevap: "(6x + a)(1 − x) = −6x² + (6 − a)x + a. İntegral: −2x³ + (6 − a)x² ⁄ 2 + ax; 0'dan 1'e: −2 + 3 − a⁄2 + a = 1 + a⁄2 = 12 ⇒ a = 22 ⇒ cevap B",
+      },
+    },
   ],
 };
 
