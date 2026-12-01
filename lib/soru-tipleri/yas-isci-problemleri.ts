@@ -117,6 +117,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "yas-isci-08-yil-bilgili-yas",
+      ad: "Yıl bilgisiyle yaş problemi (iki farklı geçmiş yıl)",
+      aciklama:
+        "Bugünün yılı ve geçmişteki iki yıl verilir; iki kişi bu yıllardaki yaşlarıyla ilgili birer cümle kurar. Her cümle bir denklemdir. Yıl farkı kadar geriye gidildiğinde HER kişinin yaşı o kadar azalır; iki kişinin yaşları toplamı yıl farkının iki katı kadar azalır.",
+      yontem: [
+        "Yıl farklarını hesapla (2024 − 2014 = 10, 2024 − 2002 = 22).",
+        "Bugünkü yaşlara harf ver; geçmiş yıldaki yaşları fark kadar azalt.",
+        "Her cümleyi denkleme çevir; toplamdan söz ediliyorsa farkı iki kez düş.",
+        "Denklemleri sırayla çöz ve istenen toplamı bul.",
+      ],
+      celdiriciler: [
+        { hata: "Toplamdan yıl farkını bir kez düşmek ((B − 10) + Ç = B)", uretir: "42" },
+        { hata: "Yalnızca babanın yaşını cevap diye vermek", uretir: "42" },
+        { hata: "İkinci cümlede yıl farkını iki tablo yılı arasından almak (2014 − 2002 = 12)", uretir: "52" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "2024 yılında bir baba ile çocuğu, duvardaki iki fotoğrafın 2002 ve 2014 yıllarında çekildiğini görüyor. Çocuk: \"2014 yılında ikimizin yaşları toplamı, senin şimdiki yaşına eşitti.\" Baba: \"2002 yılında ben senin şimdiki yaşındaydım.\" Buna göre baba ile çocuğun 2024 yılındaki yaşları toplamı kaçtır? A) 42  B) 52  C) 58  D) 62  E) 64",
+        cevap: "Baba B, çocuk Ç yaşında. (B − 10) + (Ç − 10) = B ⇒ Ç = 20. B − 22 = 20 ⇒ B = 42. Toplam 62 ⇒ cevap D",
+      },
+    },
+    {
       id: "yas-isci-06-iki-zaman-kat",
       ad: "n yıl önce k katı, m yıl sonra p katı (iki denklemli yaş)",
       aciklama:

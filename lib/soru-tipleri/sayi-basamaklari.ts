@@ -113,6 +113,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "sayi-basamaklari-07-on-bir-kati-rakam-toplami",
+      ad: "11 ile çarpımın rakamları toplamı (elde koşulu)",
+      aciklama:
+        "İki basamaklı AB sayısının 11 katının rakamları toplamı verilir, A + B istenir. AB ⋅ 11 çarpımında ortadaki basamak A + B'dir; A + B 10'dan küçükse rakamlar toplamı 2(A + B), yani çift olur. Verilen toplam tekse elde vardır ve hesap değişir. Soru bu ayrımı görmeyi ölçer.",
+      yontem: [
+        "AB ⋅ 11'i yaz: elde yoksa rakamlar A, A + B, B olur; toplam 2(A + B) çifttir.",
+        "Verilen toplam tekse A + B ≥ 10'dur: rakamlar A + 1, A + B − 10, B olur.",
+        "Bu durumda rakamlar toplamı 2(A + B) − 9'dur; verilen değere eşitle.",
+        "A + B'yi bul ve bir örnekle doğrula (47 ⋅ 11 = 517).",
+      ],
+      celdiriciler: [
+        { hata: "Eldeyi görmeyip 2(A + B) = 13'ü yuvarlamak", uretir: "6 ya da 7" },
+        { hata: "Rakamlar toplamını doğrudan A + B sanmak", uretir: "13" },
+        { hata: "Elde durumunda 9 yerine 10 düşmek (2(A + B) − 10 = 13)", uretir: "Tam sayı çıkmayan sonuç, 12'ye yuvarlama" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "İki basamaklı AB doğal sayısının 11 katının rakamları toplamı 13'tür. Buna göre A + B toplamı kaçtır? A) 7  B) 9  C) 11  D) 12  E) 13",
+        cevap: "Elde olmasaydı rakamlar toplamı 2(A + B) çift olurdu; 13 tek olduğundan A + B ≥ 10. Rakamlar A + 1, A + B − 10, B ⇒ toplam 2(A + B) − 9 = 13 ⇒ A + B = 11 ⇒ cevap C (kontrol: 47 ⋅ 11 = 517, 5 + 1 + 7 = 13)",
+      },
+    },
+    {
       id: "sayi-basamaklari-06-kosullu-sistem",
       ad: "Basamak koşullarından sayıyı bulma (iki koşullu sistem)",
       aciklama:

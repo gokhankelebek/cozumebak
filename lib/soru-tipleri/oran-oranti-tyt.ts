@@ -120,6 +120,30 @@ const kb: TopicSoruTipleri = {
       ornek: { soru: "a/b = 2/3 ve a ile b'nin aritmetik ortalaması 20 ise b kaçtır?", cevap: "a+b=40 ⇒ 5k=40, k=8 ⇒ b=3k=24" },
     },
     {
+      id: "oran-oranti-08-iki-orantinin-toplami",
+      ad: "İki doğru orantının toplamı (iki katsayılı ücret modeli)",
+      aciklama:
+        "Bir ücret, iki ayrı niceliğe doğru orantılı iki parçanın toplamıdır: örneğin ağırlıkla orantılı taşıma payı ve bölge numarasıyla orantılı mesafe payı. Üç durumun ücretleri arasında oran verilir, bilinmeyen bir nicelik istenir. Her orantıya ayrı bir katsayı verilir; oranlardan önce katsayılar arası ilişki, sonra bilinmeyen bulunur.",
+      yontem: [
+        "Ücreti a ⋅ (birinci nicelik) + b ⋅ (ikinci nicelik) biçiminde yaz.",
+        "Verilen oranı iki durum arasında kur; a ile b arasındaki ilişkiyi bul (b = 2a gibi).",
+        "Bütün ücretleri tek katsayı cinsinden yaz.",
+        "Üçüncü durumun ücretini eşitleyip bilinmeyeni çöz.",
+      ],
+      celdiriciler: [
+        { hata: "Yalnızca ağırlıkla orantı kurmak (ücretler eşitse ağırlıklar da eşit sanmak)", uretir: "12" },
+        { hata: "Bölge payını hesaba katmadan ücreti ağırlığa eşitlemek", uretir: "16" },
+        { hata: "Bölge payını iki bölge için hesaplamak (x + 4 = 16)", uretir: "12" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      kombinasyon: ["birinci-derece-denklem-tyt"],
+      ornek: {
+        soru: "Bir kargo firmasında ücret, paketin ağırlığıyla doğru orantılı taşıma payı ile gönderilen bölgenin numarasıyla doğru orantılı mesafe payının toplamıdır. 1. bölgeye gönderilen 18 kg'lık paketin ücreti, hem 2. bölgeye gönderilen 12 kg'lık paketin hem de 3. bölgeye gönderilen bir paketin ücretinin 5⁄4 katıdır. Buna göre 3. bölgeye gönderilen paket kaç kg'dır? A) 8  B) 10  C) 12  D) 14  E) 16",
+        cevap: "Ücret = a ⋅ kg + b ⋅ bölge. 18a + b = 5⁄4 ⋅ (12a + 2b) ⇒ 72a + 4b = 60a + 10b ⇒ b = 2a. İkinci paket: 12a + 4a = 16a. Üçüncü paket: xa + 6a = 16a ⇒ x = 10 ⇒ cevap B",
+      },
+    },
+    {
       id: "oran-oranti-07-oran-degisimi",
       ad: "Ekleme–çıkarma ile oranın değişmesi",
       aciklama:

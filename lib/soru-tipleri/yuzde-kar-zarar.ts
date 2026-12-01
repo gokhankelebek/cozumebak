@@ -137,6 +137,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "yuzde-08-ozdes-kaplarda-esitlenme",
+      ad: "Özdeş kaplarda farklı yüzdeler (kullanım sonrası eşitlenme)",
+      aciklama:
+        "Özdeş iki kabın doluluk oranları farklıdır; her birinden içindekinin belirli bir yüzdesi kullanılınca kalan miktarlar eşitlenir. Yüzdeler kabın değil, kabın içindeki miktarın yüzdesidir. Kapasiteyi 100 birim almak hesabı sayıya çevirir.",
+      yontem: [
+        "Kabın kapasitesini 100 birim al.",
+        "Birinci kapta kalanı bul: içindeki miktar × (1 − kullanılan yüzde).",
+        "İkinci kapta başlangıç miktarına x de: x × (1 − kullanılan yüzde) = birinci kapta kalan.",
+        "x'i çöz; kapasite 100 olduğu için x doğrudan yüzdedir.",
+      ],
+      celdiriciler: [
+        { hata: "Yüzdeleri toplayıp çıkarmak (60 − 25 + 10)", uretir: "45" },
+        { hata: "Birinci kapta kalanı (45) cevap diye vermek", uretir: "45" },
+        { hata: "Kalanı 0,9'a bölmek yerine 1,1 ile çarpmak", uretir: "49,5" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Özdeş iki bidondan birinde su, diğerinde ayran vardır. Başlangıçta %60'ı dolu olan su bidonundaki suyun %25'i, bir kısmı dolu olan ayran bidonundaki ayranın %10'u kullanıldığında bidonlarda kalan su ve ayran miktarları eşitleniyor. Buna göre başlangıçta ayran bidonunun yüzde kaçı doludur? A) 40  B) 45  C) 50  D) 55  E) 65",
+        cevap: "Kapasite 100 birim olsun. Kalan su: 60 ⋅ 0,75 = 45. Ayran x birim: 0,9x = 45 ⇒ x = 50 ⇒ %50 ⇒ cevap C",
+      },
+    },
+    {
       id: "yuzde-07-iki-mal-net",
       ad: "Biri kârla biri zararla satılan iki mal (net sonuç)",
       aciklama:
