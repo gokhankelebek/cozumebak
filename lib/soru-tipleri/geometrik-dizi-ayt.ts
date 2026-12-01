@@ -154,6 +154,30 @@ const kb: TopicSoruTipleri = {
         cevap: "6−d, 6, 6+d; 6²=(6−d)(9+d) ⇒ d²+3d−18=0 ⇒ d=3 (artan) ⇒ sayılar 3, 6, 9; en büyük 9 (kontrol: 3, 6, 12 geometrik, r=2)",
       },
     },
+    {
+      id: "geometrik-dizi-ayt-08-ortak-fark-esit-ortak-carpan",
+      ad: "Ortak farkı ortak çarpana eşit iki dizi (terim eşleştirme)",
+      aciklama:
+        "Bir aritmetik dizinin ortak farkı ile bir geometrik dizinin ortak çarpanı aynı sayıdır ve geometrik dizinin ilk terimleri aritmetik dizinin belirli sıradaki terimlerine eşittir. Bu eşitliklerden iki denklem çıkar; taraf tarafa bölünce ilk terim sadeleşir ve ortak sayı bulunur. Sonra geometrik dizinin bir sonraki teriminin aritmetik dizide kaçıncı terim olduğu sorulur.",
+      yontem: [
+        "Ortak sayıya t, ortak ilk terime g de; eşitlikleri yaz: g + (m − 1)t = g ⋅ t ve g + (n − 1)t = g ⋅ t².",
+        "Düzenle: g(t − 1) = (m − 1)t ve g(t² − 1) = (n − 1)t.",
+        "İkinciyi birinciye böl: t + 1 = (n − 1) ⁄ (m − 1). t'yi, sonra g'yi bul.",
+        "g ⋅ t³ değerini aritmetik dizinin genel terimine eşitle ve k'yi çöz.",
+      ],
+      celdiriciler: [
+        { hata: "Sıra numaralarının sabit artışla devam ettiğini varsaymak (3, 9, 15)", uretir: "15" },
+        { hata: "Sıra numaralarındaki artışın sabit farkla büyüdüğünü varsaymak (2, 6, 10)", uretir: "19" },
+        { hata: "k − 1 yerine k'yi kullanmak", uretir: "26" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      kombinasyon: ["aritmetik-dizi-ayt"],
+      ornek: {
+        soru: "Bir (aₙ) aritmetik dizisinin ortak farkı ile bir (gₙ) geometrik dizisinin ortak çarpanı aynı pozitif gerçel sayıya eşittir. a₁ = g₁, a₃ = g₂, a₉ = g₃ ve aₖ = g₄ olduğuna göre k kaçtır? A) 15  B) 19  C) 26  D) 27  E) 33",
+        cevap: "g + 2t = g ⋅ t ve g + 8t = g ⋅ t² ⇒ g(t − 1) = 2t, g(t² − 1) = 8t ⇒ t + 1 = 4 ⇒ t = 3, g = 3. g₄ = 3 ⋅ 27 = 81. aₖ = 3 + (k − 1) ⋅ 3 = 81 ⇒ k = 27 ⇒ cevap D",
+      },
+    },
   ],
 };
 

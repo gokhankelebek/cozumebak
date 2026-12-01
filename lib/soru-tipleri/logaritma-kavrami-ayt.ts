@@ -117,6 +117,52 @@ const kb: TopicSoruTipleri = {
       kombinasyon: ["logaritmik-denklem-ayt"],
       ornek: { soru: "log₂7=x olduğuna göre log₈49'un x türünden eşiti nedir?", cevap: "log₈49=log₂49/log₂8=2log₂7/3=2x/3" },
     },
+    {
+      id: "logaritma-kavrami-07-faktoriyelli-esitlik",
+      ad: "Faktöriyelli logaritma eşitliği (bölümü üsse çevirme)",
+      aciklama:
+        "Pay ve paydasında logaritma bulunan bir kesir bir sayıya eşitlenir; içlerde faktöriyeller vardır. Payda karşıya çarpılır, katsayı üs olarak içeri alınır ve logaritmaların farkı bölüme çevrilir. Böylece logaritmalar kalkar ve geriye faktöriyellerle bir bölme işlemi kalır.",
+      yontem: [
+        "İçler dışlar çarpımı yap: log(8!) − log M = 2 ⋅ log(4!).",
+        "Katsayıyı üs yap: 2 ⋅ log(4!) = log((4!)²).",
+        "Farkı bölüme çevir: log(8! ⁄ M) = log((4!)²) ⇒ 8! ⁄ M = (4!)².",
+        "Faktöriyelleri sadeleştirerek M'yi bul.",
+      ],
+      celdiriciler: [
+        { hata: "2 ⋅ log(4!) ifadesini log(2 ⋅ 4!) sanmak", uretir: "840" },
+        { hata: "Katsayı 2'yi hiç kullanmamak (8! ⁄ 4!)", uretir: "1680" },
+        { hata: "(4!)² yerine 8! yazmak (faktöriyelin karesini açmak)", uretir: "1" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "(log(8!) − log M) ⁄ log(4!) = 2 eşitliğini sağlayan M gerçel sayısı kaçtır? A) 1  B) 35  C) 70  D) 840  E) 1680",
+        cevap: "log(8! ⁄ M) = log((4!)²) ⇒ M = 8! ⁄ (4!)² = 40320 ⁄ 576 = 70 ⇒ cevap C",
+      },
+    },
+    {
+      id: "logaritma-kavrami-08-logaritmik-olcek",
+      ad: "Logaritmik ölçek (aynı tabanın kuvvetleri olan sayılar)",
+      aciklama:
+        "Aralarında çok büyük fark olan sayılar, logaritmaları alınarak aynı grafikte gösterilir. Taban verilmez; 'hangi tabana göre alınırsa alınsın' denir. Taban değişince bütün logaritmalar aynı sayıyla çarpılır, yani oranları değişmez. Sayılar ortak bir tabanın kuvvetleri olarak yazılınca logaritmaların oranı üslerin oranıdır.",
+      yontem: [
+        "Sayıları ortak bir tabanın kuvvetleri olarak yaz (36 = 6², 216 = 6³, 279 936 = 6⁷).",
+        "Logaritmaların oranı üslerin oranıdır: 2 : 3 : 7.",
+        "Verilen sütun yüksekliğinden bir birimin kaç cm olduğunu bul.",
+        "Diğer sütunların yüksekliklerini hesapla ve topla.",
+      ],
+      celdiriciler: [
+        { hata: "Yükseklikleri sayıların kendisiyle orantılı almak", uretir: "Bir sütunu ölçülemeyecek kadar kısa, diğerini çok uzun bulmak" },
+        { hata: "Üç sütunun toplamını vermek", uretir: "24" },
+        { hata: "Sütunların eşit aralıklı olduğunu varsayıp ortadakinin iki katını almak", uretir: "12" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "a = 36, b = 216 ve c = 279 936 sayıları arasındaki farklar çok büyük olduğu için bu sayıların 1'den büyük aynı bir tam sayı tabanına göre logaritmaları alınıyor ve sonuçlar küçükten büyüğe sıralanmış bir sütun grafiğinde gösteriliyor. Ortadaki sütunun yüksekliği 6 cm olduğuna göre diğer iki sütunun yükseklikleri toplamı kaç cm'dir? A) 12  B) 14  C) 16  D) 18  E) 24",
+        cevap: "36 = 6², 216 = 6³, 279 936 = 6⁷ ⇒ logaritmalar 2 : 3 : 7 oranındadır (taban ne olursa olsun). 3 birim 6 cm ⇒ 1 birim 2 cm. Diğer sütunlar 4 cm ve 14 cm ⇒ toplam 18 ⇒ cevap D",
+      },
+    },
   ],
 };
 

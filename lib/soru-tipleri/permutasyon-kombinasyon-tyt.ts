@@ -159,6 +159,52 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "permutasyon-kombinasyon-tyt-09-iki-acilimin-sabit-terimi",
+      ad: "İki binom açılımının sabit terimleri (parametre bulma)",
+      aciklama:
+        "Aynı parametreyi içeren iki binom açılımının sabit terimleri arasında bir ilişki (toplamları sıfır, birbirine eşit gibi) verilir ve parametre istenir. Her açılımda genel terim yazılıp x'in üssü sıfıra eşitlenir; sabit terimler parametrenin farklı kuvvetleri çıkar ve oranlanınca parametre bulunur.",
+      yontem: [
+        "Her açılım için genel terimi yaz ve x'in üssünü k cinsinden bul.",
+        "Üssü sıfıra eşitleyip k'yi çöz; sabit terimi katsayısı ve işaretiyle yaz.",
+        "Verilen ilişkiyi kur.",
+        "Parametre sıfırdan farklı olduğu için küçük kuvvete böl ve çöz.",
+      ],
+      celdiriciler: [
+        { hata: "İkinci açılımdaki eksi işaretini tek kuvvette hesaba katmamak", uretir: "−4⁄15" },
+        { hata: "Katsayıları ters oranlamak", uretir: "15⁄4" },
+        { hata: "Sabit terim için x'in üssünü değil k'yi sıfır almak", uretir: "Sabit olmayan terimlerle kurulan denklem" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "a sıfırdan farklı bir gerçel sayı olmak üzere (x² + a⁄x)⁶ ifadesinin açılımındaki sabit terim ile (x³ − a⁄x)⁴ ifadesinin açılımındaki sabit terimin toplamı 0'dır. Buna göre a kaçtır? A) −4⁄15  B) 4⁄15  C) 4⁄5  D) 15⁄4  E) 4",
+        cevap: "Birinci açılım: x'in üssü 12 − 3k = 0 ⇒ k = 4, sabit terim C(6, 4) ⋅ a⁴ = 15a⁴. İkinci: 12 − 4k = 0 ⇒ k = 3, sabit terim C(4, 3) ⋅ (−a)³ = −4a³. 15a⁴ − 4a³ = 0 ⇒ a = 4⁄15 ⇒ cevap B",
+      },
+    },
+    {
+      id: "permutasyon-kombinasyon-tyt-10-sutunlu-yerlestirme-kosulu",
+      ad: "İki sıralı yerleştirme (öndeki arkadakinden önce çıkamaz koşulu)",
+      aciklama:
+        "Nesneler ön ve arka olmak üzere iki sıra hâlinde sütunlara yerleştirilir; iki türden nesne vardır ve bir sütunda belirli bir tür çiftin belirli bir sırada durması yasaktır. Önce türlerin sütunlara dağılım biçimleri sayılır, sonra her türün kendi içindeki sıralaması çarpılır.",
+      yontem: [
+        "Bir sütunun alabileceği tür düzenlerini yaz ve yasak olanı çıkar.",
+        "Her türden kaç nesne olduğunu kullanarak sütun düzenlerinin kaçar kez kullanılacağını bul.",
+        "Bu düzenlerin sütunlara kaç biçimde dağılacağını say.",
+        "Türlerin kendi içindeki sıralamalarıyla çarp (2! ⋅ 4! gibi).",
+      ],
+      celdiriciler: [
+        { hata: "Yasağı hiç uygulamamak (6!)", uretir: "720" },
+        { hata: "Yalnızca tür düzenlerini sayıp nesnelerin sıralamasını çarpmamak", uretir: "6" },
+        { hata: "Erken çıkacak iki arabanın aynı sütunda olmasını zorunlu sanmak", uretir: "144" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "Üç sütun ve her sütunda biri duvar tarafında (önde), biri çıkış tarafında (arkada) olmak üzere altı park yeri bulunan bir otoparka altı araba park edilecektir. Arabalardan ikisi saat 12.00'de, diğer dördü saat 17.00'de çıkacaktır. Saat 12.00'de çıkacak hiçbir arabanın hemen arkasında saat 17.00'de çıkacak bir araba bulunmamalıdır. Buna göre hangi arabanın hangi park yerine park edileceği kaç farklı şekilde belirlenebilir? A) 144  B) 216  C) 288  D) 360  E) 720",
+        cevap: "Erken çıkana E, geç çıkana G de. Bir sütunda (ön, arka) düzeni EE, GG ya da GE olabilir; EG yasaktır. İki E için: bir EE ve iki GG sütunu (3 dağılım) ya da iki GE ve bir GG sütunu (3 dağılım) ⇒ 6 tür düzeni. Arabaların sıralaması 2! ⋅ 4! = 48 ⇒ 6 ⋅ 48 = 288 ⇒ cevap C",
+      },
+    },
+    {
       id: "permutasyon-kombinasyon-tyt-06-binom-katsayi-iliskileri",
       ad: "Binomda katsayılar toplamı, terim sayısı ve katsayı simetrisi",
       aciklama:

@@ -138,6 +138,29 @@ const kb: TopicSoruTipleri = {
       kombinasyon: ["ozel-fonksiyon-turevleri", "turev-alma-kurallari"],
       ornek: { soru: "f(x)=sin(2x) ise f″(π/4) kaçtır?", cevap: "f′(x)=2cos(2x), f″(x)=−4sin(2x); sin(π/2)=1 ⇒ f″(π/4)=−4" },
     },
+    {
+      id: "ardisik-turev-08-iki-kosuldan-ikinci-turev",
+      ad: "İki koşuldan katsayıları bulup ikinci türevi hesaplama",
+      aciklama:
+        "Katsayıları bilinmeyen bir polinom çarpım biçiminde verilir; biri fonksiyonun, diğeri birinci türevin değeri olan iki koşul vardır. Çarpım açılıp polinom yazılır, iki koşuldan katsayılar bulunur ve ikinci türevin bir noktadaki değeri hesaplanır.",
+      yontem: [
+        "Çarpımı aç: x²(ax + b) = ax³ + bx².",
+        "Birinci türevi al: 3ax² + 2bx; iki koşulu denklem olarak yaz.",
+        "Denklem sistemini çöz.",
+        "İkinci türevi al: 6ax + 2b; istenen noktada hesapla.",
+      ],
+      celdiriciler: [
+        { hata: "İkinci türev yerine birinci türevi hesaplamak (f′(2))", uretir: "4" },
+        { hata: "İkinci türevde 2b terimini unutmak", uretir: "−12" },
+        { hata: "Çarpımı açmadan türevi 2x ⋅ a diye almak", uretir: "Tutarsız katsayılar" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "a ve b gerçel sayılar olmak üzere f(x) = x² ⋅ (ax + b) fonksiyonu için f(1) = 3 ve f′(1) = 5 olduğuna göre f″(2) değeri kaçtır? A) −12  B) −4  C) −1  D) 4  E) 8",
+        cevap: "f(x) = ax³ + bx²: a + b = 3. f′(x) = 3ax² + 2bx: 3a + 2b = 5 ⇒ a = −1, b = 4. f″(x) = 6ax + 2b ⇒ f″(2) = −12 + 8 = −4 ⇒ cevap B",
+      },
+    },
   ],
 };
 

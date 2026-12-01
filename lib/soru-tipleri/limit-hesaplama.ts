@@ -131,6 +131,28 @@ const kb: TopicSoruTipleri = {
         cevap: "u=∛x ⇒ (u−1)/(u³−1) = 1/(u²+u+1), u→1'de 1/3",
       },
     },
+    {
+      id: "limit-hesaplama-07-sonlu-limitten-parametre",
+      ad: "Sonlu limitten parametre bulma (payda sıfırsa pay da sıfır)",
+      aciklama:
+        "Parametreli iki fonksiyon için iki limit bilgisi verilir. Birincisi paydadaki fonksiyonun limit noktasında sıfır olduğunu gösterir. İkinci limit sonlu bir sayı olduğuna göre pay da o noktada sıfır olmalıdır; bu, ilk parametreyi verir. Sonra ortak çarpan sadeleştirilip limit hesaplanır ve kalan parametre bulunur.",
+      yontem: [
+        "Çarpımın limiti sıfırsa çarpanlardan biri sıfırdır; hangisinin sıfır olamayacağına bak (pozitif terimler).",
+        "Bölümün limiti sonlu ve payda sıfıra gidiyorsa pay da sıfıra gider: buradan limit noktasını bul.",
+        "Payı çarpanlarına ayır, ortak çarpanı sadeleştir.",
+        "Kalan ifadede yerine koyup verilen limite eşitle.",
+      ],
+      celdiriciler: [
+        { hata: "Pay sıfır olmalı koşulunu kullanmayıp a'yı bulamamak", uretir: "Yarım kalan çözüm" },
+        { hata: "b ve c'den yalnızca birini toplama katmak", uretir: "12" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "a, b ve c pozitif gerçel sayılar olmak üzere f(x) = ax² + 3 ve g(x) = (x − b)(x − c) fonksiyonları için x → a iken (f ⋅ g)(x) ifadesinin limiti 0, (f(x) − 30) ⁄ g(x) ifadesinin limiti −3'tür. Buna göre a + b + c toplamı kaçtır? A) 9  B) 12  C) 13  D) 15  E) 18",
+        cevap: "f(a) = a³ + 3 > 0 olduğundan g(a) = 0: a, b ya da c'ye eşittir (b = a diyelim). İkinci limit sonlu ⇒ f(a) = 30 ⇒ a³ = 27 ⇒ a = 3. (3x² − 27) ⁄ ((x − 3)(x − c)) = 3(x + 3) ⁄ (x − c) → 18 ⁄ (3 − c) = −3 ⇒ c = 9. Toplam 3 + 3 + 9 = 15 ⇒ cevap D",
+      },
+    },
   ],
 };
 
