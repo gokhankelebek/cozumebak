@@ -58,7 +58,7 @@ export const POSTS: BlogPost[] = [
       "sayi-problemleri",
       "hareket-problemleri",
     ],
-    status: "draft",
+    status: "published",
   },
   {
     slug: "2026-ayt-matematik-analizi",
