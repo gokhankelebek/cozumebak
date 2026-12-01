@@ -45,6 +45,25 @@ export const TAGS: Tag[] = [
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "2026-tyt-matematik-analizi",
+    title: "2026 TYT Matematik Analizi: 40 Sorunun Konu Dağılımı ve Zorluğu",
+    description:
+      "2026 TYT Temel Matematik testindeki 40 sorunun tamamını çözdük: 10 sayı, 10 problem, 10 geometri sorusu; kalan 10 soru cebir, kümeler, mantık, veri, sayma ve olasılıktan. Hangi soru neyi ölçtü, en zor bölüm neresiydi ve 2027'ye hazırlananlar bundan ne çıkarmalı? Her soru için aynı kalıpta, çözümlü bir benzer soruyla birlikte.",
+    seoTitle: "2026 TYT Matematik Analizi: Konu Dağılımı ve Zorluk",
+    date: "2026-11-30",
+    tags: ["yks", "calisma-teknikleri", "egitim"],
+    readingMinutes: 9,
+    relatedTopics: [
+      "rasyonel-sayilar",
+      "sayi-problemleri",
+      "hareket-problemleri",
+      "dortgenler-tyt",
+      "dik-ucgen-pisagor",
+      "veri-istatistik-tyt",
+    ],
+    status: "published",
+  },
+  {
     slug: "ikinci-yazililar-matematik",
     title: "İkinci Yazılılar: Sınıf Sınıf Matematik 2. Yazılı Rehberi (2026-2027)",
     description:
