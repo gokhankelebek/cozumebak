@@ -170,6 +170,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "bolme-bolunebilme-09-tekrarlayan-oruntu-harf-sayma",
+      ad: "Tekrarlayan örüntüde harf sayma (iki farklı periyot)",
+      aciklama:
+        "Bir kelime boşluk bırakılmadan art arda yazılarak satırlar oluşturulur; her satırın belirli bir konumundaki harf yazılmaz. Belirli bir harfin kaç kez yazıldığı sorulur. İki periyot vardır: kelimenin uzunluğu ve satırın uzunluğu. Önce harfin toplam sayısı bulunur, sonra yazılmayan konumlara denk gelenler çıkarılır.",
+      yontem: [
+        "Toplam harf sayısını kelime uzunluğuna böl: tam tekrar sayısı ve artan harfler.",
+        "Aranan harfin toplam sayısını bul (tam tekrarlar + artan kısımdakiler).",
+        "Yazılmayan konumların kelime içindeki sırasını kalanla izle: her satırda sıra, satır uzunluğunun kalanı kadar kayar.",
+        "Yazılmayan konumlardan aranan harfe denk gelenleri say ve toplamdan çıkar.",
+      ],
+      celdiriciler: [
+        { hata: "Yazılmayan harfleri hiç düşmemek", uretir: "67" },
+        { hata: "Her satırın kelimenin başından başladığını varsaymak", uretir: "75" },
+        { hata: "Yazılmayan her harfi A sayıp 15 düşmek", uretir: "52" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "KARADENİZ kelimesi arada hiç boşluk bırakılmadan tekrar edilerek her satırı 20 harften oluşan 15 satırlık bir sayfa hazırlanıyor. Arızalı bir yazıcı her satırın ilk harfini yazmıyor. Buna göre yazıcı bu sayfada toplam kaç adet A harfi yazmıştır? A) 52  B) 60  C) 64  D) 67  E) 75",
+        cevap: "300 harf = 33 ⋅ 9 + 3 ⇒ A sayısı 33 ⋅ 2 + 1 = 67 (artan KAR'da 1 tane). k. satırın ilk harfi kelimenin (1 + 2(k − 1)) sırasındaki harfidir (9'a göre kalan); A'lar 2. ve 4. sırada. 6., 7. ve 15. satırlar A ile başlar ⇒ 3 tanesi yazılmaz ⇒ 67 − 3 = 64 ⇒ cevap C",
+      },
+    },
+    {
       id: "bolme-bolunebilme-07-bolen-degisince",
       ad: "Bölen değişince kalan (ortak kalan / EKOK bağlantısı)",
       aciklama:

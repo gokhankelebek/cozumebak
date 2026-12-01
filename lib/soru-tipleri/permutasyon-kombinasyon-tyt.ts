@@ -136,6 +136,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "permutasyon-kombinasyon-tyt-08-esit-sayida-secim-yasakli-ikili",
+      ad: "İki listeden eşit sayıda seçim (yasaklı ikiliyle)",
+      aciklama:
+        "İki ayrı listeden seçim yapılır; iki listeden seçilen öge sayıları eşit olmalı ve en az birer öge seçilmelidir. Ayrıca belirli iki öge birlikte seçilemez. Seçilen öge sayısına göre durumlara ayrılır; her durumda tüm seçimlerden yasaklı ikiliyi içerenler çıkarılır.",
+      yontem: [
+        "Seçilecek öge sayısı k için durumları yaz (k = 1, 2, 3; kısa liste sınırı belirler).",
+        "Her k için tüm seçimleri say: C(5, k) ⋅ C(3, k).",
+        "Yasaklı ikilinin ikisini de içeren seçimleri say: ikisi sabitlenir, kalanlar seçilir.",
+        "Her durumda farkı al ve durumları topla.",
+      ],
+      celdiriciler: [
+        { hata: "Yasaklı ikiliyi hiç düşmemek", uretir: "55" },
+        { hata: "Yasağı yalnızca birer öge seçilen durumda düşmek", uretir: "54" },
+        { hata: "Üçer öge seçilen durumu unutmak", uretir: "36" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Bir pizzacıda 5 çeşit sebze ve 3 çeşit peynir vardır. Sebzelerden mantar ile peynirlerden rokfor aynı pizzada kullanılmamaktadır. Bir pizzaya en az bir çeşit sebze ve en az bir çeşit peynir konacak, sebze çeşidi sayısı peynir çeşidi sayısına eşit olacaktır. Buna göre malzeme seçimi kaç farklı şekilde yapılabilir? A) 36  B) 40  C) 46  D) 54  E) 55",
+        cevap: "Birer çeşit: 5 ⋅ 3 − 1 = 14. İkişer çeşit: C(5,2) ⋅ C(3,2) − C(4,1) ⋅ C(2,1) = 30 − 8 = 22. Üçer çeşit: C(5,3) ⋅ 1 − C(4,2) = 10 − 6 = 4. Toplam 14 + 22 + 4 = 40 ⇒ cevap B",
+      },
+    },
+    {
       id: "permutasyon-kombinasyon-tyt-06-binom-katsayi-iliskileri",
       ad: "Binomda katsayılar toplamı, terim sayısı ve katsayı simetrisi",
       aciklama:

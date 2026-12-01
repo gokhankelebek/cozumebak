@@ -106,6 +106,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "birinci-derece-denklem-08-dongusel-verme-esitleme",
+      ad: "Döngüsel değişimle eşitleme (herkes birini verir, toplamlar eşitlenir)",
+      aciklama:
+        "Üç kişinin elinde üzerinde sayılar yazan paketler vardır. Her kişi bir paketini sıradaki kişiye verir ve sonunda toplamlar eşitlenir. Hedef toplam, genel toplamın üçte biridir. Her kişi için 'verdiği' ve 'aldığı' paket arasındaki fark bellidir; bu farkları sağlayan paketler kişilerin elindeki sayılardan aranır.",
+      yontem: [
+        "Üç kişinin toplamlarını ve genel toplamı bul; hedef, genel toplamın üçte biridir.",
+        "Her kişi için denklem yaz: toplam − verdiği + aldığı = hedef.",
+        "Verilen paketleri tek bilinmeyene bağla (b = a + 3, c = a + 2 gibi).",
+        "a için adayları dene: bağlı paketlerin ikisi de ilgili kişinin elinde bulunmalı.",
+      ],
+      celdiriciler: [
+        { hata: "Yalnızca bir koşulu kontrol edip ilk uyan adayı seçmek", uretir: "6" },
+        { hata: "Hedef toplamı bulmadan toplamları ikişer ikişer eşitlemeye çalışmak", uretir: "Tutarsız, birden çok aday" },
+        { hata: "Alınan paketi sormuş gibi cevaplamak", uretir: "5" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Arda, Bora ve Cem'in dörder kutusu vardır. Kutuların içindeki bilye sayıları Arda'da 2, 3, 4, 6; Bora'da 2, 5, 6, 7; Cem'de 1, 2, 5, 8'dir. Arda Bora'ya, Bora Cem'e, Cem de Arda'ya kutularından birini veriyor ve son durumda üçünün bilye sayıları eşitleniyor. Buna göre Arda'nın Bora'ya verdiği kutuda kaç bilye vardır? A) 2  B) 3  C) 4  D) 5  E) 6",
+        cevap: "Toplamlar 15, 20, 16; genel toplam 51 ⇒ hedef 17. Arda a verir, c alır: 15 − a + c = 17 ⇒ c = a + 2. Bora a alır, b verir: 20 + a − b = 17 ⇒ b = a + 3. a = 3 için c = 5 (Cem'de var), b = 6 (Bora'da var) ✓; a = 6 için c = 8 var ama b = 9 yok; a = 2 ve a = 4 için b ya da c yok ⇒ cevap B) 3",
+      },
+    },
+    {
       id: "birinci-derece-denklem-05-cozum-kosulu",
       ad: "Çözümün olmaması / sonsuz olması (katsayı analizi)",
       aciklama:

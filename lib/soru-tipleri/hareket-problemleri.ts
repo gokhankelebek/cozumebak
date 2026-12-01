@@ -101,6 +101,53 @@ const kb: TopicSoruTipleri = {
       ornek: { soru: "Bir kamyon 50 km/sa hızla yola çıkıyor; 3 saat sonra aynı noktadan 80 km/sa hızla bir otomobil aynı yönde hareket ediyor. Otomobil çıkışından kaç saat sonra kamyona yetişir?", cevap: "ara = 50⋅3 = 150 km; t = 150∕(80−50) = 5 saat" },
     },
     {
+      id: "hareket-08-gidip-gelen-arac-ara-nokta",
+      ad: "Gidip gelen aracın ara noktadan geçiş saatleri",
+      aciklama:
+        "İki uç arasında sabit hızla gidip gelen bir araç, her uca vardığında belirli bir süre bekler. Yol üzerindeki bir ara noktadan art arda geçiş saatlerinden bazıları verilir, bir sonraki geçiş saati istenir. Ara nokta yolu iki parçaya böler; art arda iki geçiş arasındaki süre hangi uca gidildiğine göre değişir.",
+      yontem: [
+        "Ara noktanın iki uca uzaklığını süre olarak adlandır: A tarafı x, C tarafı y.",
+        "Bir geçişten sonraki geçişe kadar geçen süre, gidilen uca göre 2x + bekleme ya da 2y + beklemedir.",
+        "Verilen geçiş saatlerinden x ve y'yi bul.",
+        "Sıradaki geçiş hangi uçtan dönülerek olacaksa o süreyi ekle.",
+      ],
+      celdiriciler: [
+        { hata: "Geçişler arasındaki sürenin hep aynı olduğunu varsaymak (140 dakika eklemek)", uretir: "16.00" },
+        { hata: "Uçtaki beklemeyi eklememek", uretir: "14.40" },
+        { hata: "Son geçişe tüm turun süresini (2x + 2y + 2 bekleme) eklemek", uretir: "17.20" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "Doğrusal bir yol üzerindeki A ve C durakları arasında B durağı bulunmaktadır. A ile C arasında sabit hızla çalışan bir servis aracı, A ve C duraklarından her birine varışından 20 dakika sonra aynı yoldan aynı hızla geri dönmektedir. A durağından saat 09.00'da hareket eden araç B durağından 2. kez saat 11.20'de, 3. kez saat 13.40'ta geçmektedir. Buna göre araç B durağından 4. kez saat kaçta geçer? A) 14.40  B) 15.00  C) 15.20  D) 16.00  E) 17.20",
+        cevap: "A–B süresi x, B–C süresi y dakika olsun. 2. geçiş: x + 2y + 20 = 140 ⇒ x + 2y = 120. 2. ve 3. geçiş arası: 2x + 20 = 140 ⇒ x = 60, y = 30. 3. ve 4. geçiş arası: 2y + 20 = 80 dakika ⇒ 13.40 + 80 dk = 15.00 ⇒ cevap B",
+      },
+    },
+    {
+      id: "hareket-09-oran-araligindan-hiz",
+      ad: "Süre oranı aralığından hız aralığı (iki eşitsizliğin kesişimi)",
+      aciklama:
+        "Aynı sabit hızla iki farklı günde alınan yollar verilir. Günün hareket edilmeyen süresinin hareket edilen süreye oranının belirli bir aralıkta olduğu söylenir ve hızın alabileceği değer sorulur. Oran aralığı önce hareket süresinin aralığına, sonra her gün için hız aralığına çevrilir; iki aralığın kesişimi cevabı verir.",
+      yontem: [
+        "Hareket süresine t de: oran (24 − t) ⁄ t = 24⁄t − 1'dir.",
+        "Oran aralığını t aralığına çevir (3 < 24⁄t − 1 < 5 ⇒ 4 < t < 6).",
+        "Her gün için t = yol ⁄ hız yaz ve hız aralığını bul.",
+        "İki aralığın kesişimini al ve şıklarla karşılaştır.",
+      ],
+      celdiriciler: [
+        { hata: "Yalnızca ilk günün koşulunu kullanmak", uretir: "5" },
+        { hata: "Yalnızca ikinci günün koşulunu kullanmak", uretir: "7" },
+        { hata: "Oranı hareket süresinin tüm güne oranı sanmak", uretir: "Şıklardan hiçbirinin uymadığı küçük bir hız" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      kombinasyon: ["birinci-derece-denklem-tyt"],
+      ornek: {
+        soru: "Bir yürüyüşçü aynı sabit hızla yürüdüğü iki günün birinde 27 km, diğerinde 33 km yol almıştır. Bu iki günün her birinde yürümediği sürenin yürüdüğü süreye oranı 3 ile 5 arasındadır. Buna göre yürüyüşçünün bir saatte aldığı yol kilometre türünden aşağıdakilerden hangisi olabilir? A) 4  B) 5  C) 6  D) 7  E) 8",
+        cevap: "3 < 24⁄t − 1 < 5 ⇒ 4 < t < 6. Birinci gün: 4 < 27⁄v < 6 ⇒ 4,5 < v < 6,75. İkinci gün: 4 < 33⁄v < 6 ⇒ 5,5 < v < 8,25. Kesişim 5,5 < v < 6,75 ⇒ v = 6 ⇒ cevap C",
+      },
+    },
+    {
       id: "hareket-06-ortalama-hiz",
       ad: "Gidiş-dönüş ortalama hız (harmonik ortalama)",
       aciklama:
