@@ -71,6 +71,8 @@ import permutasyonKombinasyonTyt from "./permutasyon-kombinasyon-tyt";
 import olasilikTyt from "./olasilik-tyt";
 import kumelerTyt from "./kumeler-tyt";
 import mantikTyt from "./mantik-tyt";
+import fonksiyonGrafikTyt from "./fonksiyon-grafik-tyt";
+import veriIstatistikTyt from "./veri-istatistik-tyt";
 import katiCisimlerTyt from "./kati-cisimler-tyt";
 import integralKavrami from "./integral-kavrami";
 import integralDegiskenDegistirme from "./integral-degisken-degistirme";
@@ -205,6 +207,8 @@ const KB: Record<string, TopicSoruTipleri> = {
   [olasilikTyt.slug]: olasilikTyt,
   [kumelerTyt.slug]: kumelerTyt,
   [mantikTyt.slug]: mantikTyt,
+  [fonksiyonGrafikTyt.slug]: fonksiyonGrafikTyt,
+  [veriIstatistikTyt.slug]: veriIstatistikTyt,
   [katiCisimlerTyt.slug]: katiCisimlerTyt,
   // 9. sınıf (Maarif) — 2026-11-27. Okul yazılıları ve ülke geneli ortak sınav
   // için; arketipler ÖSYM kataloğundan değil, programın öğrenme çıktılarından.
