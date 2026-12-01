@@ -115,6 +115,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "ardisik-07-takvimde-ayni-gunler",
+      ad: "Takvimde aynı günlerin tarih toplamı",
+      aciklama:
+        "Bir ayın belirli bir gününe (örneğin çarşambalara) denk gelen tarihler 7'şer artan bir dizi oluşturur. Art arda iki günün tarih toplamları arasındaki fark verilir, ayın ilk gününün hangi gün olduğu sorulur. Fark küçükse iki günden eşit sayıda vardır; büyükse günlerden biri beş, diğeri dört kez geçmiştir ve ay o günle bitmiştir.",
+      yontem: [
+        "İki günden eşit sayıda varsa fark yalnızca gün sayısı kadar olur (4 ya da 5); verilen fark büyükse sayılar eşit değildir.",
+        "İlk günün tarihlerine s, s + 7, …, s + 28 de; ertesi günün dört tarihi s + 1, …, s + 22 olur.",
+        "Toplamları yaz: 5s + 70 ve 4s + 46; farkı s + 24'tür. Verilen farka eşitle.",
+        "s'den ayın ilk gününe geri say.",
+      ],
+      celdiriciler: [
+        { hata: "s'yi bulup geri saymadan o günün adını yazmak", uretir: "Çarşamba" },
+        { hata: "Geri sayarken bir gün kaydırmak", uretir: "Pazartesi" },
+        { hata: "İki günden de beşer tane olduğunu varsaymak (fark 5 çıkar)", uretir: "Çözümsüz sanmak" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "Bir aydaki her çarşamba günü için o ayın kaçıncı günü olduğunu gösteren sayıların toplamı bir kâğıda, her perşembe günü için o ayın kaçıncı günü olduğunu gösteren sayıların toplamı başka bir kâğıda yazılıyor. Kâğıtlara yazılan iki sayı arasındaki fark 26 olduğuna göre bu ayın ilk günü hangi gündür? A) Pazartesi  B) Salı  C) Çarşamba  D) Perşembe  E) Cuma",
+        cevap: "Fark 4 ya da 5 olmadığına göre beş çarşamba, dört perşembe vardır. Çarşambalar s, …, s + 28: toplam 5s + 70; perşembeler s + 1, …, s + 22: toplam 4s + 46. Fark s + 24 = 26 ⇒ s = 2. Ayın 2'si çarşamba ⇒ 1'i salı ⇒ cevap B (kontrol: 2 + 9 + 16 + 23 + 30 = 80, 3 + 10 + 17 + 24 = 54)",
+      },
+    },
+    {
       id: "ardisik-06-uc-terimler-ortalama",
       ad: "Uç terimlerin toplamı ve ortalama ilişkisi",
       aciklama:

@@ -139,6 +139,30 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "olasilik-tyt-08-olasiliktan-sayiyi-bulma",
+      ad: "Verilen olasılıktan sayıyı bulup ikinci olasılığı hesaplama",
+      aciklama:
+        "Bir gruptan iki öge seçilir; ikisinin de belirli bir türden olma olasılığı verilir, ama o türden kaç öge olduğu söylenmez. Önce olasılıktan bu sayı bulunur, sonra başka bir olayın (ikisinin de diğer türden olması gibi) olasılığı hesaplanır. İkinci olasılık birincinin tümleyeni değildir.",
+      yontem: [
+        "Tüm seçimleri say: C(n, 2).",
+        "Verilen olasılığı uygun seçim sayısına çevir: C(d, 2) = olasılık × C(n, 2).",
+        "d'yi bul (C(d, 2) = 6 ⇒ d = 4).",
+        "İstenen olayı diğer türün sayısıyla hesapla: C(n − d, 2) ⁄ C(n, 2).",
+      ],
+      celdiriciler: [
+        { hata: "İstenen olasılığı verilenin tümleyeni sanmak (100 − 5)", uretir: "95" },
+        { hata: "Yalnızca birinin defolu olma olasılığını hesaplamak", uretir: "40" },
+        { hata: "Defosuz oranını doğrudan yüzde olarak yazmak (12 ⁄ 16)", uretir: "75" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      kombinasyon: ["permutasyon-kombinasyon-tyt"],
+      ornek: {
+        soru: "Bir atölyede üretilen ve bazıları defolu olan 16 vazodan rastgele 2 tanesi seçilerek kalite kontrolü yapılıyor. Seçilen vazoların ikisinin de defolu olma olasılığı %5 olduğuna göre ikisinin de defosuz olma olasılığı yüzde kaçtır? A) 40  B) 55  C) 60  D) 75  E) 95",
+        cevap: "C(16, 2) = 120. C(d, 2) = 120 ⋅ 5 ⁄ 100 = 6 ⇒ d = 4 defolu, 12 defosuz. C(12, 2) ⁄ 120 = 66 ⁄ 120 = %55 ⇒ cevap B",
+      },
+    },
+    {
       id: "olasilik-tyt-06-toplam-olasilik-esit-olmayan-dallar",
       ad: "İki aşamalı seçim (dallar eşit olasılıklı değildir)",
       aciklama:

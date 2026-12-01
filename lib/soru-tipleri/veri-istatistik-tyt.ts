@@ -143,6 +143,30 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "veri-tyt-08-daire-grafigi-sure-dilimleri",
+      ad: "Daire grafiğinde süre dağılımı ve saat dilimleri",
+      aciklama:
+        "Art arda yapılan etkinliklerin sürelerinin dağılımı daire grafiğiyle verilir; dilimlerden yalnızca birinin açısı bilinir. Ek bilgi, bir etkinliğin belirli saat dilimlerine (2. saat, 3. saat) düşen sürelerinin oranıdır. Etkinlikler sırayla zaman çizgisine yerleştirilir; saat sınırı etkinliği iki parçaya böler.",
+      yontem: [
+        "Bilinen açıyı süreye çevir: açı ⁄ 360 × toplam süre.",
+        "Etkinlikleri sırayla zaman çizgisine yerleştir; saat sınırlarını (60., 120. dakika) işaretle.",
+        "İkinci etkinliğin sınırdan önceki parçası bellidir; oran bilgisinden sınırdan sonraki parçayı bul.",
+        "Kalan süre son etkinliğindir.",
+      ],
+      celdiriciler: [
+        { hata: "İkinci etkinliğin süresini cevap diye vermek", uretir: "60" },
+        { hata: "İlk etkinlikten sonra kalan sürenin tamamını son etkinliğe vermek", uretir: "105" },
+        { hata: "Açıyı doğrudan dakika saymak (150 dakika)", uretir: "30" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      kombinasyon: ["oran-oranti-tyt"],
+      ornek: {
+        soru: "Bir öğrenci hiç ara vermeden önce matematik, sonra fizik, en son kimya çalışmış ve toplam 3 saat çalışmıştır. Çalışma sürelerinin dağılımını gösteren daire grafiğinde matematik diliminin merkez açısı 150°'dir. Öğrencinin 2. saat içinde fiziğe ayırdığı süre, 3. saat içinde fiziğe ayırdığı sürenin 3 katıdır. Buna göre öğrenci kaç dakika kimya çalışmıştır? A) 30  B) 45  C) 60  D) 75  E) 105",
+        cevap: "Matematik: 150 ⁄ 360 ⋅ 180 = 75 dakika. Fizik 75. dakikada başlar; 2. saatte 120 − 75 = 45 dakika sürer, 3. saatte 45 ⁄ 3 = 15 dakika ⇒ fizik 60 dakika. Kimya: 180 − 75 − 60 = 45 dakika ⇒ cevap B",
+      },
+    },
+    {
       id: "veri-tyt-07-olculerden-veriyi-kurma",
       ad: "Ölçülerden veri grubunu kurma (ortalama, ortanca, açıklık birlikte)",
       aciklama:

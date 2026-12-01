@@ -202,6 +202,30 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "sayi-problemleri-11-toplamdan-yerlesim-olamaz",
+      ad: "Toplam bilgisinden yerleşimi çıkarma ('hangisi olamaz')",
+      aciklama:
+        "Numaralı odalar, dolaplar ya da kutular iki sıraya rastgele dizilmiştir; iki kişi çıkışa doğru yürürken önünden geçtiği numaraları toplar ve toplamlar verilir. Kişilerin kendi numaralarının toplamının hangi değeri alamayacağı sorulur. Büyük toplam yerleşimi neredeyse tek biçimde kilitler; küçük toplam birkaç duruma ayrılır.",
+      yontem: [
+        "Büyük toplamdan başla: en fazla kaç odanın önünden geçilebildiğine bak ve o toplamı veren numaraları bul.",
+        "Bu numaralar bir sırayı doldurur; o kişinin kendi odası sıranın sonundadır.",
+        "Küçük toplamı parçalarına ayır ve her parçalanış için ikinci kişinin olası odalarını yaz.",
+        "Bütün olası toplamları listele; şıklarda listede olmayan değer cevaptır.",
+      ],
+      celdiriciler: [
+        { hata: "Küçük toplamın tek parçalanışını (yalnızca 4) düşünmek", uretir: "6" },
+        { hata: "İki kişinin aynı sırada olabileceğini kontrol etmeden varsaymak", uretir: "Olmayan durumlardan gelen fazladan toplamlar" },
+        { hata: "Geçilen odaların numaralarını kişilerin kendi numaraları sanmak", uretir: "Toplamları 4 ve 11 ile aramak" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      kombinasyon: ["mantik-tyt"],
+      ornek: {
+        soru: "Bir koridorun iki yanında üçer oda vardır ve odalar 1'den 6'ya kadar rakamlarla rastgele numaralandırılmıştır. Koridorun bir ucunda çıkış kapısı bulunur. Farklı odalarda kalan Ece ve Defne odalarından çıkıp çıkışa doğru yürümüş; kendi odaları hariç, kendi sıralarında önünden geçtikleri odaların numaralarını toplayarak biri 4, diğeri 11 sayısını bulmuştur. Buna göre Ece ve Defne'nin oda numaralarının toplamı aşağıdakilerden hangisi olamaz? A) 3  B) 4  C) 5  D) 6  E) 7",
+        cevap: "11 yalnızca 5 + 6 ile olur: bu kişi sırasının en sonundadır, önünde 5 ve 6 vardır, kendi odası x ∈ {1, 2, 3, 4}. Diğer kişi karşı sıradadır (aynı sırada önünden 5 ya da 6 geçerdi). 4 = 4 ise x ile diğer oda {1, 2, 3} içinden: toplam 3, 4 ya da 5. 4 = 1 + 3 ise odalar 2 ve 4: toplam 6. Olası toplamlar 3, 4, 5, 6 ⇒ cevap E) 7",
+      },
+    },
+    {
       id: "sayi-problemleri-07-esitsizlik-en-az-en-cok",
       ad: "En az / en çok — eşitsizlikli sayı sorusu",
       aciklama:
