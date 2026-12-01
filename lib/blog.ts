@@ -45,6 +45,25 @@ export const TAGS: Tag[] = [
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "2026-ayt-matematik-analizi",
+    title: "2026 AYT Matematik Analizi: 40 Sorunun Konu Dağılımı ve Zorluğu",
+    description:
+      "2026 AYT Matematik testindeki 40 sorunun tamamını çözdük: trigonometri ve analitik geometriden beşer, limit-türev-integralden sekiz soru; ilk on sorunun dokuzu TYT konularından. En zor sorular hesap değil kavram sorusuydu. Hangi soru neyi ölçtü ve 2027'ye hazırlananlar bundan ne çıkarmalı? Her soru için aynı kalıpta, çözümlü bir benzer soruyla birlikte.",
+    seoTitle: "2026 AYT Matematik Analizi: Konu Dağılımı ve Zorluk",
+    date: "2026-12-01",
+    tags: ["yks", "calisma-teknikleri", "egitim"],
+    readingMinutes: 10,
+    relatedTopics: [
+      "sureklilik",
+      "artan-azalan-ekstremum",
+      "belirli-integral-teoremi",
+      "trigonometrik-ozdeslikler-ayt",
+      "dogru-analitik-ayt",
+      "limit-hesaplama",
+    ],
+    status: "published",
+  },
+  {
     slug: "2026-tyt-matematik-analizi",
     title: "2026 TYT Matematik Analizi: 40 Sorunun Konu Dağılımı ve Zorluğu",
     description:
