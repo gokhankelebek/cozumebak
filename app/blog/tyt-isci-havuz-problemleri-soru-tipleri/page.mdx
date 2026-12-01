@@ -1,0 +1,153 @@
+import { postMetadata } from "@/lib/seo";
+
+export const metadata = postMetadata("tyt-isci-havuz-problemleri-soru-tipleri");
+
+<BlogPost slug="tyt-isci-havuz-problemleri-soru-tipleri" />
+
+<p className="lead">İşçi ve havuz problemleri dışarıdan bakınca birbirine benzemeyen onlarca soru gibi görünür: ustalar, musluklar, delikler, yarıda bırakılan işler. Oysa hepsinin altında tek bir fikir var: süreyi hıza çevirmek. Bu yazıda o tek refleksi kuruyor, TYT'de karşına çıkan dört soru tipini ilk cümlesinden nasıl tanıyacağını gösteriyor ve her birini elle çözüyoruz.</p>
+
+Bir usta bir işi 20 günde, kalfası 30 günde bitiriyor. Birlikte kaç günde bitirirler? İlk akla gelen cevap 50'dir ve tamamen yanlıştır: iki kişi birlikte çalışınca iş uzamaz, kısalır. Hatanın sebebi basit: **süreler toplanmaz.** Toplanan şey, bir günde yapılan iştir.
+
+[2026 TYT'de](/blog/2026-tyt-matematik-analizi) 40 sorunun 10'u problemdi. Problemlerde cümleyi denkleme çevirmeyi [ayrı bir yazıda](/blog/tyt-matematik-problemleri-denklem-kurma) anlatmıştık; işçi ve havuz soruları o çevirinin en düzenli hâlidir, çünkü çeviri kuralı hiç değişmez.
+
+## Tek refleks: süreyi hıza çevir
+
+Tüm işi $1$ kabul et. Bir işi $a$ günde bitiren kişi, **bir günde işin $\dfrac{1}{a}$'ını** yapar. Soruda gördüğün her süreyi, daha ne sorulduğuna bakmadan, bu kesre çevir.
+
+Sonrası hep aynı üç hamle:
+
+- Aynı yönde çalışanların hızlarını **topla**, işi geri alanın hızını **çıkar**.
+- Yapılan iş $=$ hız $\times$ süre.
+- Biten iş ile kalan işin toplamı her zaman $1$'dir.
+
+Musluk da bir işçidir: işi havuzu doldurmaktır. Bu yüzden işçi ve havuz soruları iki ayrı konu değil, aynı sorunun iki kılığıdır. Fikrin ayrıntılı kuruluşu [yaş, işçi ve havuz problemleri](/konular/yas-isci-problemleri) konu sayfasında.
+
+## Tip 1 — Birlikte çalışma: hızları topla, tersini al
+
+**Nasıl tanırsın?** İlk cümle iki ayrı süre verir, soru cümlesinde "birlikte" kelimesi geçer.
+
+> Bir duvarı usta tek başına 20 günde, kalfa tek başına 30 günde örüyor. İkisi birlikte çalışırsa duvar kaç günde biter?
+
+Süreleri hıza çevir: usta günde işin $\dfrac{1}{20}$'sini, kalfa $\dfrac{1}{30}$'unu yapar. Birlikte bir günde:
+
+$$\dfrac{1}{20} + \dfrac{1}{30} = \dfrac{3}{60} + \dfrac{2}{60} = \dfrac{5}{60} = \dfrac{1}{12}$$
+
+Günde işin $\dfrac{1}{12}$'si bitiyorsa, işin tamamı bu kesrin tersi kadar sürer.
+
+Duvar **12 günde** biter.
+
+Cevabı tart: 12, hem 20'den hem 30'dan küçük. Birlikte çalışmanın süresi, en hızlı çalışanın süresinden bile kısa olmalıdır. Öyle çıkmadıysa bir yerde süre toplamışsındır.
+
+> **Refleks:** Süre görünce kesre çevir. Toplanan süre değil, hızdır.
+
+## Tip 2 — Biri sonradan katılıyor: işi aşamalara böl
+
+**Nasıl tanırsın?** Soruda "... saat sonra", "ardından", "ayrılıyor" gibi bir zaman kırılması vardır. Hız yolda değişir.
+
+> Boş bir depoyu A musluğu tek başına 9 saatte, B musluğu tek başına 18 saatte dolduruyor. Önce yalnız A açılıyor; 3 saat sonra B de açılıyor. Depo toplam kaç saatte dolar?
+
+Her aşamayı ayrı hesapla.
+
+**1. aşama (yalnız A, 3 saat):** A'nın saatlik işi $\dfrac{1}{9}$. Üç saatte dolan kısım $3 \cdot \dfrac{1}{9} = \dfrac{1}{3}$.
+
+**Kalan iş:** $1 - \dfrac{1}{3} = \dfrac{2}{3}$.
+
+**2. aşama (A ve B birlikte):** Saatlik iş $\dfrac{1}{9} + \dfrac{1}{18} = \dfrac{2}{18} + \dfrac{1}{18} = \dfrac{3}{18} = \dfrac{1}{6}$.
+
+Kalan işi bu hıza böl:
+
+$$\dfrac{2}{3} \div \dfrac{1}{6} = \dfrac{2}{3} \cdot 6 = 4 \text{ saat}$$
+
+Toplam süre $3 + 4 = 7$.
+
+Depo **7 saatte** dolar.
+
+Bu tipte net iki yerde kaybedilir: kalan işi $1$'den çıkarmayı unutmak ve soru toplam süreyi isterken yalnızca ikinci aşamayı (4 saat) işaretlemek. Son satırı yazmadan önce soru cümlesine bir kez daha bak.
+
+> **Refleks:** Hız değiştiği anda dur. O ana kadar ne bitti, geriye ne kaldı?
+
+## Tip 3 — Dolduran ve boşaltan: hızın işareti var
+
+**Nasıl tanırsın?** İlk cümlede "boşaltan musluk", "delik", "sızıntı" gibi işi geri alan biri vardır.
+
+> Bir su deposunu dolduran musluk boş depoyu 12 saatte dolduruyor; dipteki tahliye borusu dolu depoyu 20 saatte boşaltıyor. Depo boşken ikisi birlikte açılırsa depo kaç saatte dolar?
+
+Dolduranın hızı $+\dfrac{1}{12}$, boşaltanın hızı $-\dfrac{1}{20}$. Net saatlik dolum:
+
+$$\dfrac{1}{12} - \dfrac{1}{20} = \dfrac{5}{60} - \dfrac{3}{60} = \dfrac{2}{60} = \dfrac{1}{30}$$
+
+Depo **30 saatte** dolar.
+
+Yine tart: 30, musluğun tek başına süresi olan 12'den büyük. Olması gereken de bu, çünkü boru musluğun işini bozuyor. Cevabın 12'den küçük çıktıysa boşaltanı da toplamışsındır.
+
+> **Refleks:** Kim işi ileri götürüyor, kim geri alıyor? İleri götüren artı, geri alan eksi.
+
+## Tip 4 — Verim değişiyor: yeni hızı yaz, kalan işi ona böl
+
+Sitedeki [soru tipleri kataloğunda](/soru-tipleri/yas-isci-problemleri) ilk üç tipin çeldiricileri tek tek listeli. Bu dördüncü tip ise onların bir adım ötesi: çalışan aynı kalır, **hızı değişir.**
+
+**Nasıl tanırsın?** "Hızını iki katına çıkarıyor", "verimi yarıya düşüyor", "debisi azalıyor" gibi bir ifade görürsün. Tip 2'nin akrabasıdır; orada hız yeni biri katıldığı için değişiyordu, burada kişi aynı.
+
+> Bir terzi bir siparişi her gün aynı hızla çalışarak 24 günde bitirebiliyor. 6 gün çalıştıktan sonra hızını iki katına çıkarıyor. Sipariş toplam kaç günde biter?
+
+**1. aşama:** Terzinin günlük işi $\dfrac{1}{24}$. Altı günde biten kısım $6 \cdot \dfrac{1}{24} = \dfrac{1}{4}$.
+
+**Kalan iş:** $1 - \dfrac{1}{4} = \dfrac{3}{4}$.
+
+**Yeni hız:** $2 \cdot \dfrac{1}{24} = \dfrac{1}{12}$.
+
+**2. aşama:**
+
+$$\dfrac{3}{4} \div \dfrac{1}{12} = \dfrac{3}{4} \cdot 12 = 9 \text{ gün}$$
+
+Toplam süre $6 + 9 = 15$.
+
+Sipariş **15 günde** biter.
+
+Buradaki tuzak, hız iki katına çıktı diye 24'ün tamamını ikiye bölüp 12 demektir. Hız yalnızca **kalan iş** için değişti; ilk 6 gün eski hızla geçti.
+
+Bir de kısa yol var. Eski hızla kalan iş $24 - 6 = 18$ gün sürecekti. Hız iki katına çıkınca süre yarıya iner: $18 \div 2 = 9$ gün. Bu, [ters orantının](/konular/oran-oranti-tyt) ta kendisidir: aynı iş için hız kaç katına çıkarsa süre o kadar kat azalır.
+
+Bazen soru süreyi değil, **işin kesrini** verir:
+
+> Bir musluk boş bir havuzu 16 saatte dolduruyor. Havuzun $\dfrac{3}{4}$'ü dolduğu anda musluğun akışı yarıya düşüyor. Havuz toplam kaç saatte dolar?
+
+**1. aşama:** İşin $\dfrac{3}{4}$'ü eski hızla dolar: $\dfrac{3}{4} \div \dfrac{1}{16} = \dfrac{3}{4} \cdot 16 = 12$ saat.
+
+**Yeni hız:** $\dfrac{1}{2} \cdot \dfrac{1}{16} = \dfrac{1}{32}$.
+
+**2. aşama:** Kalan iş $\dfrac{1}{4}$'tür: $\dfrac{1}{4} \div \dfrac{1}{32} = \dfrac{1}{4} \cdot 32 = 8$ saat.
+
+Toplam süre $12 + 8 = 20$.
+
+Havuz **20 saatte** dolar.
+
+İşin dörtte biri için 8 saat, dörtte üçü için 12 saat. Hız düşünce küçük parça bile uzun sürer; cevabın 16'dan büyük çıkması bu yüzden doğal.
+
+> **Refleks:** Hız değiştiyse iki şeyi yeniden yaz: kalan iş ve yeni hız. Süre, ikisinin bölümüdür.
+
+## Dört tipi tek çatı altında topla
+
+| Ne görüyorsun? | Ne yapıyorsun? |
+| --- | --- |
+| İki süre ve "birlikte" | Hızları topla, tersini al (Tip 1) |
+| "... saat sonra", "ayrılıyor" | Aşamalara böl, kalan işi bul (Tip 2) |
+| "Boşaltan", "delik" | Geri alanın hızını çıkar (Tip 3) |
+| "Hızını artırıyor", "yarıya düşüyor" | Yeni hızı yaz, kalan işi ona böl (Tip 4) |
+
+Dördünün de ilk adımı **aynı**: süreyi hıza çevirmek. Gerisi, o hızların toplanması, çıkarılması ya da yolda değişmesinden ibaret.
+
+## Nasıl çalışmalı?
+
+1. **Her soruda ilk satıra yalnızca hızları yaz.** Denkleme geçmeden önce $\dfrac{1}{20}$, $\dfrac{1}{30}$ gibi kesirleri kâğıda dök. Refleks böyle oturur.
+2. **Cevabı tart.** Birlikte çalışma süresi en hızlıdan kısa, boşaltanlı süre dolduranın süresinden uzun olmalı. Bu kontrol beş saniye sürer.
+3. **Aşamalı sorularda zaman çizgisi çiz.** Hızın değiştiği anı işaretle; solunda biten işi, sağında kalan işi yaz.
+4. **Yanlışını tip olarak etiketle.** "Süre topladım", "kalan işi unuttum", "boşaltanı artı aldım" demek, "problemlerde kötüyüm" demekten çok daha işe yarar.
+
+Pratik için [konu sayfasındaki](/konular/yas-isci-problemleri) çözümlü soru setine geç; her tipin hangi yanlış şıkkı ürettiğini görmek için [soru tipleri ve tuzaklar](/soru-tipleri/yas-isci-problemleri) sayfasına bak. Aynı "hız çarpı süre" mantığı [hareket problemlerinde](/konular/hareket-problemleri) de karşına çıkacak; orada iş yerine yol var.
+
+Usta da musluk da aynı soruyu sorar: birim zamanda ne kadar iş? Onu yazdığın an, sorunun geri kalanı işlemdir.
+
+Takıldığın her soruda — çözüme bak. 🧡
+
+<BlogPostFooter slug="tyt-isci-havuz-problemleri-soru-tipleri" />
