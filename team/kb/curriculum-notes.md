@@ -28,7 +28,8 @@ proposing or writing anything. Do not keep a second copy of the topic list here.
 | --- | --- |
 | A topic explained ("limit konu anlatımı") | Topic page, or improve the existing one |
 | Solved questions on a topic ("türev soru çözümü") | Question set on the topic page |
-| Question types for an exam ("ayt integral soru tipleri") | Blog post |
+| Question types and traps for one topic ("havuz problemleri soru tipleri") | Soru tipleri page: `lib/soru-tipleri/<slug>.ts`, served at `/soru-tipleri/<slug>` |
+| Question types across a whole exam subject ("ayt integral soru tipleri") | Blog post, linking to the soru tipleri pages |
 | Study planning, curriculum news, exam analysis | Blog post |
 
 ## Open questions for the owner

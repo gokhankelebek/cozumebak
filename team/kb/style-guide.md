@@ -64,7 +64,12 @@ same idea with a new setup and new numbers.
 - `seoTitle` stays under about 60 characters when the title is longer.
 - The description says what the student gets, in one or two sentences.
 - Do not write a second page for a query an existing page already answers. Improve
-  the existing page instead.
+  the existing page instead. Check all three places before writing: `app/blog/`,
+  `app/konular/` and `lib/soru-tipleri/`.
+- One exception the site already uses: a narrative blog post may sit beside a
+  `/soru-tipleri/` catalogue page (as the AYT limit post does) when the brief says so
+  and states how the post differs. The post then links to the catalogue page and adds
+  something it lacks.
 
 ## Video scripts
 
