@@ -19,3 +19,8 @@ next-env.d.ts
 
 # vercel
 .vercel
+
+# content team: local data and working files
+/team/data/*.csv
+/team/data/*.zip
+/team/work/
