@@ -206,6 +206,29 @@ const kb: TopicSoruTipleri = {
         cevap: "Koşullu yanlış ⇒ p ve q doğru, r yanlış. K ve M, L'den ikişer sıra uzakta ⇒ L ortada (3.), K ve M uçlarda. M uçta olduğundan tek komşusu vardır; r yanlış olduğu için bu kişi N değildir, L ve K da değildir ⇒ P. Dizilim: M P L N K (ya da tersi) ⇒ cevap D",
       },
     },
+    {
+      id: "mantik-tyt-09-sayi-turu-onermeleri",
+      ad: "Önermeler sayı türü olunca (rasyonel, irrasyonel, tam sayı)",
+      aciklama:
+        "Önermeler 'a irrasyoneldir', 'a ⋅ b rasyoneldir', 'b ⁄ c tam sayıdır' gibi sayı türü cümleleridir. Bileşik önermenin doğruluk değeri verilir; şıklardaki sayı üçlülerinden hangisinin uyduğu sorulur. Önce mantık adımıyla her önermenin değeri bulunur, sonra şıklar köklü sayı işlemleriyle taranır.",
+      yontem: [
+        "Bileşik önermeyi çöz: (p ⇒ q′) ∨ r yanlışsa p doğru, q′ yanlış (q doğru) ve r yanlıştır.",
+        "Koşulları sade yaz: a irrasyonel, a ⋅ b rasyonel, b ⁄ c tam sayı değil.",
+        "Kökleri sadeleştir (√12 = 2√3, √27 = 3√3) ve her şıkta çarpımı ve bölümü hesapla.",
+        "Üç koşulu birlikte sağlayan tek şıkkı seç.",
+      ],
+      celdiriciler: [
+        { hata: "r'yi doğru almak (b ⁄ c tam sayı olan şıkkı seçmek)", uretir: "A ya da E" },
+        { hata: "q′ yanlışken q'yu da yanlış almak (a ⋅ b irrasyonel aramak)", uretir: "D" },
+        { hata: "Koşullu önermenin yanlışlığında p'yi yanlış almak (a rasyonel aramak)", uretir: "C" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "a, b ve c gerçel sayıları ile ilgili p: \"a sayısı bir irrasyonel sayıdır\", q: \"a ⋅ b sayısı bir rasyonel sayıdır\", r: \"b ⁄ c sayısı bir tam sayıdır\" önermeleri veriliyor. (p ⇒ q′) ∨ r önermesi yanlış olduğuna göre a, b ve c sayıları sırasıyla aşağıdakilerden hangisi olabilir? A) √2, √8, √2  B) √3, √12, √27  C) 2, √2, √8  D) √5, √10, √40  E) √6, √6, √6",
+        cevap: "p doğru, q doğru, r yanlış: a irrasyonel, a ⋅ b rasyonel, b ⁄ c tam sayı değil. A: 4 rasyonel ama √8 ⁄ √2 = 2 tam sayı ✗. B: √3 ⋅ √12 = 6 rasyonel, √12 ⁄ √27 = 2⁄3 tam sayı değil ✓. C: a rasyonel ✗. D: √50 irrasyonel ✗. E: bölüm 1 ✗ ⇒ cevap B",
+      },
+    },
   ],
 };
 

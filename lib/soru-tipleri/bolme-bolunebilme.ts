@@ -193,6 +193,30 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "bolme-bolunebilme-10-uc-kosullu-sayi",
+      ad: "Sayı, rakam toplamı ve rakam çarpımı için üç bölünebilme koşulu",
+      aciklama:
+        "Üç basamaklı bir sayının kendisi bir sayıya, rakamları toplamı ikinci bir sayıya, rakamları çarpımı üçüncü bir sayıya bölünür; sayı ya da rakamlarla ilgili bir değer istenir. En kısıtlayıcı koşul rakam toplamıdır: üç rakamın toplamı en çok 27'dir. 11 ile bölünebilme kuralı bununla birleşince ortadaki rakam bulunur.",
+      yontem: [
+        "Rakam toplamının alabileceği değerleri yaz (17'nin katı ve en çok 27 ise yalnızca 17).",
+        "11 kuralını uygula: a − b + c, 0 ya da 11'dir.",
+        "İki denklemi taraf tarafa çıkar: 2b bulunur; tek sayı çıkan durumu ele.",
+        "Kalan iki rakamın toplamı bilinir; çarpım koşulunu sağlayan ikiliyi seç.",
+      ],
+      celdiriciler: [
+        { hata: "a − b + c = 0 durumunu elemeden kullanmak (2b = 17)", uretir: "Tam sayı olmayan rakam" },
+        { hata: "Çarpım koşulunu kontrol etmeden ilk ikiliyi almak (5 ve 9: 539)", uretir: "135" },
+        { hata: "Sayının kendisini cevap diye vermek", uretir: "737" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      kombinasyon: ["sayi-basamaklari"],
+      ornek: {
+        soru: "Üç basamaklı bir doğal sayının kendisi 11'e, rakamları çarpımı 7'ye, rakamları toplamı 17'ye tam bölünmektedir. Buna göre bu sayının rakamları çarpımı kaçtır? A) 105  B) 126  C) 135  D) 147  E) 168",
+        cevap: "Rakamlar a, b, c: a + b + c = 17. 11 kuralı: a − b + c = 0 olsa 2b = 17 olurdu; o hâlde a − b + c = 11 ⇒ 2b = 6 ⇒ b = 3, a + c = 14. Çarpım 3ac, 7'ye bölünmeli ⇒ a ya da c 7'dir ⇒ a = c = 7. Sayı 737, rakamları çarpımı 147 ⇒ cevap D",
+      },
+    },
+    {
       id: "bolme-bolunebilme-07-bolen-degisince",
       ad: "Bölen değişince kalan (ortak kalan / EKOK bağlantısı)",
       aciklama:

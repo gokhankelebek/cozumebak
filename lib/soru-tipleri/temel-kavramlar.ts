@@ -140,6 +140,29 @@ const kb: TopicSoruTipleri = {
         cevap: "|−6|=6, |4|=4, |−3|=3, |1|=1 ⇒ −6",
       },
     },
+    {
+      id: "temel-kavramlar-07-asal-esitsizlik-taramasi",
+      ad: "Asal sayılarla eşitsizlik (dar aralıkta tarama)",
+      aciklama:
+        "Birbirinden farklı asal sayılar için dar aralıklı eşitsizlikler verilir ve asalların çarpımı istenir. Aralık dar olduğu için ifade yalnızca birkaç tam sayı değeri alabilir; küçük asallar sırayla denenir. İkinci eşitsizlik, birinciden kalan adaylardan birini eler.",
+      yontem: [
+        "Birinci eşitsizlikte p için küçük asalları dene: p ⋅ (p + 2q) ifadesi p'nin katıdır, aralıktaki p katlarına bak.",
+        "Her p için q'yu çöz; asal ve p'den farklı olmalı.",
+        "Kalan (p, q) adayları için ikinci eşitsizlikte r'yi ara.",
+        "Üç asalın farklı olduğunu kontrol et ve çarp.",
+      ],
+      celdiriciler: [
+        { hata: "İlk bulunan (p, q) = (3, 7) ikilisinde durmak", uretir: "r bulunamaz; soruyu bırakmak" },
+        { hata: "Asalların farklı olma koşulunu unutmak", uretir: "Tekrarlı asal içeren çarpımlar" },
+        { hata: "r'yi ikinci eşitsizlikte p + q yerine p ⋅ q ile aramak", uretir: "r bulunamaz" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Birbirinden farklı p, q ve r asal sayıları için 50 < p ⋅ (p + 2q) < 56 ve 84 < r ⋅ (p + q) < 90 eşitsizlikleri sağlanıyor. Buna göre p ⋅ q ⋅ r çarpımı kaçtır? A) 66  B) 105  C) 110  D) 165  E) 231",
+        cevap: "p = 3: 3 ⋅ (3 + 2q) = 51 ⇒ q = 7. p = 5: 5 ⋅ (5 + 2q) = 55 ⇒ q = 3. (3, 7) için 10r, 84 ile 90 arasında olamaz. (5, 3) için 8r = 88 ⇒ r = 11. Çarpım 5 ⋅ 3 ⋅ 11 = 165 ⇒ cevap D",
+      },
+    },
   ],
 };
 

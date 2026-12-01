@@ -136,6 +136,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "sayi-basamaklari-08-toplamin-rakam-kosulu",
+      ad: "Basamaklı toplamada rakam koşulu (eldeyi parite belirler)",
+      aciklama:
+        "Birer rakamı bilinmeyen iki sayı toplanır; toplamın rakamlarının hepsinin tek (ya da çift) ve birbirinden farklı olduğu söylenir. Bilinen rakamların toplamı yanlış paritede çıkıyorsa o basamağa elde gelmek zorundadır. Bu gözlem bilinmeyen rakamı birkaç adaya indirir.",
+      yontem: [
+        "Toplamayı basamak basamak yaz; her basamakta bilinen rakamların toplamına bak.",
+        "Bilinen toplam istenen paritede değilse alt basamaktan elde gelmelidir: bu, alt basamaktaki bilinmeyeni sınırlar.",
+        "Kalan adayları dene; rakamların farklı olma koşulunu uygula.",
+        "En soldaki basamakta elde çıkarsa yeni bir rakam (1) oluşur; onu da kontrol et.",
+      ],
+      celdiriciler: [
+        { hata: "Onlar basamağına elde gelmesi gerektiğini görmeyip A'yı küçük seçmek", uretir: "Onlar basamağı çift kalan toplamlar" },
+        { hata: "Rakamların farklı olma koşulunu unutmak (B = 4 ile 779)", uretir: "7" },
+        { hata: "Yüzler basamağında eldeye izin vermek (B = 6 ile 979)", uretir: "9" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Üç basamaklı 36A ve üç basamaklı B16 doğal sayılarının toplamından elde edilen sayının rakamları, birbirinden farklı tek sayılardır. Buna göre A + B toplamı kaçtır? A) 5  B) 6  C) 7  D) 8  E) 9",
+        cevap: "Onlar basamağı 6 + 1 = 7 tektir; elde gelirse çift olur, o hâlde birlerden elde gelmez: A + 6 < 10 ve tek ⇒ A = 1 ya da A = 3 (birler 7 ya da 9). Onlar basamağı 7 olduğundan birler 7 olamaz ⇒ A = 3, birler 9. Yüzler 3 + B tek, 7 ve 9'dan farklı ve tek basamak ⇒ B = 2 (yüzler 5). 363 + 216 = 579 ⇒ A + B = 5 ⇒ cevap A",
+      },
+    },
+    {
       id: "sayi-basamaklari-06-kosullu-sistem",
       ad: "Basamak koşullarından sayıyı bulma (iki koşullu sistem)",
       aciklama:

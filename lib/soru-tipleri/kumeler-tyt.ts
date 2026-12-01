@@ -153,6 +153,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "kumeler-tyt-09-venn-iliskisinden-kume-tanima",
+      ad: "Venn ilişkilerinden kümeyi tanıma (ayrık, alt küme, ortak eleman)",
+      aciklama:
+        "Tanımları sözle verilen birkaç sayı kümesi bir Venn şemasında harflerle gösterilir; hangi harfin hangi küme olduğu sorulur. Şemadaki üç tür ilişki okunur: hiç kesişmeyen kümeler (ayrık), biri diğerinin içinde olan kümeler (alt küme) ve kesişimin nereye düştüğü. Her ilişki tanımlarla eşleştirilir.",
+      yontem: [
+        "Tanımlar arasında ayrık olan ikiliyi bul (bir basamaklı ve iki basamaklı sayılar gibi).",
+        "Alt küme ilişkisini bul (birler basamağı 5 olan sayılar tek sayıların alt kümesidir).",
+        "Kalan küme üçüncü harftir; ikili kesişimlerin elemanlarını yaz.",
+        "Tek elemanlı bir kesişimin hangi kümede kaldığına bakarak ayrık ikiliyi birbirinden ayır.",
+      ],
+      celdiriciler: [
+        { hata: "Ayrık ikiliyi bulup hangisinin hangisi olduğunu rastgele seçmek", uretir: "B" },
+        { hata: "Asal sayıları tek sayıların alt kümesi sanmak (2'yi unutmak)", uretir: "Yanlış alt küme eşleştirmesi" },
+        { hata: "5'in iki basamaklı sayılar kümesinde olduğunu düşünmek", uretir: "B" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "A, B, C, D ve E kümeleri belirli bir sırayla asal sayılar, tek doğal sayılar, birler basamağı 5 olan doğal sayılar, bir basamaklı doğal sayılar ve iki basamaklı doğal sayılar kümelerini göstermektedir. Venn şemasında A ile B'nin ortak elemanı yoktur, D kümesi C'nin alt kümesidir ve D ∩ E kümesinin tek elemanı B kümesindedir. Buna göre iki basamaklı doğal sayılar kümesi hangi harfle gösterilmektedir?",
+        cevap: "Ayrık tek ikili bir basamaklı ve iki basamaklı sayılardır ⇒ A ve B. Alt küme ilişkisi: birler basamağı 5 olanlar ⊂ tek sayılar ⇒ D ve C; kalan E asal sayılardır. D ∩ E = {5} ve 5 bir basamaklıdır ⇒ B bir basamaklı, A iki basamaklı ⇒ A",
+      },
+    },
+    {
       id: "kumeler-tyt-06-kartezyen-listeden-kume-kurma",
       ad: "Kartezyen çarpım listesinden kümeleri geri kurma",
       aciklama:

@@ -115,6 +115,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "parabol-08-dusey-oteleme-kok-araligi",
+      ad: "Parabolü düşey öteleme (kökler arası uzaklık nasıl değişir)",
+      aciklama:
+        "Simetri ekseni y ekseni olan bir parabol yukarı ya da aşağı kaydırılır; her konumda x eksenini kestiği noktalar arasındaki uzaklık verilir ya da sorulur. Parabol y = k(x² − r²) biçiminde yazılır; t birim yukarı kayınca köklerin karesi r² − t ⁄ k olur. Uzaklık ötelemeyle doğrusal artmaz: kareler doğrusal değişir.",
+      yontem: [
+        "İlk konumdan r'yi bul: kökler arası uzaklık 2r'dir.",
+        "Parabolü y = k(x² − r²) yaz; t birim yukarı kaydırınca k(x² − r²) + t = 0 ⇒ x² = r² − t ⁄ k.",
+        "İkinci konumdaki uzaklıktan k'yi bul.",
+        "İstenen ötelemede x²'yi hesapla ve uzaklığı 2x olarak yaz.",
+      ],
+      celdiriciler: [
+        { hata: "Uzaklığın ötelemeyle doğrusal arttığını varsaymak (her birimde 4 artar)", uretir: "14" },
+        { hata: "Kökün kendisini uzaklık diye vermek", uretir: "5" },
+        { hata: "Toplam ötelemeyi 2 birim almak (1 + 2 yerine)", uretir: "2√17" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "Dik koordinat düzleminde simetri ekseni y ekseni olan bir parabolün x eksenini kestiği noktalar arasındaki uzaklık 2 birimdir. Bu parabol y eksenine paralel olacak biçimde 1 birim yukarı kaydırıldığında x eksenini kestiği noktalar arasındaki uzaklık 6 birim oluyor. Parabol aynı yönde 2 birim daha yukarı kaydırılırsa x eksenini kestiği noktalar arasındaki uzaklık kaç birim olur? A) 5  B) 2√17  C) 10  D) 12  E) 14",
+        cevap: "y = k(x² − 1). 1 birim yukarı: x² = 1 − 1 ⁄ k = 9 ⇒ k = −1⁄8. Toplam 3 birim yukarı: x² = 1 − 3 ⁄ k = 1 + 24 = 25 ⇒ x = ±5 ⇒ uzaklık 10 ⇒ cevap C",
+      },
+    },
+    {
       id: "parabol-06-dogru-kesisim",
       ad: "Parabol–doğru kesişimi (teğetlik, Δ analizi)",
       aciklama:

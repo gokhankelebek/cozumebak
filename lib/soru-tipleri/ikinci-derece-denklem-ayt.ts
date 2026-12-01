@@ -103,6 +103,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "ikinci-derece-denklem-08-diskriminant-vieta-iliskisi",
+      ad: "Diskriminant ile kökler toplamı arasında ilişki (parametre bulma)",
+      aciklama:
+        "Katsayıları bir parametreye bağlı denklemde diskriminantın kökler toplamının (ya da çarpımının) belirli bir katı olduğu söylenir; kökler çarpımı gibi başka bir değer istenir. Kökler toplamı çoğu zaman parametreden bağımsız bir sayı çıkar; diskriminant ise parametreye bağlı ikinci dereceden bir ifadedir. Parametrenin işaret koşulu iki adaydan birini eler.",
+      yontem: [
+        "Kökler toplamını ve çarpımını Vieta ile yaz: −b ⁄ a ve c ⁄ a.",
+        "Diskriminantı parametre cinsinden yaz: b² − 4ac.",
+        "Verilen ilişkiyi kur ve parametre için çıkan denklemi çöz.",
+        "İşaret koşuluna uyan değeri seç ve isteneni hesapla.",
+      ],
+      celdiriciler: [
+        { hata: "İşaret koşulunu unutup a = 1 almak", uretir: "−3" },
+        { hata: "Kökler çarpımında işareti kaçırmak (−3 ⁄ a yerine 3 ⁄ a)", uretir: "−3⁄4" },
+        { hata: "Kökler toplamını −2 almak (işaret hatası)", uretir: "Tam sayı olmayan a" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "a negatif bir gerçel sayı olmak üzere ax² − 2ax − 3 = 0 denkleminin diskriminantı, kökler toplamının 8 katına eşittir. Buna göre bu denklemin kökler çarpımı kaçtır? A) −3  B) −3⁄4  C) 1⁄4  D) 3⁄4  E) 3",
+        cevap: "Kökler toplamı 2a ⁄ a = 2. Δ = 4a² + 12a = 16 ⇒ a² + 3a − 4 = 0 ⇒ a = −4 (a = 1 negatif değil). Kökler çarpımı −3 ⁄ a = 3⁄4 ⇒ cevap D",
+      },
+    },
+    {
       id: "ikinci-derece-denklem-06-denklem-kurma",
       ad: "Dönüştürülmüş kökleri verilen denklemi kurma",
       aciklama:

@@ -114,6 +114,28 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "bileske-ters-08-kendisiyle-bileske",
+      ad: "Fonksiyonun kendisiyle bileşkesi ((f∘f)(a), büyük sayılarla)",
+      aciklama:
+        "Doğrusal bir f fonksiyonu için (f∘f)(a) istenir; sayılar bilerek büyük seçilir. Bileşkenin genel kuralını yazmaya gerek yoktur: f iki kez art arda uygulanır. İlk sonucun yeni girdi olduğu unutulmamalıdır.",
+      yontem: [
+        "f(a)'yı hesapla.",
+        "Çıkan sayıyı yeniden f'de yerine koy.",
+        "Genel kural istenmedikçe (f∘f)(x)'i açma: 25x − 672 gibi büyük katsayılar hata doğurur.",
+      ],
+      celdiriciler: [
+        { hata: "f'yi bir kez uygulayıp durmak", uretir: "23" },
+        { hata: "(f∘f)(27) yerine f(27) ⋅ f(27) hesaplamak", uretir: "529" },
+        { hata: "(f∘f)(27) yerine 2 ⋅ f(27) hesaplamak", uretir: "46" },
+      ],
+      zorluk: "Kolay",
+      sikCikar: false,
+      ornek: {
+        soru: "Gerçel sayılar kümesi üzerinde tanımlı f fonksiyonu için f(x) = 5x − 112 eşitliği sağlanıyor. Buna göre (f∘f)(27) değeri kaçtır? A) 3  B) 13  C) 23  D) 46  E) 529",
+        cevap: "f(27) = 135 − 112 = 23; f(23) = 115 − 112 = 3 ⇒ (f∘f)(27) = 3 ⇒ cevap A",
+      },
+    },
+    {
       id: "bileske-ters-06-karisik-deger",
       ad: "Bileşke + ters karışık değer: f⁻¹(g(a)) tarzı",
       aciklama:

@@ -146,6 +146,29 @@ const kb: TopicSoruTipleri = {
       ornek: { soru: "x < 0 olmak üzere √(9x²) − 2x ifadesinin eşiti nedir?", cevap: "√(9x²) = 3|x| = −3x ⇒ −3x − 2x = −5x" },
     },
     {
+      id: "koklu-ifadeler-09-koklu-denklem-zinciri",
+      ad: "Köklü denklem çifti (kökü yeni bilinmeyen alma)",
+      aciklama:
+        "İki köklü denklem verilir; birincisi tek bilinmeyenlidir, ikincisi birincinin sonucunu kullanır. Her denklemde iki taraf kare alınır; kare alınınca kök tek başına kalır. Kareyi almadan önce tarafların negatif olamayacağına bakılır, çünkü kare alma geçersiz kök üretebilir.",
+      yontem: [
+        "Birinci denklemde iki tarafın karesini al: x'ler sadeleşir, √x tek başına kalır.",
+        "x'i bul ve ikinci denklemde yerine koy.",
+        "İkinci denklemde √y'ye s de; kare alınca s'ye bağlı ikinci dereceden denklem çıkar.",
+        "Kökleri asıl denklemde dene: sol taraf negatif oluyorsa o kök atılır.",
+      ],
+      celdiriciler: [
+        { hata: "(√x + 2)² ifadesini x + 4 diye açmak (orta terimi unutmak)", uretir: "Çözümsüz bir eşitlik" },
+        { hata: "s'yi bulup y yerine yazmak (y = 6)", uretir: "22" },
+        { hata: "x yerine √x'i kullanmak (x = 4)", uretir: "40" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "x ve y gerçel sayılar olmak üzere √x + 2 = √(x + 20) ve 2√y − √x = √(y + 28) eşitlikleri sağlanıyor. Buna göre x + y toplamı kaçtır? A) 22  B) 40  C) 45  D) 52  E) 64",
+        cevap: "x + 4√x + 4 = x + 20 ⇒ √x = 4 ⇒ x = 16. √y = s olsun: 2s − 4 = √(s² + 28) ⇒ 4s² − 16s + 16 = s² + 28 ⇒ 3s² − 16s − 12 = 0 ⇒ s = 6 (s = −2⁄3 olamaz) ⇒ y = 36. Kontrol: 12 − 4 = 8 = √64 ✓. x + y = 52 ⇒ cevap D",
+      },
+    },
+    {
       id: "koklu-ifadeler-07-ic-ice-kokler",
       ad: "İç içe kökler (√(a√a) tipini kesirli üsse çevirme)",
       aciklama:
