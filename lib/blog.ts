@@ -45,6 +45,22 @@ export const TAGS: Tag[] = [
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "tyt-isci-havuz-problemleri-soru-tipleri",
+    title: "TYT İşçi ve Havuz Problemleri: 4 Soru Tipi ve Tek Refleks",
+    description:
+      "İşçi ve havuz problemlerinin hepsi tek fikre dayanır: süreyi hıza çevirmek. Birlikte çalışma, sonradan katılma, dolduran-boşaltan musluk ve verim değişimi tiplerini ilk cümlesinden tanımayı, elle çözülmüş özgün örneklerle anlatıyoruz.",
+    date: "2026-12-01",
+    tags: ["yks", "calisma-teknikleri", "egitim"],
+    readingMinutes: 7,
+    relatedTopics: [
+      "yas-isci-problemleri",
+      "oran-oranti-tyt",
+      "sayi-problemleri",
+      "hareket-problemleri",
+    ],
+    status: "draft",
+  },
+  {
     slug: "2026-ayt-matematik-analizi",
     title: "2026 AYT Matematik Analizi: 40 Sorunun Konu Dağılımı ve Zorluğu",
     description:
