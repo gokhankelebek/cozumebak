@@ -143,6 +143,29 @@ const kb: TopicSoruTipleri = {
         cevap: "(6x + a)(1 − x) = −6x² + (6 − a)x + a. İntegral: −2x³ + (6 − a)x² ⁄ 2 + ax; 0'dan 1'e: −2 + 3 − a⁄2 + a = 1 + a⁄2 = 12 ⇒ a = 22 ⇒ cevap B",
       },
     },
+    {
+      id: "belirli-integral-teoremi-08-birim-aralik-toplami",
+      ad: "Birim aralık integralleri verilen fonksiyon (f(kx) dönüşümüyle)",
+      aciklama:
+        "f'nin kuralı verilmez; yalnızca her a tam sayısı için a'dan a + 1'e integralinin değeri bilinir. f(kx)'in integrali istenir. Önce u = kx dönüşümüyle integral f'nin integraline çevrilir (sınırlar k ile çarpılır, önüne 1 ⁄ k gelir), sonra aralık birim parçalara bölünüp verilen kural her parçada kullanılır.",
+      yontem: [
+        "u = kx de: dx = du ⁄ k, sınırlar k ile çarpılır.",
+        "Yeni aralığı tam sayıdan tam sayıya birim parçalara ayır.",
+        "Her parçada verilen kuralı uygula ve topla.",
+        "Toplamı k'ye böl.",
+      ],
+      celdiriciler: [
+        { hata: "1 ⁄ k çarpanını unutmak", uretir: "27" },
+        { hata: "Sınırları k ile çarpmayı unutmak (−1'den 2'ye toplayıp 3'e bölmek)", uretir: "1" },
+        { hata: "Son birim aralığı da saymak (a = 6 dahil)", uretir: "40⁄3" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "Gerçel sayılar kümesi üzerinde tanımlı bir f fonksiyonu, her a tam sayısı için a'dan a + 1'e belirli integralinin 2a + 1'e eşit olması koşulunu sağlamaktadır. Buna göre f(3x) ifadesinin −1'den 2'ye belirli integrali kaçtır? A) 1  B) 3  C) 9  D) 40⁄3  E) 27",
+        cevap: "u = 3x ⇒ integral = (1 ⁄ 3) ⋅ (f'nin −3'ten 6'ya integrali). Birim aralıklar a = −3, −2, …, 5: toplam (2a + 1) = 2 ⋅ 9 + 9 = 27 ⇒ 27 ⁄ 3 = 9 ⇒ cevap C",
+      },
+    },
   ],
 };
 

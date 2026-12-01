@@ -170,6 +170,53 @@ const kb: TopicSoruTipleri = {
         cevap: "Alan = ½·8·6·sin30° = 24·(1/2) = 12",
       },
     },
+    {
+      id: "ucgende-trig-08-kenar-degisimiyle-ozel-ucgen",
+      ad: "Açı sabitken kenar değişince özel üçgen (kosinüs teoremine hazırlık)",
+      aciklama:
+        "Bir açısı 60° olan üçgende, bu açıyı oluşturan kenarlardan biri değiştirilince eşkenar, diğeri değiştirilince dik üçgen oluştuğu söylenir. 60°'lik açının kolları eşitse üçgen eşkenardır; kollardan biri diğerinin iki katıysa üçgen 30-60-90 dik üçgenidir. Bu iki koşul kenarları verir; karşı kenar kosinüs teoremiyle bulunur.",
+      yontem: [
+        "Eşkenar koşulu: 60°'lik açının iki kolu eşit olur; ilk denklemi yaz.",
+        "Dik üçgen koşulu: kollardan uzun olan, kısa olanın iki katıdır; ikinci denklemi yaz.",
+        "a ve b'yi çöz.",
+        "Kosinüs teoremi: c² = a² + b² − 2ab ⋅ cos 60° = a² + b² − ab.",
+      ],
+      celdiriciler: [
+        { hata: "Dik üçgende 60°'nin karşısını hipotenüs sanmak", uretir: "Tutarsız kenarlar" },
+        { hata: "Kosinüs teoreminde −ab yerine −2ab yazmak", uretir: "8" },
+        { hata: "c'yi Pisagor'la bulmak (a² + b²)", uretir: "√274" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "Kenarları a, b ve c olan bir üçgende c kenarının karşısındaki açı 60°'dir. Bu açı aynı kalmak şartıyla; a kenarı aynı kalıp b kenarı 8 birim artırılırsa eşkenar üçgen, b kenarı aynı kalıp a kenarı 1 birim azaltılırsa dik üçgen elde edilmektedir. Buna göre başlangıçta c kenarının uzunluğu kaç birimdir? A) 8  B) 11  C) 13  D) 14  E) 17",
+        cevap: "Eşkenar: a = b + 8. Dik üçgen (30-60-90): a − 1 = 2b ⇒ b + 7 = 2b ⇒ b = 7, a = 15. c² = 225 + 49 − 105 = 169 ⇒ c = 13 ⇒ cevap C",
+      },
+    },
+    {
+      id: "ucgende-trig-09-aci-iki-katina-cikinca",
+      ad: "Sabit uzunlukta açı iki katına çıkınca (sin 2x ⁄ sin x oranı)",
+      aciklama:
+        "Uzunluğu değişmeyen bir çubuk, rampa ya da bant zeminle x açısı yaparken ucunun yüksekliği bilinir; açı 2x olunca yüksekliğin kaç katına çıktığı verilir. Yükseklik uzunluk ⋅ sinüs olduğundan oran sin(2x) ⁄ sin x = 2cos x'tir. Böylece cos x bulunur ve ilk konumdaki yatay uzaklıkla birleşince uzunluk çıkar.",
+      yontem: [
+        "Yükseklikleri yaz: L ⋅ sin x ve L ⋅ sin(2x).",
+        "Oranla: sin(2x) ⁄ sin x = 2cos x = verilen kat.",
+        "cos x'i bul.",
+        "İlk konumda yatay uzaklık L ⋅ cos x'tir: L'yi çöz.",
+      ],
+      celdiriciler: [
+        { hata: "Açı iki katına çıkınca yüksekliğin de iki katına çıkacağını varsaymak", uretir: "Verilen oranla çelişki" },
+        { hata: "Yatay uzaklığı uzunluk sanmak", uretir: "60" },
+        { hata: "cos x yerine sin x ile bölmek (60 ⁄ (5 ⁄ 13))", uretir: "156" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      kombinasyon: ["trigonometrik-ozdeslikler-ayt"],
+      ornek: {
+        soru: "Uzunluğu sabit olan düz bir rampanın bir ucu zemindedir. Rampa zeminle x açısı yaparken zemindeki ucunun, diğer ucunun zemindeki izdüşümüne uzaklığı 60 cm'dir. Rampa ile zemin arasındaki açı 2x yapıldığında rampanın diğer ucunun zeminden yüksekliği 24⁄13 katına çıkmaktadır. Buna göre rampanın uzunluğu kaç cm'dir? A) 60  B) 65  C) 72  D) 78  E) 156",
+        cevap: "Yükseklikler L ⋅ sin x ve L ⋅ sin(2x) ⇒ oran 2cos x = 24⁄13 ⇒ cos x = 12⁄13. L ⋅ cos x = 60 ⇒ L = 65 ⇒ cevap B",
+      },
+    },
   ],
 };
 

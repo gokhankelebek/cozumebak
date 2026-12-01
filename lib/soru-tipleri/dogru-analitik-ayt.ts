@@ -168,6 +168,98 @@ const kb: TopicSoruTipleri = {
         cevap: "A′=(2⋅1−3, 2⋅4−(−2))=(−1, 10)",
       },
     },
+    {
+      id: "dogru-analitik-08-eksen-kesen-dogru-parcalari",
+      ad: "Doğru parçası hangi ekseni kesiyor? (bölge takibi)",
+      aciklama:
+        "Eksenler üzerinde olmayan noktalar art arda doğru parçalarıyla birleştirilir; her parçanın hangi eksenleri kestiği söylenir. Yalnızca x eksenini kesen parça y'nin işaretini, yalnızca y eksenini kesen parça x'in işaretini, ikisini birden kesen parça iki işareti de değiştirir. İlk noktanın bölgesinden başlanıp her noktanın bölgesi sırayla bulunur.",
+      yontem: [
+        "İlk noktanın koordinat işaretlerini yaz: (+, +) gibi.",
+        "Yalnız x ekseni kesiliyorsa ikinci işareti, yalnız y ekseni kesiliyorsa birinci işareti değiştir.",
+        "İki eksen de kesiliyorsa iki işareti de değiştir.",
+        "Aynı işaret çiftine sahip iki noktayı bul.",
+      ],
+      celdiriciler: [
+        { hata: "İki ekseni kesen parçada yalnızca bir işareti değiştirmek", uretir: "A ile E" },
+        { hata: "Bölgeleri saymadan son noktanın ilk noktayla aynı bölgeye döndüğünü varsaymak", uretir: "A ile E" },
+        { hata: "Yalnız y eksenini kesen iki parçayı tek parça gibi sayıp bir işaret değişimini atlamak", uretir: "A ile C ya da C ile E" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Dik koordinat düzleminde eksenler üzerinde olmayan A, B, C, D ve E noktalarından A birinci bölgededir. [AB] doğru parçası x ve y eksenlerini, [BC] doğru parçası yalnızca y eksenini, [CD] doğru parçası yalnızca y eksenini, [DE] doğru parçası yalnızca x eksenini kesmektedir. Buna göre hangi iki nokta aynı bölgededir? A) A ile C  B) A ile E  C) B ile D  D) B ile E  E) C ile E",
+        cevap: "A (+, +). [AB] iki ekseni keser ⇒ B (−, −). [BC] yalnız y eksenini keser ⇒ C (+, −). [CD] yalnız y eksenini keser ⇒ D (−, −). [DE] yalnız x eksenini keser ⇒ E (−, +). B ve D üçüncü bölgededir ⇒ cevap C",
+      },
+    },
+    {
+      id: "dogru-analitik-09-paralel-dogrular-eksen-farki",
+      ad: "Paralel iki doğru arası uzaklık (eksen kesim farklarından)",
+      aciklama:
+        "Paralel iki doğrunun denklemi verilmez; x eksenini kestikleri noktalar arasındaki uzaklık ve y eksenini kestikleri noktalar arasındaki uzaklık bilinir. Doğrulardan biri öteki doğrunun kesim noktasına taşınınca bu iki uzaklık bir dik üçgenin dik kenarları olur; doğrular arası uzaklık bu dik üçgenin hipotenüse ait yüksekliğidir.",
+      yontem: [
+        "İki farkı dik kenar kabul eden dik üçgeni düşün (hipotenüs doğrulardan birinin üzerindedir).",
+        "Hipotenüsü Pisagor'la bul.",
+        "Hipotenüse ait yükseklik = dik kenarların çarpımı ⁄ hipotenüs.",
+        "Bu yükseklik doğrular arası uzaklıktır.",
+      ],
+      celdiriciler: [
+        { hata: "Hipotenüsü uzaklık diye vermek", uretir: "25" },
+        { hata: "Kısa dik kenarı uzaklık diye vermek", uretir: "15" },
+        { hata: "İki farkın ortalamasını almak", uretir: "17,5" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Dik koordinat düzleminde birbirine paralel olan d₁ ve d₂ doğrularının x eksenini kestiği noktalar arasındaki uzaklık 15 birim, y eksenini kestiği noktalar arasındaki uzaklık 20 birimdir. Buna göre d₁ ve d₂ doğruları arasındaki uzaklık kaç birimdir? A) 10  B) 12  C) 15  D) 17,5  E) 25",
+        cevap: "Dik kenarları 15 ve 20 olan dik üçgenin hipotenüsü 25'tir; hipotenüse ait yükseklik 15 ⋅ 20 ⁄ 25 = 12 ⇒ doğrular arası uzaklık 12 ⇒ cevap B",
+      },
+    },
+    {
+      id: "dogru-analitik-10-orijinden-gecen-dogru-kose-degmesi",
+      ad: "Orijinden geçen doğrunun şekillere tek noktada değmesi (köşeden geçiş)",
+      aciklama:
+        "Bir dikdörtgen ve ona bitişik küçük bir kare vardır; orijinden geçen bir doğrunun her birini yalnızca birer noktada kestiği söylenir. Bir doğru çokgeni tek noktada kesiyorsa bir köşesinden geçiyor ve içine girmiyordur. Önce dikdörtgenin hangi köşesinin buna uygun olduğu bulunur; doğru belirlenince karenin konumu da belirlenir.",
+      yontem: [
+        "Dikdörtgenin köşelerini orijinle birleştir: doğrunun dikdörtgenin içine girmediği köşeyi seç.",
+        "Doğrunun denklemini yaz.",
+        "Karenin doğruya değebileceği köşeyi bul (kenarı üzerinde durduğu kenardan uzak olan köşe).",
+        "Karenin köşelerini yaz ve orijine en uzak olanı seç.",
+      ],
+      celdiriciler: [
+        { hata: "Doğruyu dikdörtgenin karşı köşesinden geçirmek (içinden geçer)", uretir: "Tek noktada kesmeyen doğru" },
+        { hata: "Kareyi doğrunun dikdörtgene değdiği köşeye yerleştirmek (aynı nokta olur)", uretir: "11" },
+        { hata: "Doğruya değen köşeyi en uzak nokta sanmak", uretir: "12" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "Dik koordinat düzleminde köşeleri A(6, 0), B(11, 0), C(11, 3) ve D(6, 3) olan bir dikdörtgen çiziliyor. Sonra bir kenarı bu dikdörtgenin uzun kenarlarından biri üzerinde bulunan ve alanı 1 birimkare olan bir kare çiziliyor. Orijinden geçen bir doğrunun kare ve dikdörtgenin her birini birbirinden farklı yalnızca birer noktada kestiği görülüyor. Buna göre karenin orijine en uzak noktasının koordinatları toplamı kaçtır? A) 11  B) 12  C) 13  D) 14  E) 15",
+        cevap: "Dikdörtgeni tek noktada kesen orijinli doğru D(6, 3) köşesinden geçer: y = x ⁄ 2 (C'den geçen doğru içinden geçer, y = 0 ise bir kenarı kapsar). Kare üst kenarın üzerindedir (3 ≤ y ≤ 4); doğru y = 4'te x = 8'den geçer ⇒ karenin sol üst köşesi (8, 4), kare 8 ≤ x ≤ 9. En uzak nokta (9, 4) ⇒ toplam 13 ⇒ cevap C",
+      },
+    },
+    {
+      id: "dogru-analitik-11-ardisik-simetri-dikdortgen",
+      ad: "Ardışık iki eksen simetrisiyle dikdörtgenin köşeleri",
+      aciklama:
+        "Bir dikdörtgenin köşesi önce düşey bir doğruya (x = b), sonra yatay bir doğruya (y = k) göre yansıtılarak diğer köşeler elde edilir. Düşey doğruya göre simetride y değişmez, x simetri doğrusuna göre yansır; yatay doğruya göre simetride x değişmez. Köşe koordinatları ve çevre bilgisinden bilinmeyenler bulunur.",
+      yontem: [
+        "x = b'ye göre simetri: (a, y) → (2b − a, y).",
+        "y = k'ye göre simetri: (x, y) → (x, 2k − y).",
+        "Son köşeyi verilen koordinatlarla eşitle.",
+        "Kenar uzunluklarını koordinat farklarından yaz ve çevreyi kullan.",
+      ],
+      celdiriciler: [
+        { hata: "Simetride 2b − a yerine b − a yazmak", uretir: "b'yi iki kat büyük bulmak" },
+        { hata: "Çevreyi kenarların toplamı (yarı çevre) gibi kullanmak", uretir: "a'yı negatif bulmak" },
+        { hata: "c'yi 2 ⋅ 5 − 3 yerine 5 + 3 hesaplamak", uretir: "23" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "a, b ve c pozitif gerçel sayılar olmak üzere dik koordinat düzleminde ABCD dikdörtgeninin A(a, 3) köşesinin x = b doğrusuna göre simetriği B köşesi, B köşesinin y = 5 doğrusuna göre simetriği ise C(12, c) köşesidir. ABCD dikdörtgeninin çevresi 20 birim olduğuna göre a + b + c toplamı kaçtır? A) 20  B) 21  C) 22  D) 23  E) 24",
+        cevap: "B(2b − a, 3), C(2b − a, 7) ⇒ c = 7 ve 2b − a = 12. Yükseklik 7 − 3 = 4, çevre 20 ⇒ genişlik 6 ⇒ a = 12 − 6 = 6, b = 9. Toplam 6 + 9 + 7 = 22 ⇒ cevap C",
+      },
+    },
   ],
 };
 

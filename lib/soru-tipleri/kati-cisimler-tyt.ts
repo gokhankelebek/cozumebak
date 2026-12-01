@@ -239,6 +239,29 @@ const kb: TopicSoruTipleri = {
         cevap: "İki dizilim var. Doğrusal dizilim 1×1×3 prizmadır; cisim köşegeni √(1²+1²+3²) = √11 ≈ 3,32. L biçiminde en büyük uzaklık ise √(2²+2²+1²) = 3'tür. √11 > 3 olduğundan en büyük uzaklık √11 birimdir.",
       },
     },
+    {
+      id: "kati-cisimler-tyt-10-esit-hacimli-silindirler",
+      ad: "Hacimleri eşit iki silindir (yarıçap–yükseklik değiş tokuşu)",
+      aciklama:
+        "Biri geniş ve sığ, diğeri dar ve yüksek iki dik dairesel silindirin hacimleri eşittir; üç ölçü verilir, dördüncüsü istenir. Hacimde π sadeleşir ve r² ⋅ h çarpımları eşitlenir. Yarıçap karesiyle girdiği için yükseklik k katına çıkınca yarıçap √k'ya bölünür.",
+      yontem: [
+        "İki hacmi yaz: π ⋅ r₁² ⋅ h₁ = π ⋅ r₂² ⋅ h₂.",
+        "π'yi sadeleştir.",
+        "Bilinmeyen yarıçapın karesini çöz.",
+        "Karekök al.",
+      ],
+      celdiriciler: [
+        { hata: "Karekök almayı unutmak", uretir: "9" },
+        { hata: "Yarıçapı kare almadan orantı kurmak (12 ⋅ 1,5 ⁄ 24)", uretir: "0,75" },
+        { hata: "Yükseklik oranının karekökünü ters almak", uretir: "48" },
+      ],
+      zorluk: "Kolay",
+      sikCikar: false,
+      ornek: {
+        soru: "Yarıçapı 12 cm, yüksekliği 1,5 cm olan dik dairesel silindir biçimindeki sığ bir kap ile yüksekliği 24 cm olan dik dairesel silindir biçimindeki dar bir kabın hacimleri eşittir. Buna göre dar kabın yarıçapı kaç cm'dir? A) 0,75  B) 2  C) 3  D) 6  E) 9",
+        cevap: "144 ⋅ 1,5 = r² ⋅ 24 ⇒ r² = 9 ⇒ r = 3 ⇒ cevap C",
+      },
+    },
   ],
 };
 

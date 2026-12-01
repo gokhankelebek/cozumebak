@@ -171,6 +171,29 @@ const kb: TopicSoruTipleri = {
         cevap: "Merkez (2,3), r=√(4+9+12)=5; |AM|=√(6²+8²)=10 ⇒ en uzak=10+5=15",
       },
     },
+    {
+      id: "cember-analitik-08-otelemeden-merkez-yaricap",
+      ad: "Öteleme bilgilerinden merkez ve yarıçap (eksen üzerindeki kiriş)",
+      aciklama:
+        "Çemberin denklemi verilmez; bir eksene teğet olduğu ve iki ayrı öteleme sonucunda ne olduğu söylenir. Yatay ötelemeden sonra y eksenini aynı noktalarda kesmesi, merkezin y eksenine göre simetrik konuma geçtiğini gösterir; düşey ötelemeden sonra merkezin x eksenine gelmesi yarıçapı verir. Merkez ve yarıçap bulununca eksen üzerindeki kiriş Pisagor'la hesaplanır.",
+      yontem: [
+        "Merkeze (h, k) de; eksene teğetlik |k| = r verir.",
+        "Yatay öteleme: yeni merkezin apsisi −h olmalı; öteleme miktarı 2|h|'dir.",
+        "Düşey öteleme merkezi x eksenine getiriyorsa öteleme miktarı |k| = r'dir.",
+        "y eksenindeki kiriş: 2√(r² − h²).",
+      ],
+      celdiriciler: [
+        { hata: "Öteleme miktarını h sanmak (h = 10)", uretir: "2√69" },
+        { hata: "Kirişin yarısını cevap vermek", uretir: "12" },
+        { hata: "Kirişi 2r sanmak", uretir: "26" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "Dik koordinat düzleminde x eksenine teğet olan bir çember y eksenini 2 noktada kesmektedir. Bu çember 10 birim sağa kaydırılırsa y eksenini aynı noktalarda keseceği, 13 birim yukarı kaydırılırsa merkezinin x ekseni üzerinde olacağı görülüyor. Buna göre başlangıçtaki çemberin y eksenini kestiği noktalar arasındaki uzaklık kaç birimdir? A) 10  B) 12  C) 2√69  D) 24  E) 26",
+        cevap: "Merkez (h, k): 10 birim sağa kayınca apsis −h olmalı ⇒ h + 10 = −h ⇒ h = −5. 13 birim yukarı kayınca k + 13 = 0 ⇒ k = −13 ve r = 13. Kiriş 2√(169 − 25) = 24 ⇒ cevap D",
+      },
+    },
   ],
 };
 
