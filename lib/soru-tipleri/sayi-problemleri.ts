@@ -155,6 +155,53 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "sayi-problemleri-09-sira-sutun-duzeni",
+      ad: "Sıra–sütun düzeni (iki farklı çıkarma aynı sonucu verir)",
+      aciklama:
+        "Nesneler eşit sıralar ve sütunlar hâlinde dizilidir; toplam sayı bilinir. İki farklı çıkarma planının (birkaç sıra ve sütun) aynı sayıda nesne bıraktığı söylenir. Bu eşitlik sıra ile sütun arasında bir bağıntı verir; toplam sayıyla birlikte düzen bulunur.",
+      yontem: [
+        "Sıra sayısına r, sütun sayısına c de: r ⋅ c toplamı verir.",
+        "a sıra ve b sütun çıkınca (r − a)(c − b) nesne kalır; iki planı eşitle.",
+        "Açınca r ⋅ c sadeleşir ve r ile c arasında doğrusal bir bağıntı kalır.",
+        "Bağıntıyı çarpımda yerine koy, düzeni bul ve kalanı hesapla.",
+      ],
+      celdiriciler: [
+        { hata: "Çıkarılan sıra ve sütunun kesişimindeki nesneleri iki kez saymak", uretir: "27" },
+        { hata: "Çıkarılanların sayısını cevap diye vermek", uretir: "36" },
+        { hata: "Kalanı (r − a) ⋅ c diye hesaplayıp sütunu unutmak", uretir: "33" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      kombinasyon: ["birinci-derece-denklem-tyt"],
+      ornek: {
+        soru: "Bir fidanlıkta 66 fidan, her sırada eşit sayıda ve her sütunda eşit sayıda fidan olacak biçimde dikilmiştir. Bahçıvan, 3 sıradaki ve 1 sütundaki tüm fidanları ya da 1 sıradaki ve 5 sütundaki tüm fidanları sökerse geriye aynı sayıda fidan kalacağını hesaplıyor. Buna göre geriye kaç fidan kalır? A) 27  B) 30  C) 33  D) 36  E) 40",
+        cevap: "(r − 3)(c − 1) = (r − 1)(c − 5) ⇒ −r − 3c + 3 = −5r − c + 5 ⇒ c = 2r − 1. r(2r − 1) = 66 ⇒ r = 6, c = 11. Kalan: 3 ⋅ 10 = 30 (kontrol: 5 ⋅ 6 = 30) ⇒ cevap B",
+      },
+    },
+    {
+      id: "sayi-problemleri-10-iki-sayim-bir-butun",
+      ad: "Aynı bütün için iki sayım (toplam kullanım ve farklı öge sayısı)",
+      aciklama:
+        "Bir bütünün kesirle verilen kısımları birer, ikişer, üçer kez kullanılır. İki ayrı sayım verilir: toplam kullanım sayısı ve en az bir kez kullanılan farklı öge sayısı. Bu iki sayım iki denklem verir; bütün bulunur ve hiç kullanılmayan ögeler istenir.",
+      yontem: [
+        "Bütüne n, bilinmeyen gruba x de; 'kalanın kesri'ni bütüne çevir (kalan 3n⁄4'ün 1⁄3'ü n⁄4'tür).",
+        "Kullanım denklemi: her grup, kullanım sayısıyla çarpılır.",
+        "Farklı öge denklemi: her grup bir kez sayılır.",
+        "İki denklemden n'yi bul; kullanılmayan = n − farklı öge sayısı.",
+      ],
+      celdiriciler: [
+        { hata: "Farklı kitap sayısını cevap diye vermek", uretir: "34" },
+        { hata: "Üçer kez alınan kitap sayısında durmak", uretir: "10" },
+        { hata: "Toplam kitap sayısında durmak", uretir: "48" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Bir kitaplıktaki kitapların 1⁄4'ü birer kez, geriye kalan kitapların 1⁄3'ü ikişer kez, bazı kitaplar da üçer kez ödünç alınmıştır. Toplam 66 ödünç alma işlemi yapılmış ve 34 farklı kitap ödünç alınmıştır. Buna göre kitaplıktaki kaç kitap hiç ödünç alınmamıştır? A) 10  B) 14  C) 24  D) 34  E) 48",
+        cevap: "n kitap, x tanesi üçer kez. İkişer kez alınanlar: (3n⁄4) ⋅ 1⁄3 = n⁄4. n⁄4 + 2 ⋅ n⁄4 + 3x = 66 ve n⁄4 + n⁄4 + x = 34 ⇒ x = 34 − n⁄2 ⇒ 3n⁄4 + 102 − 3n⁄2 = 66 ⇒ n = 48. Alınmayan: 48 − 34 = 14 ⇒ cevap B",
+      },
+    },
+    {
       id: "sayi-problemleri-07-esitsizlik-en-az-en-cok",
       ad: "En az / en çok — eşitsizlikli sayı sorusu",
       aciklama:

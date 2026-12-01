@@ -147,6 +147,29 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "bolme-bolunebilme-08-bolum-kalan-takasi",
+      ad: "Yeni tanımlı bölme ilişkisi (bölüm ile kalan yer değiştirir)",
+      aciklama:
+        "Soru kendi tanımını verir: iki sayıdan biri n'ye bölündüğünde elde edilen bölüm ve kalan, diğerinin n'ye bölümünden kalan ve bölüme eşitse bu sayılara özel bir ad verilir. Sayılardan biri bilinir, diğeri istenir. Tanımı okuyup bölme özdeşliğini iki kez uygulamak yeterlidir.",
+      yontem: [
+        "Bilinen sayıyı n'ye böl: bölümü ve kalanı yaz (43 = 8 ⋅ 5 + 3).",
+        "Aranan sayıda bölüm ile kalanı yer değiştir: bölüm 3, kalan 5.",
+        "Bölme özdeşliğiyle sayıyı kur: 8 ⋅ 3 + 5 = 29.",
+        "Kalanın bölenden küçük olduğunu kontrol et (5 < 8).",
+      ],
+      celdiriciler: [
+        { hata: "Böleni de değiştirip bölümle çarpmak (5 ⋅ 3 + 8)", uretir: "23" },
+        { hata: "Yer değiştirmeden aynı bölüm ve kalanla kurmak", uretir: "43 (sayılar farklı olmalı)" },
+        { hata: "Bölüm ile kalanı toplayıp bölenle çarpmak (8 ⋅ (5 + 3))", uretir: "64" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "n bir pozitif tam sayı olmak üzere, birbirinden farklı iki doğal sayıdan birinin n'ye bölünmesiyle elde edilen bölüm ve kalan, sırasıyla diğer sayının n'ye bölünmesiyle elde edilen kalan ve bölüme eşitse bu iki sayıya n-takas sayılar denir. m ve 43 sayıları 8-takas sayılar olduğuna göre m kaçtır? A) 23  B) 26  C) 29  D) 35  E) 64",
+        cevap: "43 = 8 ⋅ 5 + 3 ⇒ bölüm 5, kalan 3. m için bölüm 3, kalan 5 ⇒ m = 8 ⋅ 3 + 5 = 29 ⇒ cevap C",
+      },
+    },
+    {
       id: "bolme-bolunebilme-07-bolen-degisince",
       ad: "Bölen değişince kalan (ortak kalan / EKOK bağlantısı)",
       aciklama:

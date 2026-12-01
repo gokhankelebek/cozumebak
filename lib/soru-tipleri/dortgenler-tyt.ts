@@ -116,6 +116,30 @@ const kb: TopicSoruTipleri = {
       },
     },
     {
+      id: "dortgenler-tyt-08-cokgen-zinciri-kenar-sayma",
+      ad: "Düzgün çokgen zincirinde kenar sayma (yeni tanımlı sayı)",
+      aciklama:
+        "Eş düzgün çokgenler birer kenarları ortak olacak biçimde yan yana dizilir ve zincirdeki farklı kenarların sayısına bir ad verilir. Bu sayının belirli bir değer olabileceği çokgen türü sorulur. Geometri bilgisi neredeyse gerekmez: kural bir kez yazılınca soru bölünebilme sorusuna döner.",
+      yontem: [
+        "k tane n kenarlı çokgende toplam k ⋅ n kenar vardır; her ortak kenar iki kez sayılmıştır.",
+        "Zincirde k − 1 ortak kenar olur: farklı kenar sayısı k ⋅ n − (k − 1) = k ⋅ (n − 1) + 1.",
+        "Verilen değerden 1 çıkar: kalan sayı n − 1'e tam bölünmelidir.",
+        "Şıklardaki her çokgen için n − 1'i dene.",
+      ],
+      celdiriciler: [
+        { hata: "Ortak kenarları hiç düşmemek (k ⋅ n = 78 aramak)", uretir: "Üçgen ya da altıgen" },
+        { hata: "Ortak kenarları iki kez düşmek (k ⋅ n − 2(k − 1))", uretir: "Üçgen, kare ya da altıgen" },
+        { hata: "1 çıkarmayı unutup 78'i n − 1'e bölmek", uretir: "Üçgen ya da kare" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      kombinasyon: ["bolme-bolunebilme"],
+      ornek: {
+        soru: "Belirli sayıdaki eş düzgün çokgenin birer kenarları ortak olacak biçimde yan yana çizilmesiyle bir zincir oluşturuluyor. Zincirde çizilen farklı kenarların toplam sayısına zincirin kenar sayısı deniyor; örneğin üç düzgün altıgenden oluşan zincirin kenar sayısı 16'dır. Buna göre aşağıdaki çokgenlerden hangisiyle kenar sayısı 78 olan bir zincir oluşturulabilir? A) Eşkenar üçgen  B) Kare  C) Düzgün beşgen  D) Düzgün altıgen  E) Düzgün sekizgen",
+        cevap: "k çokgenli zincirde kenar sayısı k ⋅ (n − 1) + 1'dir (3 ⋅ 5 + 1 = 16 ✓). k ⋅ (n − 1) = 77 olmalı. 77; 2, 3, 4 ve 5'e bölünmez, 7'ye bölünür ⇒ n = 8, k = 11 ⇒ cevap E",
+      },
+    },
+    {
       id: "dortgenler-tyt-06-kosegen-alan-bolme",
       ad: "Köşegen ve iç noktayla alan bölme",
       aciklama:
