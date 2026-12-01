@@ -157,6 +157,53 @@ const kb: TopicSoruTipleri = {
         cevap: "π(5²−3²) = π(25−9) = 16π",
       },
     },
+    {
+      id: "cember-daire-tyt-08-donen-tekerde-yol-aci",
+      ad: "Dönen tekerlekte yol–açı ilişkisi (çevre bir tam turdur)",
+      aciklama:
+        "Tekerleğe bağlı bir tel döner; tekerleğin dışındaki sabit iki parçayla üst üste geldiği anlardaki yol uzunlukları verilir. Telin aynı parçayla art arda iki kez üst üste gelmesi arasında tekerlek bir tam tur atar: aradaki yol tekerleğin çevresidir. İki farklı parçaya ulaşma arasındaki yol ise aralarındaki açıyla orantılıdır.",
+      yontem: [
+        "Aynı parçayla iki karşılaşma arasındaki yol farkını al: bu çevredir.",
+        "İki farklı parçayla ilk karşılaşmalar arasındaki yol farkını al.",
+        "Oranla: açı = (yol farkı ⁄ çevre) ⋅ 360°.",
+        "Dar açı isteniyorsa ve sonuç 180°'den büyükse 360°'ye tamamla.",
+      ],
+      celdiriciler: [
+        { hata: "Çevreyi ikinci karşılaşmadaki toplam yol (300) sanmak", uretir: "60" },
+        { hata: "Açıyı ilk karşılaşmadaki yolla (60 cm) hesaplamak", uretir: "90" },
+        { hata: "Yol farkını çevreye değil 360'a oranlamak", uretir: "50" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      kombinasyon: ["oran-oranti-tyt"],
+      ornek: {
+        soru: "Bir tekerleğin merkezine bağlı kırmızı ve mavi iki parça tekerlekle birlikte dönmemekte, siyah bir tel ise tekerlekle birlikte dönmektedir. Tekerlek aynı yönde yuvarlanırken başlangıçtan itibaren 60 cm yol aldığında siyah tel ilk kez mavi parçayla, 110 cm yol aldığında ilk kez kırmızı parçayla, 300 cm yol aldığında ikinci kez mavi parçayla üst üste geliyor. Buna göre kırmızı ve mavi parçalar arasındaki dar açının ölçüsü kaç derecedir? A) 50  B) 60  C) 72  D) 75  E) 90",
+        cevap: "Mavi parçayla iki karşılaşma arası 300 − 60 = 240 cm: tekerleğin çevresi. Maviden kırmızıya 110 − 60 = 50 cm ⇒ açı 50 ⁄ 240 ⋅ 360° = 75° ⇒ cevap D",
+      },
+    },
+    {
+      id: "cember-daire-tyt-09-ayni-noktadan-kirisler",
+      ad: "Aynı noktadan çizilen kirişler (eşit kirişler çapa göre simetriktir)",
+      aciklama:
+        "Çember üzerindeki bir noktadan birkaç kiriş çizilir; en uzun kirişin uzunluğu ve iki kirişin eşit olduğu bilgisi verilir. Bir noktadan çizilen eşit iki kiriş, o noktadan geçen çapa göre simetriktir; aralarında tam ortada kalan kiriş çaptır. Çap bulununca uzunluğu bilinen kirişin gördüğü merkez açı ve yay uzunluğu hesaplanır.",
+      yontem: [
+        "Eşit iki kirişin tam ortasındaki kirişi bul: bu çaptır ve en uzun kiriştir.",
+        "Yarıçapı yaz.",
+        "Uzunluğu verilen kirişin merkez açısını bul: kiriş = 2r ⋅ sin(açı ⁄ 2).",
+        "Yay uzunluğu = 2πr ⋅ (merkez açı ⁄ 360°).",
+      ],
+      celdiriciler: [
+        { hata: "En uzun kirişi yarıçap sanmak (r = 24)", uretir: "Kirişe uymayan bir merkez açı" },
+        { hata: "Merkez açı yerine çevre açıyı (45°) kullanmak", uretir: "3π" },
+        { hata: "Küçük yay yerine büyük yayı vermek", uretir: "18π" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      ornek: {
+        soru: "Bir çemberin P noktasından sırasıyla [PK], [PL], [PM], [PN] ve [PR] kirişleri çizilmiştir; art arda gelen her iki kiriş arasındaki açılar birbirine eşittir. Bu beş kirişten en uzun olanın uzunluğu 24 birim olup [PK] ve [PM] kirişlerinin uzunlukları eşittir. [PR] kirişinin uzunluğu 12√2 birim olduğuna göre, üzerinde diğer kirişlerin uç noktaları bulunmayan PR yayının uzunluğu kaç birimdir? A) 3π  B) 4π  C) 6π  D) 9π  E) 18π",
+        cevap: "[PK] ve [PM] eşit olduğundan ortalarındaki [PL] çaptır: 2r = 24, r = 12. 12√2 = 2 ⋅ 12 ⋅ sin(açı ⁄ 2) ⇒ merkez açı 90°. Yay uzunluğu 2π ⋅ 12 ⋅ 90 ⁄ 360 = 6π ⇒ cevap C",
+      },
+    },
   ],
 };
 

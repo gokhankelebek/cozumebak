@@ -119,6 +119,29 @@ const kb: TopicSoruTipleri = {
       kombinasyon: ["parabol-ayt", "belirli-integral-teoremi"],
       ornek: { soru: "k>0 olmak üzere y=x² parabolü ile y=k doğrusu arasındaki alan 36 birimkare ise k kaçtır?", cevap: "Kesişim x=±√k; A=∫₋√ₖ^√ₖ(k−x²)dx = (4/3)k^(3/2) = 36 ⇒ k^(3/2)=27 ⇒ k=9" },
     },
+    {
+      id: "integralde-alan-07-uc-bolge-siralama",
+      ad: "İki eğrinin ayırdığı bölgeleri sıralama (dikdörtgen içinde)",
+      aciklama:
+        "Orijinde ve bir noktada daha kesişen iki eğri, köşeleri orijin ve kesişim noktası olan dikdörtgeni üç bölgeye ayırır: üstteki eğrinin üstü, iki eğrinin arası ve alttaki eğrinin altı. Bölgelerin alanlarının sıralaması sorulur. Her eğrinin altındaki alan integralle, kalan bölgeler çıkarmayla bulunur.",
+      yontem: [
+        "Kesişim noktasını bul; dikdörtgenin alanını hesapla.",
+        "Alttaki eğrinin altındaki alanı integralle bul.",
+        "Üstteki eğrinin altındaki alanı bul; farkı aradaki bölgedir.",
+        "Dikdörtgenden üstteki eğrinin altını çıkar: en üstteki bölge.",
+      ],
+      celdiriciler: [
+        { hata: "Şekle bakarak göz kararı sıralamak", uretir: "M < K < S" },
+        { hata: "Aradaki bölge için integralleri toplamak", uretir: "M'yi en büyük bulmak" },
+        { hata: "Üstteki bölgeyi dikdörtgenden değil eğriler farkından hesaplamak", uretir: "K = M" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "Dik koordinat düzleminde y = x² ve y = 3x fonksiyonlarının grafikleri orijinde ve (3, 9) noktasında kesişmektedir. Köşeleri (0, 0), (3, 0), (3, 9) ve (0, 9) olan dikdörtgende y = 3x doğrusunun üstünde kalan bölgenin alanı K, iki grafik arasında kalan bölgenin alanı M, y = x² eğrisinin altında kalan bölgenin alanı S'dir. Buna göre K, M ve S'nin doğru sıralanışı nedir?",
+        cevap: "Dikdörtgen 27. S: x²'nin 0'dan 3'e integrali = 9. Doğrunun altı: 3 ⋅ 9 ⁄ 2 = 13,5 ⇒ M = 13,5 − 9 = 4,5. K = 27 − 13,5 = 13,5 ⇒ M < S < K",
+      },
+    },
   ],
 };
 

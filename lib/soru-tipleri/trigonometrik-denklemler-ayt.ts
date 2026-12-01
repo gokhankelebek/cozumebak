@@ -156,6 +156,29 @@ const kb: TopicSoruTipleri = {
         cevap: "(2sinx+1)(sinx−1)=0 ⇒ sinx=1: π/2; sinx=−1/2: 7π/6, 11π/6 ⇒ 3 kök",
       },
     },
+    {
+      id: "trig-denklem-08-carpana-ayrilan-kokler-toplami",
+      ad: "Özdeşlikle çarpanlara ayrılan denklem (köklerin toplamı)",
+      aciklama:
+        "Denklemde sin²x, cos²x ve sin(2x) birlikte bulunur ve sağ taraf 1'dir. 1 yerine sin²x + cos²x yazılınca terimler sadeleşir ve ortak çarpan parantezine alınabilir. Çarpanı bölerek sadeleştirmek kök kaybettirir; her çarpan ayrı ayrı sıfıra eşitlenir ve verilen aralıktaki bütün kökler toplanır.",
+      yontem: [
+        "sin(2x) = 2sin x ⋅ cos x yaz; 1'i karşıya atıp 1 − cos²x = sin²x (ya da tersi) kullan.",
+        "Ortak çarpanı paranteze al; bölerek sadeleştirme.",
+        "Her çarpanı sıfıra eşitle ve aralıktaki kökleri bul.",
+        "Aralığın uçlarının dahil olup olmadığına bak, sonra topla.",
+      ],
+      celdiriciler: [
+        { hata: "sin²x'i bölerek sadeleştirip sin x = 0 kökünü kaybetmek", uretir: "2π" },
+        { hata: "cos x = 1⁄2 için yalnızca π⁄3'ü almak", uretir: "4π⁄3" },
+        { hata: "Aralığa dahil olmayan 0 ve 2π'yi de saymak", uretir: "5π" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "0 < x < 2π olmak üzere cos²x + sin(2x) ⋅ sin x = 1 eşitliğini sağlayan x değerlerinin toplamı kaçtır? A) 4π⁄3  B) 2π  C) 3π  D) 4π  E) 5π",
+        cevap: "sin(2x) ⋅ sin x = 2sin²x ⋅ cos x ve 1 − cos²x = sin²x ⇒ 2sin²x ⋅ cos x = sin²x ⇒ sin²x ⋅ (2cos x − 1) = 0. sin x = 0 ⇒ x = π; cos x = 1⁄2 ⇒ x = π⁄3, 5π⁄3. Toplam π + 2π = 3π ⇒ cevap C",
+      },
+    },
   ],
 };
 

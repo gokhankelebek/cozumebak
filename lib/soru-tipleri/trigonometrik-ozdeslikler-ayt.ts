@@ -158,6 +158,52 @@ const kb: TopicSoruTipleri = {
         cevap: "2sin45°⋅cos30° = 2⋅(√2/2)⋅(√3/2) = √6/2",
       },
     },
+    {
+      id: "trig-ozdeslik-08-dorduncu-kuvvet-sadelestirme",
+      ad: "Dördüncü kuvvetli ifadeyi sadeleştirme (sin⁴ + cos⁴ ve sin²2x)",
+      aciklama:
+        "Pay ya da paydada sin⁴x, cos⁴x ve sin²(2x) birlikte bulunur. Anahtar özdeşlik: sin⁴x + cos⁴x = 1 − 2sin²x ⋅ cos²x = 1 − (1 ⁄ 2)sin²(2x). Bu yüzden sin⁴x + cos⁴x + (1 ⁄ 2)sin²(2x) = 1'dir. Farklar ise iki kare farkıyla cos(2x)'e iner: cos⁴x − sin⁴x = cos(2x).",
+      yontem: [
+        "sin²(2x) = 4sin²x ⋅ cos²x yaz.",
+        "Dördüncü kuvvetlerin toplamını tam kareye tamamla: (sin²x + cos²x)².",
+        "Farkları iki kare farkıyla aç.",
+        "Kalan ifadeyi iki kat açı formülleriyle tek fonksiyona indir.",
+      ],
+      celdiriciler: [
+        { hata: "sin⁴x + cos⁴x = 1 sanmak", uretir: "Sadeleşmeyen bir pay" },
+        { hata: "Paydadaki 6sin x ⋅ cos x'i sin(2x) saymak (3 çarpanını unutmak)", uretir: "3cosec(2x)" },
+        { hata: "1 ⁄ sin(2x) ifadesini sec(2x) diye adlandırmak", uretir: "sec(2x)" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "(3sin⁴x + 3cos⁴x + (3 ⁄ 2)sin²(2x)) ⁄ (6sin x ⋅ cos x) ifadesinin sadeleştirilmiş biçimi aşağıdakilerden hangisidir? A) sin(2x)  B) cos(2x)  C) sec(2x)  D) cosec(2x)  E) tan(2x)",
+        cevap: "(3 ⁄ 2)sin²(2x) = 6sin²x ⋅ cos²x ⇒ pay = 3(sin⁴x + 2sin²x ⋅ cos²x + cos⁴x) = 3(sin²x + cos²x)² = 3. Payda 3sin(2x) ⇒ 1 ⁄ sin(2x) = cosec(2x) ⇒ cevap D",
+      },
+    },
+    {
+      id: "trig-ozdeslik-09-carpimlardan-toplam-aci",
+      ad: "cos x ⋅ cos y ve sin x ⋅ sin y verilince sin(x + y)",
+      aciklama:
+        "İki çarpım verilir: cos x ⋅ cos y ve sin x ⋅ sin y. İstenen sin x ⋅ cos y + cos x ⋅ sin y, yani sin(x + y)'dir; ama verilenlerden doğrudan çıkmaz. Çarpımların farkı cos(x + y)'yi verir; açıların aralığı bilindiği için sin(x + y) Pisagor özdeşliğiyle bulunur.",
+      yontem: [
+        "İsteneni tanı: sin x ⋅ cos y + cos x ⋅ sin y = sin(x + y).",
+        "cos(x + y) = cos x ⋅ cos y − sin x ⋅ sin y hesapla.",
+        "x ve y dar açı olduğundan x + y, 0 ile π arasındadır: sin(x + y) pozitiftir.",
+        "sin²(x + y) = 1 − cos²(x + y)'den sonucu bul.",
+      ],
+      celdiriciler: [
+        { hata: "Çarpımları toplayıp cos(x − y)'yi cevap vermek", uretir: "11⁄13" },
+        { hata: "cos(x + y)'yi cevap diye vermek", uretir: "5⁄13" },
+        { hata: "Yalnızca cos x ⋅ cos y değerini yazmak", uretir: "8⁄13" },
+      ],
+      zorluk: "Orta",
+      sikCikar: false,
+      ornek: {
+        soru: "x ve y dar açılar olmak üzere cos x ⋅ cos y = 8⁄13 ve sin x ⋅ sin y = 3⁄13 olduğu biliniyor. Buna göre sin x ⋅ cos y + cos x ⋅ sin y değeri kaçtır? A) 5⁄13  B) 8⁄13  C) 11⁄13  D) 12⁄13  E) 1",
+        cevap: "cos(x + y) = 8⁄13 − 3⁄13 = 5⁄13. 0 < x + y < π ⇒ sin(x + y) > 0 ⇒ sin(x + y) = 12⁄13 ⇒ cevap D",
+      },
+    },
   ],
 };
 

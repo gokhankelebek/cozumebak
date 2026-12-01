@@ -210,6 +210,30 @@ const kb: TopicSoruTipleri = {
         cevap: "m(BPC)=90°+70°/2=125° (kontrol: B+C=110°, yarıları 55°, 180°−55°=125° ✓)",
       },
     },
+    {
+      id: "ucgenler-tyt-10-cevrelerden-ortak-kenar",
+      ad: "Çevrelerden ortak kenarı bulma (ikizkenar üçgeni ikiye bölen doğru parçası)",
+      aciklama:
+        "İkizkenar bir üçgen, tepe noktasından tabana inen bir doğru parçasıyla iki üçgene ayrılmıştır; üç üçgenin çevreleri verilir. Küçük iki çevrenin toplamı, büyük çevreye ortak doğru parçasının iki katı eklenmiş hâlidir; buradan ortak parça bulunur. Sonra tepe noktasından inen yükseklik çizilerek iki Pisagor bağıntısı kurulur ve kenarlar çıkar.",
+      yontem: [
+        "Ortak parça d: (küçük çevrelerin toplamı − büyük çevre) ⁄ 2.",
+        "Eş kenara L, tabanın parçalarına p ve q de: L + p ve L + q çevrelerden bulunur.",
+        "Yüksekliği indir: d² = L² − p ⋅ q bağıntısını kullan (iki Pisagor'un farkından çıkar).",
+        "L, p ve q'yu bul; yüksekliği ve alanı hesapla.",
+      ],
+      celdiriciler: [
+        { hata: "Ortak parçayı bir kez saymak (d = 25)", uretir: "Üçgen eşitsizliğine uymayan kenarlar" },
+        { hata: "Ortak parçayı yükseklik sanmak (10 ⋅ 12,5 ⁄ 2)", uretir: "62,5" },
+        { hata: "Alan yerine tabanı ya da yüksekliği vermek", uretir: "10 ya da 12" },
+      ],
+      zorluk: "Zor",
+      sikCikar: false,
+      kombinasyon: ["dik-ucgen-pisagor"],
+      ornek: {
+        soru: "Çevre uzunlukları 27 ve 34 birim olan iki üçgen, birer kenarları ortak olacak biçimde birleştirilerek çevre uzunluğu 36 birim olan bir ikizkenar üçgen elde ediliyor; ortak kenar ikizkenar üçgenin tepe noktasını tabanındaki bir noktaya birleştirmektedir. Buna göre elde edilen ikizkenar üçgenin alanı kaç birimkaredir? A) 48  B) 54  C) 60  D) 62,5  E) 65",
+        cevap: "Ortak kenar d = (27 + 34 − 36) ⁄ 2 = 12,5. Eş kenar L, taban parçaları p ve q: L + p = 14,5, L + q = 21,5. d² = L² − p ⋅ q ⇒ 156,25 = L² − (14,5 − L)(21,5 − L) = 36L − 311,75 ⇒ L = 13, p = 1,5, q = 8,5. Taban 10, yükseklik √(169 − 25) = 12 ⇒ alan 60 ⇒ cevap C",
+      },
+    },
   ],
 };
 
