@@ -29,7 +29,7 @@ const kb: TopicSoruTipleri = {
       sikCikar: true,
       ornek: {
         soru: "2340 sayısı 2, 3, 4, 5, 8 ve 9 sayılarından kaç tanesine tam bölünür?",
-        cevap: "Birler 0 ⇒ 2 ve 5 ✓. Son iki basamak 40 ⇒ 4 ✓. Son üç basamak 340, 8'e bölünmez ⇒ 8 ✗. Rakamlar toplamı 9 ⇒ 3 ve 9 ✓. Toplam 5 tanesine bölünür",
+        cevap: "Birler 0 $\\Rightarrow$ 2 ve 5 ✓. Son iki basamak 40 $\\Rightarrow$ 4 ✓. Son üç basamak 340, 8'e bölünmez $\\Rightarrow$ 8 ✗. Rakamlar toplamı 9 $\\Rightarrow$ 3 ve 9 ✓. Toplam 5 tanesine bölünür",
       },
     },
     {
@@ -39,20 +39,20 @@ const kb: TopicSoruTipleri = {
         "Bir basamağı harfle verilmiş sayı 3 ya da 9 ile tam bölünmektedir; harfin alabileceği değerler sorulur. Rakamlar toplamı bilinmeyenle yazılır ve 3'ün ya da 9'un katı olacak biçimde tamamlanır.",
       yontem: [
         "Bilinen rakamları topla.",
-        "Toplam + a ifadesini yaz.",
-        "a bir rakam olduğundan 0 ile 9 arasındaki uygun değerleri bul.",
+        "$\\text{Toplam} + a$ ifadesini yaz.",
+        "$a$ bir rakam olduğundan 0 ile 9 arasındaki uygun değerleri bul.",
         "3 için genellikle üç ya da dört, 9 için bir ya da iki değer çıkar.",
       ],
       celdiriciler: [
-        { hata: "Toplamı 9'a değil 10'a tamamlamak", uretir: "a = 9 gibi bölünmeyen bir sayı" },
-        { hata: "11 + a = 9 yazıp negatif değer bulmak", uretir: "Çözüm yok sonucu" },
-        { hata: "9 sorulurken 3'ün katlarını da almak", uretir: "a = 1, 4, 7" },
+        { hata: "Toplamı 9'a değil 10'a tamamlamak", uretir: "$a = 9$ gibi bölünmeyen bir sayı" },
+        { hata: "$11 + a = 9$ yazıp negatif değer bulmak", uretir: "Çözüm yok sonucu" },
+        { hata: "9 sorulurken 3'ün katlarını da almak", uretir: "$a = 1, 4, 7$" },
       ],
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
-        soru: "Üç basamaklı 4a7 sayısı 9 ile tam bölündüğüne göre a kaçtır?",
-        cevap: "4 + a + 7 = 11 + a, 9'un katı olmalı ⇒ 11 + a = 18 ⇒ a = 7",
+        soru: "Üç basamaklı $4a7$ sayısı 9 ile tam bölündüğüne göre $a$ kaçtır?",
+        cevap: "$4 + a + 7 = 11 + a$, 9'un katı olmalı $\\Rightarrow 11 + a = 18 \\Rightarrow a = 7$",
       },
     },
     {
@@ -67,45 +67,45 @@ const kb: TopicSoruTipleri = {
         "İstenen sayıyı, toplamı ya da en büyük değeri yaz.",
       ],
       celdiriciler: [
-        { hata: "Rakamlar toplamına bakmak", uretir: "16 + a üzerinden bulunan yanlış değerler" },
+        { hata: "Rakamlar toplamına bakmak", uretir: "$16 + a$ üzerinden bulunan yanlış değerler" },
         { hata: "Yalnız çift rakamları denemek", uretir: "0" },
-        { hata: "a6 yerine yalnız 6'ya bakıp 'bölünmez' demek", uretir: "0" },
+        { hata: "$a6$ yerine yalnız 6'ya bakıp 'bölünmez' demek", uretir: "0" },
       ],
       zorluk: "Orta",
       sikCikar: true,
       ornek: {
-        soru: "Dört basamaklı 73a6 sayısı 4 ile tam bölündüğüne göre a kaç farklı değer alabilir?",
-        cevap: "Son iki basamak a6: 16, 36, 56, 76, 96 sayıları 4'e bölünür ⇒ a ∈ {1, 3, 5, 7, 9} ⇒ 5 değer",
+        soru: "Dört basamaklı $73a6$ sayısı 4 ile tam bölündüğüne göre $a$ kaç farklı değer alabilir?",
+        cevap: "Son iki basamak $a6$: 16, 36, 56, 76, 96 sayıları 4'e bölünür $\\Rightarrow a \\in \\{1, 3, 5, 7, 9\\} \\Rightarrow$ 5 değer",
       },
     },
     {
       id: "bolunebilme10-04-on-bir",
       ad: "11 ile bölünebilme",
       aciklama:
-        "Rakamlar birler basamağından başlanarak sırayla +, −, +, − işaretleriyle toplanır. Sonuç 0 ya da 11'in katıysa sayı 11'e bölünür. Soru çoğu zaman bilinmeyen bir rakamı ister.",
+        "Rakamlar birler basamağından başlanarak sırayla $+, -, +, -$ işaretleriyle toplanır. Sonuç 0 ya da 11'in katıysa sayı 11'e bölünür. Soru çoğu zaman bilinmeyen bir rakamı ister.",
       yontem: [
-        "Birler basamağından başla ve işaretleri +, −, +, − diye yaz.",
+        "Birler basamağından başla ve işaretleri $+, -, +, -$ diye yaz.",
         "İşaretli toplamı bilinmeyenle ifade et.",
-        "Toplamı 0'a (gerekirse ±11'e) eşitle.",
+        "Toplamı 0'a (gerekirse $\\pm 11$'e) eşitle.",
         "Rakam olma koşulunu (0–9) kontrol et.",
       ],
       celdiriciler: [
-        { hata: "Rakamları işaretsiz toplamak", uretir: "10 + a = 11 ⇒ a = 1" },
-        { hata: "Bir işareti yanlış almak", uretir: "a = 4 gibi bölünmeyen bir sayı" },
-        { hata: "Toplamı yalnız 11'e eşitleyip 0'ı unutmak", uretir: "a = 17 ⇒ çözüm yok sonucu" },
+        { hata: "Rakamları işaretsiz toplamak", uretir: "$10 + a = 11 \\Rightarrow a = 1$" },
+        { hata: "Bir işareti yanlış almak", uretir: "$a = 4$ gibi bölünmeyen bir sayı" },
+        { hata: "Toplamı yalnız 11'e eşitleyip 0'ı unutmak", uretir: "$a = 17 \\Rightarrow$ çözüm yok sonucu" },
       ],
       zorluk: "Orta",
       sikCikar: true,
       ornek: {
-        soru: "Dört basamaklı 3a52 sayısı 11 ile tam bölündüğüne göre a kaçtır?",
-        cevap: "Birlerden başlayarak: 2 − 5 + a − 3 = a − 6 = 0 ⇒ a = 6 (3652 = 11⋅332)",
+        soru: "Dört basamaklı $3a52$ sayısı 11 ile tam bölündüğüne göre $a$ kaçtır?",
+        cevap: "Birlerden başlayarak: $2 - 5 + a - 3 = a - 6 = 0 \\Rightarrow a = 6$ ($3652 = 11 \\cdot 332$)",
       },
     },
     {
       id: "bolunebilme10-05-bilesik-bolen",
       ad: "Bileşik bölenler (6, 12, 15, 45)",
       aciklama:
-        "Bölen asal değilse aralarında asal iki çarpana ayrılır ve iki kural birlikte uygulanır: 6 = 2⋅3, 12 = 3⋅4, 15 = 3⋅5, 45 = 5⋅9. Önce birler basamağını belirleyen kural, sonra rakamlar toplamı kuralı kullanılır.",
+        "Bölen asal değilse aralarında asal iki çarpana ayrılır ve iki kural birlikte uygulanır: $6 = 2 \\cdot 3$, $12 = 3 \\cdot 4$, $15 = 3 \\cdot 5$, $45 = 5 \\cdot 9$. Önce birler basamağını belirleyen kural, sonra rakamlar toplamı kuralı kullanılır.",
       yontem: [
         "Böleni aralarında asal iki çarpana ayır.",
         "Birler basamağını belirleyen kuralı uygula ve durumları ayır.",
@@ -114,14 +114,14 @@ const kb: TopicSoruTipleri = {
       ],
       celdiriciler: [
         { hata: "Yalnız bir kuralı uygulamak (yalnız 9)", uretir: "Birler basamağı serbest kalan çok sayıda değer" },
-        { hata: "b = 5 durumunu unutmak", uretir: "2" },
-        { hata: "45 = 3⋅15 diye ayırmak (aralarında asal değil)", uretir: "9'a bölünmeyen değerleri de sayan büyük toplam" },
+        { hata: "$b = 5$ durumunu unutmak", uretir: "2" },
+        { hata: "$45 = 3 \\cdot 15$ diye ayırmak (aralarında asal değil)", uretir: "9'a bölünmeyen değerleri de sayan büyük toplam" },
       ],
       zorluk: "Zor",
       sikCikar: true,
       ornek: {
-        soru: "Dört basamaklı 4a3b sayısı 45 ile tam bölündüğüne göre a'nın alabileceği değerlerin toplamı kaçtır?",
-        cevap: "5 için b = 0 ya da b = 5. b = 0: 7 + a = 9 ⇒ a = 2. b = 5: 12 + a = 18 ⇒ a = 6. Toplam 2 + 6 = 8",
+        soru: "Dört basamaklı $4a3b$ sayısı 45 ile tam bölündüğüne göre $a$'nın alabileceği değerlerin toplamı kaçtır?",
+        cevap: "5 için $b = 0$ ya da $b = 5$. $b = 0$: $7 + a = 9 \\Rightarrow a = 2$. $b = 5$: $12 + a = 18 \\Rightarrow a = 6$. Toplam $2 + 6 = 8$",
       },
     },
     {
@@ -144,7 +144,7 @@ const kb: TopicSoruTipleri = {
       sikCikar: true,
       ornek: {
         soru: "52 738 sayısının 9 ile bölümünden kalan kaçtır?",
-        cevap: "Rakamlar toplamı: 5 + 2 + 7 + 3 + 8 = 25 ⇒ 25 = 9⋅2 + 7 ⇒ kalan 7",
+        cevap: "Rakamlar toplamı: $5 + 2 + 7 + 3 + 8 = 25 \\Rightarrow 25 = 9 \\cdot 2 + 7 \\Rightarrow$ kalan 7",
       },
     },
   ],

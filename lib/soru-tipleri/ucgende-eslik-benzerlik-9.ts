@@ -28,31 +28,31 @@ const kb: TopicSoruTipleri = {
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
-        soru: "ABC ve DEF üçgenlerinde A açısı D açısına, B açısı E açısına eşittir ve |AB| = |DE|'dir. Bu üçgenler eş midir? Hangi kurala göre?",
-        cevap: "İki açı ve aralarındaki kenar karşılıklı eşittir ⇒ A.K.A kuralına göre eştir",
+        soru: "$ABC$ ve $DEF$ üçgenlerinde $A$ açısı $D$ açısına, $B$ açısı $E$ açısına eşittir ve $|AB| = |DE|$'dir. Bu üçgenler eş midir? Hangi kurala göre?",
+        cevap: "İki açı ve aralarındaki kenar karşılıklı eşittir $\\Rightarrow$ A.K.A kuralına göre eştir",
       },
     },
     {
       id: "benzerlik9-02-es-ucgen-eleman",
       ad: "Eş üçgenlerde karşılıklı elemanlar",
       aciklama:
-        "ABC ≅ DEF yazılır ve bazı kenar ve açılar verilir; diğerleri istenir. Yazılış sırası eşleşmeyi verir: A ↔ D, B ↔ E, C ↔ F. Karşılıklı kenarlar ve açılar eşittir.",
+        "$ABC \\cong DEF$ yazılır ve bazı kenar ve açılar verilir; diğerleri istenir. Yazılış sırası eşleşmeyi verir: $A \\leftrightarrow D$, $B \\leftrightarrow E$, $C \\leftrightarrow F$. Karşılıklı kenarlar ve açılar eşittir.",
       yontem: [
         "Köşe eşleşmesini yazılış sırasından çıkar.",
-        "Kenarları eşle: [AB] ↔ [DE], [BC] ↔ [EF], [AC] ↔ [DF].",
+        "Kenarları eşle: $[AB] \\leftrightarrow [DE]$, $[BC] \\leftrightarrow [EF]$, $[AC] \\leftrightarrow [DF]$.",
         "Verilenleri karşılıklarına aktar.",
         "Eksik açı için iç açılar toplamını kullan.",
       ],
       celdiriciler: [
-        { hata: "C açısını E açısına eşit almak", uretir: "C = 60°" },
-        { hata: "[BC]'yi [DE] ile eşleyip |BC| = |AB| saymak", uretir: "|BC| = 7" },
-        { hata: "C açısını A açısına eşit almak", uretir: "C = 50°" },
+        { hata: "$C$ açısını $E$ açısına eşit almak", uretir: "$C = 60^\\circ$" },
+        { hata: "$[BC]$'yi $[DE]$ ile eşleyip $|BC| = |AB|$ saymak", uretir: "$|BC| = 7$" },
+        { hata: "$C$ açısını $A$ açısına eşit almak", uretir: "$C = 50^\\circ$" },
       ],
       zorluk: "Kolay",
       sikCikar: false,
       ornek: {
-        soru: "ABC ≅ DEF olmak üzere |AB| = 7, |EF| = 9 birim, A açısı 50° ve E açısı 60°'dir. |BC| uzunluğunu ve C açısının ölçüsünü bulunuz.",
-        cevap: "[BC] ↔ [EF] ⇒ |BC| = 9. B = E = 60° ⇒ C = 180° − (50° + 60°) = 70°",
+        soru: "$ABC \\cong DEF$ olmak üzere $|AB| = 7$, $|EF| = 9$ birim, $A$ açısı $50^\\circ$ ve $E$ açısı $60^\\circ$'dir. $|BC|$ uzunluğunu ve $C$ açısının ölçüsünü bulunuz.",
+        cevap: "$[BC] \\leftrightarrow [EF] \\Rightarrow |BC| = 9$. $B = E = 60^\\circ \\Rightarrow C = 180^\\circ - (50^\\circ + 60^\\circ) = 70^\\circ$",
       },
     },
     {
@@ -61,7 +61,7 @@ const kb: TopicSoruTipleri = {
       aciklama:
         "İki üçgenin ikişer açısı verilir ve benzer olup olmadıkları sorulur. Verilen açılar ilk bakışta eşleşmeyebilir; her üçgenin üçüncü açısı bulunduktan sonra karşılaştırılır. İki açısı karşılıklı eşit olan üçgenler benzerdir.",
       yontem: [
-        "Her üçgenin üçüncü açısını 180°'den çıkararak bul.",
+        "Her üçgenin üçüncü açısını $180^\\circ$'den çıkararak bul.",
         "İki üçgenin açılarını yan yana yaz.",
         "Açılar aynıysa üçgenler A.A'ya göre benzerdir.",
       ],
@@ -73,8 +73,8 @@ const kb: TopicSoruTipleri = {
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
-        soru: "Bir üçgenin iki açısı 40° ve 65°, başka bir üçgenin iki açısı 65° ve 75°'dir. Bu üçgenler benzer midir?",
-        cevap: "Birincinin üçüncü açısı 75°, ikincinin üçüncü açısı 40°. İkisinin de açıları 40°, 65°, 75° ⇒ A.A'ya göre benzerdir",
+        soru: "Bir üçgenin iki açısı $40^\\circ$ ve $65^\\circ$, başka bir üçgenin iki açısı $65^\\circ$ ve $75^\\circ$'dir. Bu üçgenler benzer midir?",
+        cevap: "Birincinin üçüncü açısı $75^\\circ$, ikincinin üçüncü açısı $40^\\circ$. İkisinin de açıları $40^\\circ$, $65^\\circ$, $75^\\circ$ $\\Rightarrow$ A.A'ya göre benzerdir",
       },
     },
     {
@@ -83,7 +83,7 @@ const kb: TopicSoruTipleri = {
       aciklama:
         "İki kenar ve bir açı eşit verilir, ama açı bu iki kenarın arasındaki açı değildir. K.A.K kuralı açının iki kenarın arasında olmasını şart koşar; aksi hâlde eşlik kesin değildir.",
       yontem: [
-        "Eşit verilen iki kenarın ortak köşesini bul: [AB] ile [AC] için A.",
+        "Eşit verilen iki kenarın ortak köşesini bul: $[AB]$ ile $[AC]$ için $A$.",
         "Verilen açının bu köşede olup olmadığına bak.",
         "Açı ortak köşedeyse K.A.K uygulanır; değilse eşlik garanti edilemez.",
       ],
@@ -95,46 +95,46 @@ const kb: TopicSoruTipleri = {
       zorluk: "Orta",
       sikCikar: false,
       ornek: {
-        soru: "ABC ve DEF üçgenlerinde |AB| = |DE|, |AC| = |DF| ve B açısı E açısına eşittir. Bu bilgilerle üçgenlerin eş olduğu kesin olarak söylenebilir mi?",
-        cevap: "Hayır. [AB] ile [AC]'nin arasındaki açı A'dır; verilen açı B'dir. K.A.K koşulu sağlanmadığı için eşlik kesin değildir",
+        soru: "$ABC$ ve $DEF$ üçgenlerinde $|AB| = |DE|$, $|AC| = |DF|$ ve $B$ açısı $E$ açısına eşittir. Bu bilgilerle üçgenlerin eş olduğu kesin olarak söylenebilir mi?",
+        cevap: "Hayır. $[AB]$ ile $[AC]$'nin arasındaki açı $A$'dır; verilen açı $B$'dir. K.A.K koşulu sağlanmadığı için eşlik kesin değildir",
       },
     },
     {
       id: "benzerlik9-05-oranla-kenar",
       ad: "Benzerlik oranıyla kenar bulma",
       aciklama:
-        "ABC ∼ DEF yazılır; bir üçgenin bütün kenarları ve diğerinin bir kenarı verilir. Yazılış sırasına göre karşılıklı kenarlar eşlenir, bilinen çiftten benzerlik oranı bulunur ve diğer kenarlar bu oranla hesaplanır.",
+        "$ABC \\sim DEF$ yazılır; bir üçgenin bütün kenarları ve diğerinin bir kenarı verilir. Yazılış sırasına göre karşılıklı kenarlar eşlenir, bilinen çiftten benzerlik oranı bulunur ve diğer kenarlar bu oranla hesaplanır.",
       yontem: [
-        "Kenarları eşle: [AB] ↔ [DE], [BC] ↔ [EF], [AC] ↔ [DF].",
+        "Kenarları eşle: $[AB] \\leftrightarrow [DE]$, $[BC] \\leftrightarrow [EF]$, $[AC] \\leftrightarrow [DF]$.",
         "Bilinen çiftten oranı bul.",
         "Diğer kenarları aynı oranla böl ya da çarp.",
         "Büyük üçgenin kenarlarının büyük çıktığını kontrol et.",
       ],
       celdiriciler: [
-        { hata: "Oranı ters uygulamak (3 ⁄ 2 ile çarpmak)", uretir: "13,5 ve 18" },
+        { hata: "Oranı ters uygulamak ($\\frac{3}{2}$ ile çarpmak)", uretir: "13,5 ve 18" },
         { hata: "Oran yerine fark kullanmak (her kenardan 2 çıkarmak)", uretir: "7 ve 10" },
-        { hata: "Kenarları yanlış eşlemek: [EF] ↔ [AC]", uretir: "8 ve 6" },
+        { hata: "Kenarları yanlış eşlemek: $[EF] \\leftrightarrow [AC]$", uretir: "8 ve 6" },
       ],
       zorluk: "Orta",
       sikCikar: true,
       ornek: {
-        soru: "ABC ∼ DEF olmak üzere |AB| = 6, |BC| = 9, |AC| = 12 ve |DE| = 4 birimdir. |EF| ve |DF| uzunluklarını bulunuz.",
-        cevap: "|AB| ⁄ |DE| = 6 ⁄ 4 = 3 ⁄ 2 ⇒ |EF| = 9 ⁄ (3 ⁄ 2) = 6 ve |DF| = 12 ⁄ (3 ⁄ 2) = 8",
+        soru: "$ABC \\sim DEF$ olmak üzere $|AB| = 6$, $|BC| = 9$, $|AC| = 12$ ve $|DE| = 4$ birimdir. $|EF|$ ve $|DF|$ uzunluklarını bulunuz.",
+        cevap: "$\\frac{|AB|}{|DE|} = \\frac{6}{4} = \\frac{3}{2} \\Rightarrow |EF| = \\frac{9}{\\frac{3}{2}} = 6$ ve $|DF| = \\frac{12}{\\frac{3}{2}} = 8$",
       },
     },
     {
       id: "benzerlik9-06-golge",
       ad: "Gölge problemi",
       aciklama:
-        "Aynı anda, aynı yerde bir kişinin ve yüksek bir cismin gölge boyları verilir; cismin yüksekliği sorulur. Güneş ışınları aynı açıyla geldiğinden boy–gölge üçgenleri benzerdir: boy ⁄ gölge oranı ikisinde de aynıdır.",
+        "Aynı anda, aynı yerde bir kişinin ve yüksek bir cismin gölge boyları verilir; cismin yüksekliği sorulur. Güneş ışınları aynı açıyla geldiğinden boy–gölge üçgenleri benzerdir: $\\frac{\\text{boy}}{\\text{gölge}}$ oranı ikisinde de aynıdır.",
       yontem: [
         "Bütün uzunlukları aynı birime çevir.",
-        "Orantıyı kur: boy₁ ⁄ gölge₁ = boy₂ ⁄ gölge₂.",
+        "Orantıyı kur: $\\frac{\\text{boy}_1}{\\text{gölge}_1} = \\frac{\\text{boy}_2}{\\text{gölge}_2}$.",
         "İçler dışlar çarpımıyla bilinmeyeni bul.",
         "Gölgesi uzun olanın boyunun da uzun çıktığını kontrol et.",
       ],
       celdiriciler: [
-        { hata: "Orantıyı ters kurmak (gölge ⁄ boy = boy ⁄ gölge)", uretir: "Yaklaşık 9,3 m" },
+        { hata: "Orantıyı ters kurmak ($\\frac{\\text{gölge}}{\\text{boy}} = \\frac{\\text{boy}}{\\text{gölge}}$)", uretir: "Yaklaşık 9,3 m" },
         { hata: "Oran yerine fark kullanmak (boy gölgeden 0,6 m fazla)", uretir: "14,6 m" },
         { hata: "Boyu binanın gölgesiyle çarpıp kişinin gölgesine bölmemek", uretir: "25,2 m" },
       ],
@@ -142,30 +142,30 @@ const kb: TopicSoruTipleri = {
       sikCikar: true,
       ornek: {
         soru: "Boyu 1,8 m olan bir kişinin gölgesi 1,2 m iken aynı anda bir binanın gölgesi 14 m'dir. Binanın yüksekliği kaç metredir?",
-        cevap: "1,8 ⁄ 1,2 = h ⁄ 14 ⇒ h = 1,5⋅14 = 21 m",
+        cevap: "$\\frac{1{,}8}{1{,}2} = \\frac{h}{14} \\Rightarrow h = 1{,}5 \\cdot 14 = 21$ m",
       },
     },
     {
       id: "benzerlik9-07-cevre-alan",
       ad: "Benzer üçgenlerde çevre ve alan oranı",
       aciklama:
-        "Benzerlik oranı ile küçük üçgenin çevresi ve alanı verilir; büyük üçgeninkiler sorulur. Çevreler oranı benzerlik oranına (k), alanlar oranı benzerlik oranının karesine (k²) eşittir.",
+        "Benzerlik oranı ile küçük üçgenin çevresi ve alanı verilir; büyük üçgeninkiler sorulur. Çevreler oranı benzerlik oranına ($k$), alanlar oranı benzerlik oranının karesine ($k^2$) eşittir.",
       yontem: [
-        "Benzerlik oranını küçük ⁄ büyük biçiminde yaz.",
+        "Benzerlik oranını $\\frac{\\text{küçük}}{\\text{büyük}}$ biçiminde yaz.",
         "Çevre için aynı oranı kullan.",
         "Alan için oranın karesini al.",
         "Orantıları çözerek büyük üçgenin çevresini ve alanını bul.",
       ],
       celdiriciler: [
-        { hata: "Alanı da k ile oranlamak", uretir: "Alan 30" },
-        { hata: "Çevreyi k² ile oranlamak", uretir: "Çevre 112,5" },
+        { hata: "Alanı da $k$ ile oranlamak", uretir: "Alan 30" },
+        { hata: "Çevreyi $k^2$ ile oranlamak", uretir: "Çevre 112,5" },
         { hata: "Oranı ters çevirip büyük üçgeni küçük bulmak", uretir: "Çevre 7,2 ve alan 1,92" },
       ],
       zorluk: "Zor",
       sikCikar: true,
       ornek: {
-        soru: "Benzer iki üçgenin benzerlik oranı 2 ⁄ 5'tir. Küçük üçgenin çevresi 18 birim, alanı 12 birimkare olduğuna göre büyük üçgenin çevresini ve alanını bulunuz.",
-        cevap: "Çevre: 18 ⁄ Ç = 2 ⁄ 5 ⇒ Ç = 45. Alan: 12 ⁄ A = 4 ⁄ 25 ⇒ A = 75",
+        soru: "Benzer iki üçgenin benzerlik oranı $\\frac{2}{5}$'tir. Küçük üçgenin çevresi 18 birim, alanı 12 birimkare olduğuna göre büyük üçgenin çevresini ve alanını bulunuz.",
+        cevap: "Çevre: $\\frac{18}{\\text{Ç}} = \\frac{2}{5} \\Rightarrow \\text{Ç} = 45$. Alan: $\\frac{12}{A} = \\frac{4}{25} \\Rightarrow A = 75$",
       },
     },
   ],

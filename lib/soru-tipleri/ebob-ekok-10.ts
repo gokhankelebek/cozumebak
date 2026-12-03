@@ -21,15 +21,15 @@ const kb: TopicSoruTipleri = {
         "Bunları çarp.",
       ],
       celdiriciler: [
-        { hata: "En büyük üsleri almak", uretir: "2⁴⋅3² = 144" },
-        { hata: "Ortak olmayan asalı da katmak", uretir: "2²⋅3⋅5 = 60" },
+        { hata: "En büyük üsleri almak", uretir: "$2^4 \\cdot 3^2 = 144$" },
+        { hata: "Ortak olmayan asalı da katmak", uretir: "$2^2 \\cdot 3 \\cdot 5 = 60$" },
         { hata: "EKOK'u hesaplamak", uretir: "720" },
       ],
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
-        soru: "EBOB(48, 180) kaçtır?",
-        cevap: "48 = 2⁴⋅3, 180 = 2²⋅3²⋅5 ⇒ ortak asallar 2 ve 3, en küçük üsler ⇒ 2²⋅3 = 12",
+        soru: "$\\text{EBOB}(48, 180)$ kaçtır?",
+        cevap: "$48 = 2^4 \\cdot 3$, $180 = 2^2 \\cdot 3^2 \\cdot 5 \\Rightarrow$ ortak asallar 2 ve 3, en küçük üsler $\\Rightarrow 2^2 \\cdot 3 = 12$",
       },
     },
     {
@@ -44,24 +44,24 @@ const kb: TopicSoruTipleri = {
         "Bunları çarp.",
       ],
       celdiriciler: [
-        { hata: "Sayıları doğrudan çarpmak", uretir: "12⋅18⋅30 = 6480" },
+        { hata: "Sayıları doğrudan çarpmak", uretir: "$12 \\cdot 18 \\cdot 30 = 6480$" },
         { hata: "En küçük üsleri almak (EBOB'u bulmak)", uretir: "6" },
         { hata: "Yalnız ortak asalları almak (5'i atmak)", uretir: "36" },
       ],
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
-        soru: "EKOK(12, 18, 30) kaçtır?",
-        cevap: "12 = 2²⋅3, 18 = 2⋅3², 30 = 2⋅3⋅5 ⇒ 2²⋅3²⋅5 = 180",
+        soru: "$\\text{EKOK}(12, 18, 30)$ kaçtır?",
+        cevap: "$12 = 2^2 \\cdot 3$, $18 = 2 \\cdot 3^2$, $30 = 2 \\cdot 3 \\cdot 5 \\Rightarrow 2^2 \\cdot 3^2 \\cdot 5 = 180$",
       },
     },
     {
       id: "ebobekok10-03-carpim-iliskisi",
-      ad: "EBOB ⋅ EKOK = a ⋅ b ilişkisi",
+      ad: "$\\text{EBOB} \\cdot \\text{EKOK} = a \\cdot b$ ilişkisi",
       aciklama:
         "İki sayının EBOB'u, EKOK'u ve sayılardan biri verilir; diğer sayı sorulur. İki sayının çarpımı, EBOB ile EKOK'un çarpımına eşittir. Bu ilişki yalnız iki sayı için geçerlidir.",
       yontem: [
-        "EBOB(a, b)⋅EKOK(a, b) = a⋅b yaz.",
+        "$\\text{EBOB}(a, b) \\cdot \\text{EKOK}(a, b) = a \\cdot b$ yaz.",
         "Verilenleri yerine koy.",
         "Bilinmeyen sayıyı yalnız bırak; çarpmadan önce sadeleştir.",
         "Bulduğun sayıyla EBOB ve EKOK'u kontrol et.",
@@ -69,13 +69,13 @@ const kb: TopicSoruTipleri = {
       celdiriciler: [
         { hata: "EKOK'u EBOB'a bölmek", uretir: "12" },
         { hata: "Çarpımı verilen sayıya bölmeyi unutmak", uretir: "432" },
-        { hata: "EBOB ile EKOK'u toplamak", uretir: "78 − 18 = 60" },
+        { hata: "EBOB ile EKOK'u toplamak", uretir: "$78 - 18 = 60$" },
       ],
       zorluk: "Orta",
       sikCikar: true,
       ornek: {
         soru: "İki doğal sayının EBOB'u 6, EKOK'u 72'dir. Sayılardan biri 18 ise diğeri kaçtır?",
-        cevap: "6⋅72 = 18⋅b ⇒ b = 432 ⁄ 18 = 24 (kontrol: EBOB(18, 24) = 6, EKOK(18, 24) = 72)",
+        cevap: "$6 \\cdot 72 = 18 \\cdot b \\Rightarrow b = \\frac{432}{18} = 24$ (kontrol: $\\text{EBOB}(18, 24) = 6$, $\\text{EKOK}(18, 24) = 72$)",
       },
     },
     {
@@ -97,8 +97,8 @@ const kb: TopicSoruTipleri = {
       zorluk: "Orta",
       sikCikar: true,
       ornek: {
-        soru: "Bir duraktan A hattı 12 dakikada bir, B hattı 18 dakikada bir kalkmaktadır. İki hat saat 08.00'de birlikte kalktığına göre ilk kez yeniden birlikte saat kaçta kalkar?",
-        cevap: "EKOK(12, 18) = 36 dakika ⇒ 08.36",
+        soru: "Bir duraktan $A$ hattı 12 dakikada bir, $B$ hattı 18 dakikada bir kalkmaktadır. İki hat saat 08.00'de birlikte kalktığına göre ilk kez yeniden birlikte saat kaçta kalkar?",
+        cevap: "$\\text{EKOK}(12, 18) = 36$ dakika $\\Rightarrow$ 08.36",
       },
     },
     {
@@ -121,7 +121,7 @@ const kb: TopicSoruTipleri = {
       sikCikar: true,
       ornek: {
         soru: "48 m ve 60 m uzunluğundaki iki top kumaş, hiç artmayacak biçimde eşit ve en uzun parçalara kesilecektir. Toplam kaç parça elde edilir?",
-        cevap: "EBOB(48, 60) = 12 m ⇒ 48 ⁄ 12 + 60 ⁄ 12 = 4 + 5 = 9 parça",
+        cevap: "$\\text{EBOB}(48, 60) = 12$ m $\\Rightarrow \\frac{48}{12} + \\frac{60}{12} = 4 + 5 = 9$ parça",
       },
     },
     {
@@ -131,8 +131,8 @@ const kb: TopicSoruTipleri = {
         "Birkaç sayıya bölündüğünde hep aynı kalanı veren en küçük sayı sorulur. Sayıdan kalan çıkarılınca hepsine tam bölünen bir sayı, yani EKOK'un bir katı elde edilir. Kalanlar farklı ama bölenden eksik kalan miktar aynıysa bu kez sayıya o eksik eklenir.",
       yontem: [
         "Bölenlerin EKOK'unu bul.",
-        "Kalanlar aynıysa: sayı = EKOK + kalan.",
-        "Her bölende eksik kalan miktar aynıysa: sayı = EKOK − eksik.",
+        "Kalanlar aynıysa: sayı = EKOK $+$ kalan.",
+        "Her bölende eksik kalan miktar aynıysa: sayı = EKOK $-$ eksik.",
         "Bulduğun sayıyı her bölenle kontrol et.",
       ],
       celdiriciler: [
@@ -144,7 +144,7 @@ const kb: TopicSoruTipleri = {
       sikCikar: false,
       ornek: {
         soru: "4, 5 ve 6 ile bölündüğünde her seferinde 3 kalanını veren, 3'ten büyük en küçük doğal sayı kaçtır?",
-        cevap: "EKOK(4, 5, 6) = 60 ⇒ sayı = 60 + 3 = 63",
+        cevap: "$\\text{EKOK}(4, 5, 6) = 60 \\Rightarrow$ sayı $= 60 + 3 = 63$",
       },
     },
     {
@@ -167,7 +167,7 @@ const kb: TopicSoruTipleri = {
       sikCikar: false,
       ornek: {
         soru: "Kenarları 12 cm ve 18 cm olan eş dikdörtgen fayanslarla bir kare oluşturulacaktır. En az kaç fayans gerekir?",
-        cevap: "Karenin kenarı EKOK(12, 18) = 36 cm ⇒ (36 ⁄ 12)⋅(36 ⁄ 18) = 3⋅2 = 6 fayans",
+        cevap: "Karenin kenarı $\\text{EKOK}(12, 18) = 36$ cm $\\Rightarrow \\frac{36}{12} \\cdot \\frac{36}{18} = 3 \\cdot 2 = 6$ fayans",
       },
     },
   ],

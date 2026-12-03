@@ -23,13 +23,13 @@ const kb: TopicSoruTipleri = {
       celdiriciler: [
         { hata: "Tura sayısı daha az olduğu için 20 atışı daha yakın saymak", uretir: "20 atış (13 tura)" },
         { hata: "Oranları değil, tura sayısının yarıdan farkını karşılaştırmak (3 ve 12)", uretir: "20 atış" },
-        { hata: "Çok denemede deneysel olasılığın tam 0,5 olacağını söylemek", uretir: "2000 atışta tam 1000 tura gelir" },
+        { hata: "Çok denemede deneysel olasılığın tam $0{,}5$ olacağını söylemek", uretir: "2000 atışta tam 1000 tura gelir" },
       ],
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
         soru: "Bir madenî para önce 20 kez atılıyor ve 13 tura geliyor; sonra 2000 kez atılıyor ve 1012 tura geliyor. Hangi deneyin deneysel olasılığı teorik değere daha yakındır?",
-        cevap: "13 ⁄ 20 = 0,65 ve 1012 ⁄ 2000 = 0,506. Teorik değer 0,5 ⇒ 2000 atışlık deney daha yakındır",
+        cevap: "$\\frac{13}{20} = 0{,}65$ ve $\\frac{1012}{2000} = 0{,}506$. Teorik değer $0{,}5 \\Rightarrow$ 2000 atışlık deney daha yakındır",
       },
     },
     {
@@ -43,15 +43,15 @@ const kb: TopicSoruTipleri = {
         "Sonucu \"yaklaşık\" diye ver.",
       ],
       celdiriciler: [
-        { hata: "Oranı 12 ⁄ 3000 alıp 400 ile çarpmak", uretir: "1,6" },
-        { hata: "Yeni sayıyı gözlenen kusurlu sayısına bölmek (3000 ⁄ 12)", uretir: "250" },
-        { hata: "Oranı bulup yeni sayıyla çarpmamak", uretir: "0,03" },
+        { hata: "Oranı $\\frac{12}{3000}$ alıp 400 ile çarpmak", uretir: "$1{,}6$" },
+        { hata: "Yeni sayıyı gözlenen kusurlu sayısına bölmek ($\\frac{3000}{12}$)", uretir: "250" },
+        { hata: "Oranı bulup yeni sayıyla çarpmamak", uretir: "$0{,}03$" },
       ],
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
         soru: "Bir fabrikada incelenen 400 üründen 12'si kusurlu çıkmıştır. Aynı koşullarda üretilen 3000 üründen yaklaşık kaçının kusurlu olması beklenir?",
-        cevap: "Kusur oranı 12 ⁄ 400 = 0,03 ⇒ 0,03⋅3000 = 90 ⇒ yaklaşık 90 ürün",
+        cevap: "Kusur oranı $\\frac{12}{400} = 0{,}03 \\Rightarrow 0{,}03 \\cdot 3000 = 90 \\Rightarrow$ yaklaşık 90 ürün",
       },
     },
     {
@@ -66,14 +66,14 @@ const kb: TopicSoruTipleri = {
       ],
       celdiriciler: [
         { hata: "Gelme sayısını top sayısı sanmak", uretir: "70" },
-        { hata: "Çekiliş sayısını top sayısına bölmek (200 ⁄ 20)", uretir: "10" },
-        { hata: "Kırmızı olmayanların oranını kullanmak (0,65⋅20)", uretir: "13" },
+        { hata: "Çekiliş sayısını top sayısına bölmek ($\\frac{200}{20}$)", uretir: "10" },
+        { hata: "Kırmızı olmayanların oranını kullanmak ($0{,}65 \\cdot 20$)", uretir: "13" },
       ],
       zorluk: "Orta",
       sikCikar: true,
       ornek: {
         soru: "İçinde 20 top bulunan bir torbadan, çekilen top geri konularak 200 kez top çekiliyor ve 70 kez kırmızı geliyor. Torbada yaklaşık kaç kırmızı top olduğu tahmin edilir?",
-        cevap: "Deneysel olasılık 70 ⁄ 200 = 0,35 ⇒ 0,35⋅20 = 7 ⇒ yaklaşık 7 kırmızı top",
+        cevap: "Deneysel olasılık $\\frac{70}{200} = 0{,}35 \\Rightarrow 0{,}35 \\cdot 20 = 7 \\Rightarrow$ yaklaşık 7 kırmızı top",
       },
     },
     {
@@ -88,14 +88,14 @@ const kb: TopicSoruTipleri = {
         "Ne yapılması gerektiğini belirt: deneme sayısını artırmak.",
       ],
       celdiriciler: [
-        { hata: "Deneysel olasılığı kesin değer saymak", uretir: "Evet; tura olasılığı 5 ⁄ 6'dır" },
+        { hata: "Deneysel olasılığı kesin değer saymak", uretir: "Evet; tura olasılığı $\\frac{5}{6}$'dır" },
         { hata: "Sonuç teorik değerden farklı diye paranın hileli olduğuna karar vermek", uretir: "Evet; para hilelidir" },
         { hata: "Deneysel olasılığın hiçbir zaman işe yaramadığını söylemek", uretir: "Deneyle olasılık bulunamaz" },
       ],
       zorluk: "Orta",
       sikCikar: true,
       ornek: {
-        soru: "Bir öğrenci bir parayı 6 kez atıyor, 5 kez tura geliyor ve \"Bu para hileli; tura gelme olasılığı 5 ⁄ 6'dır.\" diyor. Bu çıkarım güvenilir midir?",
+        soru: "Bir öğrenci bir parayı 6 kez atıyor, 5 kez tura geliyor ve \"Bu para hileli; tura gelme olasılığı $\\frac{5}{6}$'dır.\" diyor. Bu çıkarım güvenilir midir?",
         cevap: "Hayır. 6 deneme çok azdır; hilesiz bir parada da 6 atışta 5 tura gelebilir. Güvenilir bir yargı için çok daha fazla deneme gerekir",
       },
     },
@@ -113,13 +113,13 @@ const kb: TopicSoruTipleri = {
       celdiriciler: [
         { hata: "Deneysel sonuç her zaman sapabilir deyip farkı önemsememek", uretir: "Zar hilesizdir; fark şans eseridir" },
         { hata: "600 atışta tam 100 kez 6 gelmediği için zarı kesin hileli saymak", uretir: "Tam 100 gelmeliydi" },
-        { hata: "Deneysel olasılığı 180 ⁄ 100 diye hesaplamak", uretir: "1,8" },
+        { hata: "Deneysel olasılığı $\\frac{180}{100}$ diye hesaplamak", uretir: "$1{,}8$" },
       ],
       zorluk: "Orta",
       sikCikar: false,
       ornek: {
         soru: "Bir zar 600 kez atılıyor ve 180 kez 6 geliyor. Bu sonuç zarın hilesiz olduğu varsayımıyla uyumlu mudur?",
-        cevap: "Deneysel olasılık 180 ⁄ 600 = 0,30; teorik değer 1 ⁄ 6 ≈ 0,17. Deneme sayısı çok olduğu hâlde fark büyüktür ⇒ zarın hileli olabileceğini düşündürür",
+        cevap: "Deneysel olasılık $\\frac{180}{600} = 0{,}30$; teorik değer $\\frac{1}{6} \\approx 0{,}17$. Deneme sayısı çok olduğu hâlde fark büyüktür $\\Rightarrow$ zarın hileli olabileceğini düşündürür",
       },
     },
     {
@@ -133,15 +133,15 @@ const kb: TopicSoruTipleri = {
         "Tek bir atışın teorik olasılığını yaz.",
       ],
       celdiriciler: [
-        { hata: "Dengelenmesi gerektiğini düşünüp yazıyı daha olası saymak", uretir: "1 ⁄ 2'den büyük" },
-        { hata: "Seri sürer diye turayı daha olası saymak", uretir: "1 ⁄ 2'den küçük" },
-        { hata: "Altı atışın birlikte olasılığını yazmak", uretir: "1 ⁄ 64" },
+        { hata: "Dengelenmesi gerektiğini düşünüp yazıyı daha olası saymak", uretir: "$\\frac{1}{2}$'den büyük" },
+        { hata: "Seri sürer diye turayı daha olası saymak", uretir: "$\\frac{1}{2}$'den küçük" },
+        { hata: "Altı atışın birlikte olasılığını yazmak", uretir: "$\\frac{1}{64}$" },
       ],
       zorluk: "Orta",
       sikCikar: false,
       ornek: {
         soru: "Hilesiz bir madenî para 5 kez atılıyor ve beşinde de tura geliyor. Altıncı atışta yazı gelme olasılığı kaçtır?",
-        cevap: "Atışlar birbirini etkilemez ⇒ olasılık yine 1 ⁄ 2'dir",
+        cevap: "Atışlar birbirini etkilemez $\\Rightarrow$ olasılık yine $\\frac{1}{2}$'dir",
       },
     },
     {
@@ -158,13 +158,13 @@ const kb: TopicSoruTipleri = {
       celdiriciler: [
         { hata: "Tahmini kesin sonuç diye sunmak", uretir: "Tam 8 isabet olur" },
         { hata: "Koşul farkını görmeyip tahmini tümüyle güvenilir saymak", uretir: "8; antrenmandaki oran maçta da aynıdır" },
-        { hata: "Oranı ters kurmak (200 ⁄ 160)", uretir: "12,5" },
+        { hata: "Oranı ters kurmak ($\\frac{200}{160}$)", uretir: "$12{,}5$" },
       ],
       zorluk: "Zor",
       sikCikar: false,
       ornek: {
         soru: "Bir basketbolcu antrenmanlarda attığı 200 serbest atışın 160'ını isabet ettirmiştir. Bir maçta 10 serbest atış kullanırsa yaklaşık kaç isabet beklenir? Bu tahmin neden kesin değildir?",
-        cevap: "Oran 160 ⁄ 200 = 0,8 ⇒ yaklaşık 8 isabet. Kesin değildir: 10 atış azdır ve maç koşulları antrenmandan farklıdır",
+        cevap: "Oran $\\frac{160}{200} = 0{,}8 \\Rightarrow$ yaklaşık 8 isabet. Kesin değildir: 10 atış azdır ve maç koşulları antrenmandan farklıdır",
       },
     },
   ],

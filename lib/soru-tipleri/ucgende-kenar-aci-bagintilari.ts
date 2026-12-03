@@ -14,44 +14,44 @@ const kb: TopicSoruTipleri = {
       id: "kenaraci9-01-acidan-kenar",
       ad: "Açılardan kenar sıralaması",
       aciklama:
-        "Üçgenin iki açısı verilir ve kenarların sıralanması istenir. Önce üçüncü açı bulunur; büyük açının karşısındaki kenar uzundur. a kenarı A köşesinin karşısındaki kenardır.",
+        "Üçgenin iki açısı verilir ve kenarların sıralanması istenir. Önce üçüncü açı bulunur; büyük açının karşısındaki kenar uzundur. $a$ kenarı $A$ köşesinin karşısındaki kenardır.",
       yontem: [
-        "Üçüncü açıyı 180°'den çıkararak bul.",
+        "Üçüncü açıyı $180^\\circ$'den çıkararak bul.",
         "Açıları büyükten küçüğe sırala.",
         "Her açının karşısındaki kenarı aynı sırayla yaz.",
       ],
       celdiriciler: [
-        { hata: "Kenarları harf sırasına göre sıralamak", uretir: "a > b > c" },
-        { hata: "Büyük açının karşısına kısa kenarı yazmak", uretir: "c > a > b" },
-        { hata: "Üçüncü açıyı 180° − 95° = 85° bulmak", uretir: "b > c > a" },
+        { hata: "Kenarları harf sırasına göre sıralamak", uretir: "$a > b > c$" },
+        { hata: "Büyük açının karşısına kısa kenarı yazmak", uretir: "$c > a > b$" },
+        { hata: "Üçüncü açıyı $180^\\circ - 95^\\circ = 85^\\circ$ bulmak", uretir: "$b > c > a$" },
       ],
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
-        soru: "ABC üçgeninde A açısı 55°, B açısı 95°'dir. a, b ve c kenarlarını büyükten küçüğe sıralayınız.",
-        cevap: "C = 180° − 150° = 30°. Açılar B > A > C ⇒ kenarlar b > a > c",
+        soru: "$ABC$ üçgeninde $A$ açısı $55^\\circ$, $B$ açısı $95^\\circ$'dir. $a$, $b$ ve $c$ kenarlarını büyükten küçüğe sıralayınız.",
+        cevap: "$C = 180^\\circ - 150^\\circ = 30^\\circ$. Açılar $B > A > C \\Rightarrow$ kenarlar $b > a > c$",
       },
     },
     {
       id: "kenaraci9-02-kenardan-aci",
       ad: "Kenarlardan açı sıralaması",
       aciklama:
-        "Kenar uzunlukları |AB|, |BC|, |AC| biçiminde verilir ve açıların sıralanması istenir. Bir kenarın karşısındaki köşe, adında bulunmayan harftir: [AB]'nin karşısında C vardır. Uzun kenarın karşısındaki açı büyüktür.",
+        "Kenar uzunlukları $|AB|$, $|BC|$, $|AC|$ biçiminde verilir ve açıların sıralanması istenir. Bir kenarın karşısındaki köşe, adında bulunmayan harftir: $[AB]$'nin karşısında $C$ vardır. Uzun kenarın karşısındaki açı büyüktür.",
       yontem: [
-        "Her kenarın karşısındaki köşeyi yaz: [AB] → C, [BC] → A, [AC] → B.",
+        "Her kenarın karşısındaki köşeyi yaz: $[AB] \\to C$, $[BC] \\to A$, $[AC] \\to B$.",
         "Kenarları büyükten küçüğe sırala.",
         "Karşılarındaki açıları aynı sırayla yaz.",
       ],
       celdiriciler: [
-        { hata: "[AC]'nin karşısını A, [AB]'nin karşısını B, [BC]'nin karşısını C sanmak", uretir: "A > B > C" },
-        { hata: "Karşı köşeleri doğru bulup kenarların verildiği sırayla yazmak", uretir: "C > A > B" },
-        { hata: "Uzun kenarın karşısına küçük açıyı yazmak", uretir: "A > C > B" },
+        { hata: "$[AC]$'nin karşısını $A$, $[AB]$'nin karşısını $B$, $[BC]$'nin karşısını $C$ sanmak", uretir: "$A > B > C$" },
+        { hata: "Karşı köşeleri doğru bulup kenarların verildiği sırayla yazmak", uretir: "$C > A > B$" },
+        { hata: "Uzun kenarın karşısına küçük açıyı yazmak", uretir: "$A > C > B$" },
       ],
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
-        soru: "ABC üçgeninde |AB| = 9, |BC| = 6 ve |AC| = 11 birimdir. Üçgenin açılarını büyükten küçüğe sıralayınız.",
-        cevap: "[AC] → B, [AB] → C, [BC] → A. Kenarlar 11 > 9 > 6 ⇒ açılar B > C > A",
+        soru: "$ABC$ üçgeninde $|AB| = 9$, $|BC| = 6$ ve $|AC| = 11$ birimdir. Üçgenin açılarını büyükten küçüğe sıralayınız.",
+        cevap: "$[AC] \\to B$, $[AB] \\to C$, $[BC] \\to A$. Kenarlar $11 > 9 > 6 \\Rightarrow$ açılar $B > C > A$",
       },
     },
     {
@@ -66,7 +66,7 @@ const kb: TopicSoruTipleri = {
         "Toplam eşit ya da küçükse oluşmaz.",
       ],
       celdiriciler: [
-        { hata: "Eşitlik durumunu (4 + 5 = 9) üçgen saymak", uretir: "I ve II" },
+        { hata: "Eşitlik durumunu ($4 + 5 = 9$) üçgen saymak", uretir: "I ve II" },
         { hata: "En uzun yerine en kısa kenarı toplamla karşılaştırmak", uretir: "I, II ve III" },
         { hata: "Koşulu ters kurup toplamın en uzun kenardan küçük olmasını aramak", uretir: "Yalnız III" },
       ],
@@ -74,7 +74,7 @@ const kb: TopicSoruTipleri = {
       sikCikar: true,
       ornek: {
         soru: "I. 4, 5, 9   II. 6, 7, 12   III. 3, 8, 12 uzunluklarından hangileri bir üçgenin kenar uzunlukları olabilir?",
-        cevap: "I: 4 + 5 = 9, olmaz. II: 6 + 7 = 13 > 12, olur. III: 3 + 8 = 11 < 12, olmaz ⇒ yalnız II",
+        cevap: "I: $4 + 5 = 9$, olmaz. II: $6 + 7 = 13 > 12$, olur. III: $3 + 8 = 11 < 12$, olmaz $\\Rightarrow$ yalnız II",
       },
     },
     {
@@ -83,7 +83,7 @@ const kb: TopicSoruTipleri = {
       aciklama:
         "İki kenarı verilen üçgende üçüncü kenarın alabileceği tam sayı değerlerinin sayısı, en büyüğü ya da en küçüğü sorulur. Üçüncü kenar, verilen kenarların farkı ile toplamı arasındadır; uçlar dâhil değildir.",
       yontem: [
-        "Farkı ve toplamı bul: |b − c| < a < b + c.",
+        "Farkı ve toplamı bul: $|b - c| < a < b + c$.",
         "Aralıktaki tam sayıları yaz; uçları alma.",
         "Kaç tane olduğunu say: (toplam − fark − 1).",
       ],
@@ -96,7 +96,7 @@ const kb: TopicSoruTipleri = {
       sikCikar: true,
       ornek: {
         soru: "İki kenarının uzunluğu 5 ve 9 birim olan bir üçgenin üçüncü kenarı kaç farklı tam sayı değeri alabilir?",
-        cevap: "9 − 5 < a < 9 + 5 ⇒ 4 < a < 14 ⇒ a = 5, 6, …, 13 ⇒ 9 farklı değer",
+        cevap: "$9 - 5 < a < 9 + 5 \\Rightarrow 4 < a < 14 \\Rightarrow a = 5, 6, \\ldots, 13 \\Rightarrow$ 9 farklı değer",
       },
     },
     {
@@ -105,7 +105,7 @@ const kb: TopicSoruTipleri = {
       aciklama:
         "İkizkenar üçgenin iki farklı kenar uzunluğu verilir ve çevre sorulur. Eşit kenarların hangisi olduğu belli değildir; iki olasılık da üçgen eşitsizliğiyle sınanır ve yalnız geçerli olan alınır.",
       yontem: [
-        "İki olasılığı yaz: (4, 4, 9) ve (9, 9, 4).",
+        "İki olasılığı yaz: $(4, 4, 9)$ ve $(9, 9, 4)$.",
         "Her biri için en uzun kenarı diğer ikisinin toplamıyla karşılaştır.",
         "Üçgen oluşturmayanı ele.",
         "Geçerli olanın kenarlarını topla.",
@@ -119,7 +119,7 @@ const kb: TopicSoruTipleri = {
       sikCikar: false,
       ornek: {
         soru: "Bir ikizkenar üçgenin iki kenarının uzunluğu 4 ve 9 birimdir. Bu üçgenin çevresi kaç birimdir?",
-        cevap: "(4, 4, 9): 4 + 4 = 8 < 9, olmaz. (9, 9, 4): 9 + 4 > 9, olur ⇒ çevre 9 + 9 + 4 = 22",
+        cevap: "$(4, 4, 9)$: $4 + 4 = 8 < 9$, olmaz. $(9, 9, 4)$: $9 + 4 > 9$, olur $\\Rightarrow$ çevre $9 + 9 + 4 = 22$",
       },
     },
     {
@@ -142,7 +142,7 @@ const kb: TopicSoruTipleri = {
       sikCikar: false,
       ornek: {
         soru: "İki kenarının uzunluğu 6 ve 10 birim olan bir üçgenin üçüncü kenarı tam sayıdır. Bu üçgenin çevresi en çok kaç birim olabilir?",
-        cevap: "4 < a < 16 ⇒ a en çok 15 ⇒ çevre en çok 6 + 10 + 15 = 31",
+        cevap: "$4 < a < 16 \\Rightarrow a$ en çok 15 $\\Rightarrow$ çevre en çok $6 + 10 + 15 = 31$",
       },
     },
     {
@@ -158,14 +158,14 @@ const kb: TopicSoruTipleri = {
       ],
       celdiriciler: [
         { hata: "Açı bilgisini kullanmayıp 4'ten 16'ya saymak", uretir: "13" },
-        { hata: "|BC| = 10 değerini de saymak (en uzun kenar eşit olamaz)", uretir: "7" },
-        { hata: "A açısının karşısındaki kenarı [AB] sanıp koşulu yanlış kenara uygulamak", uretir: "Çözüm yok" },
+        { hata: "$|BC| = 10$ değerini de saymak (en uzun kenar eşit olamaz)", uretir: "7" },
+        { hata: "$A$ açısının karşısındaki kenarı $[AB]$ sanıp koşulu yanlış kenara uygulamak", uretir: "Çözüm yok" },
       ],
       zorluk: "Zor",
       sikCikar: false,
       ornek: {
-        soru: "ABC üçgeninde |AB| = 7, |AC| = 10 birimdir ve A açısı üçgenin en büyük açısıdır. |BC| kaç farklı tam sayı değeri alabilir?",
-        cevap: "Üçgen eşitsizliği: 3 < |BC| < 17. A en büyük açı olduğundan |BC| en uzun kenardır: |BC| > 10 ⇒ |BC| = 11, …, 16 ⇒ 6 değer",
+        soru: "$ABC$ üçgeninde $|AB| = 7$, $|AC| = 10$ birimdir ve $A$ açısı üçgenin en büyük açısıdır. $|BC|$ kaç farklı tam sayı değeri alabilir?",
+        cevap: "Üçgen eşitsizliği: $3 < |BC| < 17$. $A$ en büyük açı olduğundan $|BC|$ en uzun kenardır: $|BC| > 10 \\Rightarrow |BC| = 11, \\ldots, 16 \\Rightarrow$ 6 değer",
       },
     },
   ],

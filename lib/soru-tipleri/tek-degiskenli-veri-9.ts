@@ -20,15 +20,15 @@ const kb: TopicSoruTipleri = {
         "Toplamı veri sayısına böl.",
       ],
       celdiriciler: [
-        { hata: "Ortalama yerine ortadaki değeri (ortancayı) yazmak", uretir: "10" },
-        { hata: "Toplamı veri sayısının bir eksiğine bölmek", uretir: "15" },
-        { hata: "Toplamı bölmeden bırakmak", uretir: "60" },
+        { hata: "Ortalama yerine ortadaki değeri (ortancayı) yazmak", uretir: "$10$" },
+        { hata: "Toplamı veri sayısının bir eksiğine bölmek", uretir: "$15$" },
+        { hata: "Toplamı bölmeden bırakmak", uretir: "$60$" },
       ],
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
-        soru: "3, 8, 10, 14, 25 verilerinin aritmetik ortalaması kaçtır?",
-        cevap: "Toplam 60, veri sayısı 5 ⇒ ortalama 60 ⁄ 5 = 12",
+        soru: "$3, 8, 10, 14, 25$ verilerinin aritmetik ortalaması kaçtır?",
+        cevap: "Toplam $60$, veri sayısı $5 \\Rightarrow$ ortalama $\\frac{60}{5} = 12$",
       },
     },
     {
@@ -43,15 +43,15 @@ const kb: TopicSoruTipleri = {
         "Çiftse ortadaki iki değeri toplayıp 2'ye böl.",
       ],
       celdiriciler: [
-        { hata: "Sıralamadan ortadaki iki değeri almak (12 ve 6)", uretir: "9" },
-        { hata: "Çift sayıda veride ortadakilerden yalnız birini yazmak", uretir: "8" },
-        { hata: "Ortanca yerine ortalamayı hesaplamak (53 ⁄ 6)", uretir: "Yaklaşık 8,8" },
+        { hata: "Sıralamadan ortadaki iki değeri almak ($12$ ve $6$)", uretir: "$9$" },
+        { hata: "Çift sayıda veride ortadakilerden yalnız birini yazmak", uretir: "$8$" },
+        { hata: "Ortanca yerine ortalamayı hesaplamak ($\\frac{53}{6}$)", uretir: "Yaklaşık $8{,}8$" },
       ],
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
-        soru: "8, 3, 12, 6, 9, 15 verilerinin ortancası kaçtır?",
-        cevap: "Sıralı: 3, 6, 8, 9, 12, 15. Ortadaki iki değer 8 ve 9 ⇒ ortanca (8 + 9) ⁄ 2 = 8,5",
+        soru: "$8, 3, 12, 6, 9, 15$ verilerinin ortancası kaçtır?",
+        cevap: "Sıralı: $3, 6, 8, 9, 12, 15$. Ortadaki iki değer $8$ ve $9 \\Rightarrow$ ortanca $\\frac{8 + 9}{2} = 8{,}5$",
       },
     },
     {
@@ -66,15 +66,15 @@ const kb: TopicSoruTipleri = {
         "Farklarını alarak açıklığı bul.",
       ],
       celdiriciler: [
-        { hata: "Tepe değer yerine tekrar sayısını yazmak", uretir: "Tepe değer 3" },
-        { hata: "Açıklık yerine veri sayısını yazmak", uretir: "Açıklık 7" },
-        { hata: "Açıklığı son veri ile ilk verinin farkı almak (7 − 5)", uretir: "Açıklık 2" },
+        { hata: "Tepe değer yerine tekrar sayısını yazmak", uretir: "Tepe değer $3$" },
+        { hata: "Açıklık yerine veri sayısını yazmak", uretir: "Açıklık $7$" },
+        { hata: "Açıklığı son veri ile ilk verinin farkı almak ($7 - 5$)", uretir: "Açıklık $2$" },
       ],
       zorluk: "Kolay",
       sikCikar: false,
       ornek: {
-        soru: "5, 7, 7, 9, 5, 14, 7 verilerinin tepe değerini ve açıklığını bulunuz.",
-        cevap: "7 üç kez geçer ⇒ tepe değer 7. En büyük 14, en küçük 5 ⇒ açıklık 14 − 5 = 9",
+        soru: "$5, 7, 7, 9, 5, 14, 7$ verilerinin tepe değerini ve açıklığını bulunuz.",
+        cevap: "$7$ üç kez geçer $\\Rightarrow$ tepe değer $7$. En büyük $14$, en küçük $5 \\Rightarrow$ açıklık $14 - 5 = 9$",
       },
     },
     {
@@ -83,20 +83,20 @@ const kb: TopicSoruTipleri = {
       aciklama:
         "Verilerden biri bilinmez, ortalama verilir. Ortalama ile veri sayısı çarpılarak toplam bulunur; bilinen verilerin toplamı bu toplamdan çıkarılır.",
       yontem: [
-        "Toplam = ortalama × veri sayısı (bilinmeyen veri de sayılır).",
+        "Toplam $=$ ortalama $\\times$ veri sayısı (bilinmeyen veri de sayılır).",
         "Bilinen verileri topla.",
         "İki toplamın farkı bilinmeyen veridir.",
       ],
       celdiriciler: [
-        { hata: "Bilinmeyeni saymayıp ortalamayı 4 ile çarpmak (48 − 44)", uretir: "4" },
-        { hata: "Bilinmeyen veriyi ortalamaya eşit almak", uretir: "12" },
-        { hata: "Toplamı bulup bilinenleri çıkarmamak", uretir: "60" },
+        { hata: "Bilinmeyeni saymayıp ortalamayı 4 ile çarpmak ($48 - 44$)", uretir: "$4$" },
+        { hata: "Bilinmeyen veriyi ortalamaya eşit almak", uretir: "$12$" },
+        { hata: "Toplamı bulup bilinenleri çıkarmamak", uretir: "$60$" },
       ],
       zorluk: "Orta",
       sikCikar: true,
       ornek: {
-        soru: "7, 12, x, 9, 16 verilerinin aritmetik ortalaması 12 olduğuna göre x kaçtır?",
-        cevap: "Toplam 12⋅5 = 60, bilinenlerin toplamı 44 ⇒ x = 60 − 44 = 16",
+        soru: "$7, 12, x, 9, 16$ verilerinin aritmetik ortalaması $12$ olduğuna göre $x$ kaçtır?",
+        cevap: "Toplam $12 \\cdot 5 = 60$, bilinenlerin toplamı $44 \\Rightarrow x = 60 - 44 = 16$",
       },
     },
     {
@@ -105,20 +105,20 @@ const kb: TopicSoruTipleri = {
       aciklama:
         "Bir grubun ortalaması bilinir; gruba yeni bir veri eklenir ve yeni ortalama sorulur. Ortalamaların ortalaması alınmaz; önce eski toplam bulunur, yeni veri eklenir ve yeni veri sayısına bölünür.",
       yontem: [
-        "Eski toplam = eski ortalama × eski veri sayısı.",
+        "Eski toplam $=$ eski ortalama $\\times$ eski veri sayısı.",
         "Yeni veriyi toplama ekle.",
         "Yeni toplamı yeni veri sayısına böl.",
       ],
       celdiriciler: [
-        { hata: "Eski ortalama ile yeni verinin ortalamasını almak", uretir: "79" },
-        { hata: "Yeni toplamı eski veri sayısına bölmek (438 ⁄ 5)", uretir: "87,6" },
-        { hata: "Ortalamanın değişmeyeceğini düşünmek", uretir: "70" },
+        { hata: "Eski ortalama ile yeni verinin ortalamasını almak", uretir: "$79$" },
+        { hata: "Yeni toplamı eski veri sayısına bölmek ($\\frac{438}{5}$)", uretir: "$87{,}6$" },
+        { hata: "Ortalamanın değişmeyeceğini düşünmek", uretir: "$70$" },
       ],
       zorluk: "Orta",
       sikCikar: true,
       ornek: {
-        soru: "Bir öğrencinin 5 sınavının ortalaması 70'tir. Altıncı sınavdan 88 alırsa 6 sınavın ortalaması kaç olur?",
-        cevap: "Eski toplam 5⋅70 = 350, yeni toplam 438 ⇒ ortalama 438 ⁄ 6 = 73",
+        soru: "Bir öğrencinin 5 sınavının ortalaması $70$'tir. Altıncı sınavdan $88$ alırsa 6 sınavın ortalaması kaç olur?",
+        cevap: "Eski toplam $5 \\cdot 70 = 350$, yeni toplam $438 \\Rightarrow$ ortalama $\\frac{438}{6} = 73$",
       },
     },
     {
@@ -133,15 +133,15 @@ const kb: TopicSoruTipleri = {
         "Toplamı kişi sayısına böl.",
       ],
       celdiriciler: [
-        { hata: "Sıklıkları yok sayıp değerlerin ortalamasını almak", uretir: "3" },
-        { hata: "Toplamı değer çeşidi sayısına bölmek (29 ⁄ 3)", uretir: "Yaklaşık 9,7" },
-        { hata: "Sıklıkların ortalamasını almak (10 ⁄ 3)", uretir: "Yaklaşık 3,3" },
+        { hata: "Sıklıkları yok sayıp değerlerin ortalamasını almak", uretir: "$3$" },
+        { hata: "Toplamı değer çeşidi sayısına bölmek ($\\frac{29}{3}$)", uretir: "Yaklaşık $9{,}7$" },
+        { hata: "Sıklıkların ortalamasını almak ($\\frac{10}{3}$)", uretir: "Yaklaşık $3{,}3$" },
       ],
       zorluk: "Orta",
       sikCikar: false,
       ornek: {
         soru: "Bir sütun grafiğine göre bir ayda 2 kitap okuyan 3, 3 kitap okuyan 5 ve 4 kitap okuyan 2 öğrenci vardır. Bu öğrencilerin okuduğu kitap sayısının ortalaması kaçtır?",
-        cevap: "Toplam kitap 2⋅3 + 3⋅5 + 4⋅2 = 29, öğrenci sayısı 10 ⇒ ortalama 2,9",
+        cevap: "Toplam kitap $2 \\cdot 3 + 3 \\cdot 5 + 4 \\cdot 2 = 29$, öğrenci sayısı $10 \\Rightarrow$ ortalama $2{,}9$",
       },
     },
     {
@@ -156,15 +156,15 @@ const kb: TopicSoruTipleri = {
         "İstenen ölçüyü hesapla.",
       ],
       celdiriciler: [
-        { hata: "Ortancayı tek değer sanıp x = 10 almak (61 ⁄ 6)", uretir: "Yaklaşık 10,2" },
-        { hata: "x'i bulup ortalamayı hesaplamadan bırakmak", uretir: "9" },
-        { hata: "Ortadaki değerleri x ve 7 almak (x = 13)", uretir: "Yaklaşık 10,7" },
+        { hata: "Ortancayı tek değer sanıp $x = 10$ almak ($\\frac{61}{6}$)", uretir: "Yaklaşık $10{,}2$" },
+        { hata: "$x$'i bulup ortalamayı hesaplamadan bırakmak", uretir: "$9$" },
+        { hata: "Ortadaki değerleri $x$ ve $7$ almak ($x = 13$)", uretir: "Yaklaşık $10{,}7$" },
       ],
       zorluk: "Zor",
       sikCikar: false,
       ornek: {
-        soru: "Küçükten büyüğe sıralı 4, 7, x, 11, 14, 15 verilerinin ortancası 10 olduğuna göre aritmetik ortalaması kaçtır?",
-        cevap: "(x + 11) ⁄ 2 = 10 ⇒ x = 9. Toplam 4 + 7 + 9 + 11 + 14 + 15 = 60 ⇒ ortalama 60 ⁄ 6 = 10",
+        soru: "Küçükten büyüğe sıralı $4, 7, x, 11, 14, 15$ verilerinin ortancası $10$ olduğuna göre aritmetik ortalaması kaçtır?",
+        cevap: "$\\frac{x + 11}{2} = 10 \\Rightarrow x = 9$. Toplam $4 + 7 + 9 + 11 + 14 + 15 = 60 \\Rightarrow$ ortalama $\\frac{60}{6} = 10$",
       },
     },
   ],
