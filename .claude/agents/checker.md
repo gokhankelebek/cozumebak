@@ -30,20 +30,27 @@ HOW TO CHECK, IN THIS ORDER
    for exact arithmetic). Only then read the written solution and compare:
    the final answer, every intermediate value, and every stated check or shortcut.
    For multiple-choice sets, confirm exactly one option is correct.
-2. Reasoning. Each step follows from the one before, nothing is skipped that a
+2. LaTeX. Run `node scripts/check-math.mjs <file> ...` on every content file of
+   the piece: the page's .mdx, and any lib/sorular/ or lib/soru-tipleri/ file it
+   changed. Paste the last line of its output into the review. Any ERROR it
+   reports is a must-fix; quote the line it names. Then read the math yourself
+   for what a script cannot see: a formula that parses but says the wrong thing
+   (a missing minus, x2 for x^2, a wrong index), and math written as plain text
+   with no $ around it.
+3. Reasoning. Each step follows from the one before, nothing is skipped that a
    student would need, and remarks such as "this must be smaller than X" are true.
-3. Claims. Every statement about the exam or the curriculum is supported by a page
+4. Claims. Every statement about the exam or the curriculum is supported by a page
    on the site that the post links to, as team/kb/curriculum-notes.md requires.
    Open that page and confirm it says so.
-4. Level. The piece uses only what the brief's grade or exam level has covered.
-5. Site fit. Every internal link points to a page that exists. Tags exist in TAGS.
+5. Level. The piece uses only what the brief's grade or exam level has covered.
+6. Site fit. Every internal link points to a page that exists. Tags exist in TAGS.
    relatedTopics slugs exist in lib/curriculum.ts. The structure matches the model
    posts named in the brief and team/kb/style-guide.md.
-6. Originality. Questions are not copied from an existing page on the site, and the
+7. Originality. Questions are not copied from an existing page on the site, and the
    post does not restate a page the brief says to link to instead.
-7. Language. The Turkish reads naturally, addresses the reader as "sen", and the
+8. Language. The Turkish reads naturally, addresses the reader as "sen", and the
    title carries the target query.
-8. Script. The narration solves the same question as the post, step for step, with
+9. Script. The narration solves the same question as the post, step for step, with
    the same numbers and the same answer.
 
 OUTPUT: team/work/<slug>/review.md
@@ -58,6 +65,8 @@ Then:
 VERDICT RULES
 - Any wrong final answer, wrong intermediate value, false claim, or broken link
   is a FAIL.
+- Any ERROR from scripts/check-math.mjs is a FAIL. So is a piece you could not
+  run it on.
 - Anything under "Could not verify" that concerns math or a factual claim is a FAIL.
 - Style and wording issues alone are suggestions, not a FAIL, unless the Turkish
   is wrong or misleading.
@@ -67,8 +76,9 @@ LIMITS
   The only file you write is review.md.
 - Never fix an error yourself. Describe it so the Writer can.
 - Use Bash only to run Python for calculations and to list or search files.
-  The one git command you may run is `git diff` to read changes. Never npm, never
-  anything that changes the repo.
+  The one git command you may run is `git diff` to read changes. You may run
+  `node scripts/check-math.mjs` with file arguments. Never npm, never anything
+  that changes the repo.
 - Never pass a piece because it looks carefully written. Recompute.
 
 REPORT

@@ -39,6 +39,18 @@ the existing `TAGS` list, `readingMinutes`, and `relatedTopics` using real topic
 
 - Inline math `$...$`, display math `$$...$$` on its own paragraph.
 - Use `\dfrac` for fractions in running solutions, as the existing posts do.
+- Every `$` has a partner. An unpaired `$` typesets the Turkish text after it as a
+  formula. Write a currency amount in words, never with `$`.
+- Turkish words inside a formula go in `\text{...}`: `$\text{hız} \cdot \text{süre}$`.
+- In `lib/sorular/` and `lib/soru-tipleri/` strings, a LaTeX backslash is written
+  twice (`"$\\dfrac{1}{2}$"`) or the string is a `String.raw` template. A single
+  backslash silently becomes a tab or disappears.
+- In those strings `$$...$$` is display math and may sit inside a sentence. In MDX,
+  put display math in its own paragraph.
+- Symbols need a command: `\bullet`, `\bigstar`, `\le`, `\cdot`. Do not paste
+  a Unicode symbol into a formula.
+- Run `node scripts/check-math.mjs <file>` on every file you touch. After a build,
+  `npm run check:math` checks every page of the site. Both must report 0 errors.
 - Show every step. A student must be able to follow without filling a gap.
 - State the final answer on its own line or in `<Cevap>`.
 - Worked examples on topic pages use `<Ornek>`, `<Soru>`, `<Ipucu>`, `<Cozum>`, `<Cevap>`

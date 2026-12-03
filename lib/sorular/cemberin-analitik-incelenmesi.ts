@@ -64,7 +64,7 @@ const quiz: TopicQuiz = {
       },
       difficulty: "Orta",
       prompt: "Bir dairesel bahçe havuzunun merkezi, koordinat düzleminde $M(4,-3)$ noktasına yerleştirilmiştir. Havuzun kenarı $y$ eksenine tam olarak teğet olduğuna göre, havuz sınırını temsil eden çemberin denklemi aşağıdakilerden hangisidir?",
-      options: ["$(x-4)^2+(y+3)^2=9", "$(x-4)^2+(y+3)^2=25$", "$(x-4)^2+(y+3)^2=16$", "$(x+4)^2+(y-3)^2=16$", "$(x-4)^2+(y+3)^2=4$"],
+      options: ["$(x-4)^2+(y+3)^2=9$", "$(x-4)^2+(y+3)^2=25$", "$(x-4)^2+(y+3)^2=16$", "$(x+4)^2+(y-3)^2=16$", "$(x-4)^2+(y+3)^2=4$"],
       correct: 2,
       solution: ["Çember $y$ eksenine teğet ise yarıçap, merkezin $y$ eksenine uzaklığına eşittir: $r=|a|=|4|=4$.", "Sağ tarafa $r^2=4^2=16$ yazılır.", "Merkez $M(4,-3)$ için denklem: $(x-4)^2+(y+3)^2=16$."],
       answer: "$(x-4)^2+(y+3)^2=16$.",
