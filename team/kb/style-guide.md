@@ -88,4 +88,7 @@ same idea with a new setup and new numbers.
 - 60 to 90 seconds read aloud, one question per video.
 - Spoken Turkish: read formulas the way a teacher says them ("x kare eksi dört x").
 - The solution in the script matches the page step for step.
-- Voice: not chosen yet. The owner picks it on Day 6 and records it here.
+- Voice: **Yunus - Net, Sakin, Dinlendirici** on ElevenLabs, voice id
+  `8Ib8z5G3HsPoS0fL4hZt`, model `eleven_v4`. Chosen by the owner on 2026-12-03
+  after a test line. Use this voice for every video unless the owner changes it.
+- One take per script. The owner approves the character count before generation.
