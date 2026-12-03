@@ -75,14 +75,14 @@ export const DENEMELER: Record<string, Deneme[]> = {
         {
           puan: 13,
           konu: "Doğrusal fonksiyonlar",
-          soru: "Bir depoda 600 litre su vardır ve depodan her dakika 25 litre su boşalmaktadır. a) $t$ dakika sonra depoda kalan su miktarını veren $f$ fonksiyonunun kuralını yazınız. b) 8 dakika sonra depoda kaç litre su kalır? c) Depo kaç dakikada tamamen boşalır?",
+          soru: "Bir depoda 600 litre su vardır ve depodan her dakika 25 litre su boşalmaktadır. a) Depo boşalana kadar geçen $t$ dakika için kalan su miktarını veren $f$ fonksiyonunun kuralını yazınız. b) 8 dakika sonra depoda kaç litre su kalır? c) Depo kaç dakikada tamamen boşalır?",
           cozum: [
             "Başlangıç değeri 600, her dakikadaki değişim $-25$'tir: $f(t) = 600 - 25t$.",
             "b) $f(8) = 600 - 25 \\cdot 8 = 400$.",
             "c) $600 - 25t = 0 \\Rightarrow t = 24$.",
-            "Eğim $-25$'tir: depodaki su her dakika 25 litre azalır.",
+            "Model $0 \\le t \\le 24$ aralığında geçerlidir. Eğim $-25$'tir: depodaki su her dakika 25 litre azalır.",
           ],
-          cevap: "a) $f(t) = 600 - 25t$ · b) 400 litre · c) 24 dakika",
+          cevap: "a) $f(t) = 600 - 25t$ ($0 \\le t \\le 24$) · b) 400 litre · c) 24 dakika",
         },
         {
           puan: 13,
@@ -349,7 +349,7 @@ export const DENEMELER: Record<string, Deneme[]> = {
         {
           puan: 12,
           konu: "Üçgende alan",
-          soru: "$ABC$ üçgeninde $|BC| = 10$ cm, $|AB| = 12$ cm ve $A$ köşesinden $BC$ kenarına inen yükseklik 6 cm'dir. a) Üçgenin alanını bulunuz. b) $C$ köşesinden $AB$ kenarına inen yüksekliği bulunuz.",
+          soru: "$ABC$ üçgeninde $|BC| = 10$ cm, $|AB| = 12$ cm ve $A$ köşesinden $BC$ doğrusuna inen yükseklik 6 cm'dir. a) Üçgenin alanını bulunuz. b) $C$ köşesinden $AB$ doğrusuna inen yüksekliği bulunuz.",
           cozum: [
             "a) Alan $= \\dfrac{10 \\cdot 6}{2} = 30$ cm².",
             "Aynı alan başka bir taban ve o tabana ait yükseklikle de yazılır: $\\dfrac{12 \\cdot h}{2} = 30$.",
@@ -394,7 +394,7 @@ export const DENEMELER: Record<string, Deneme[]> = {
         {
           puan: 13,
           konu: "Asal çarpanlar ve bölen sayısı",
-          soru: "$n = 2^a \\cdot 3 \\cdot 7^2$ sayısının 30 tane pozitif böleni vardır. $a$ değerini ve $n$ sayısını bulunuz.",
+          soru: "$a$ negatif olmayan bir tam sayı olmak üzere, $n = 2^a \\cdot 3 \\cdot 7^2$ sayısının 30 tane pozitif böleni vardır. $a$ değerini ve $n$ sayısını bulunuz.",
           cozum: [
             "Pozitif bölen sayısı $(a + 1)(1 + 1)(2 + 1) = 6(a + 1)$'dir.",
             "$6(a + 1) = 30 \\Rightarrow a = 4$.",
