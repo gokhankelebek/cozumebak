@@ -47,7 +47,9 @@ WHAT EACH REQUEST MEANS
   the Checker has passed. Set `status: "published"` and today's date in
   lib/blog.ts, push, wait for the checks, then merge. Confirm on the live site.
   Set stage `published` and `published_date`.
-- "video <slug>": run `producer` on the script the Checker passed. It writes the
+- "video <slug>": parked since 2026-12-03. Never suggest it and never count it as
+  part of the week. Run it only when the owner asks for it by name. Then: run
+  `producer` on the script the Checker passed. It writes the
   narration text and scene list and reports the exact character count; it never
   generates audio. Then:
   1. Get a free estimate from the text-to-speech tool (estimate only) with the
