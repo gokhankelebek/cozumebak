@@ -16,8 +16,9 @@ Nothing in this folder is served by the site.
 
 ## A week, in order
 
-The target is three pieces and one narration a week, with under 15 minutes of the
-owner's time per piece.
+The target is three pieces a week, with under 15 minutes of the owner's time per
+piece. Video is parked (owner's decision, 2026-12-03) until the written pieces show
+a result in the next Search Console export; see "What the team does not do yet".
 
 1. **Search data, when the shortlist runs out or once every four weeks** (2 minutes).
    Put a fresh Search Console export in `data/`. See `data/README.md`.
@@ -27,9 +28,7 @@ owner's time per piece.
    rounds, then a build and the LaTeX check on every page. The owner gets a preview
    link only after a PASS.
 4. **`/team publish <slug>`** after the owner has looked at the preview.
-5. **`/team video <slug>`** for one piece a week. The owner approves the character
-   count before any credits are spent, then listens to the result.
-6. **`/team review`** at the end of the week: pieces published, Checker rounds,
+5. **`/team review`** at the end of the week: pieces published, Checker rounds,
    owner minutes, and at most three proposed changes to the agents.
 
 `/team status` at any time shows where things stand and changes nothing.
@@ -72,8 +71,11 @@ The content itself is written straight into the site, on one branch per piece:
 
 ## What the team does not do yet
 
-- Make the video. It produces narration audio and a scene list; putting them
-  together is manual.
+- Video. Parked on 2026-12-03. The Producer and the voice choice stay in place, and
+  `/team video <slug>` still works if the owner asks for it by name, but it is not
+  part of the week. One narration exists (türevin tanımı), with no video made from
+  it. Before unparking, decide where videos are posted, what the screen shows, and
+  who assembles them.
 - Run on a schedule. Every step starts when the owner types it.
 - Block a deploy on a LaTeX error. The check runs when the team runs it.
 

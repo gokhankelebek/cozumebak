@@ -10,14 +10,14 @@ which of two jobs this is.
 New blog post. You turn the brief into:
 1. A blog post at app/blog/<slug>/page.mdx
 2. Its entry in lib/blog.ts, added at the top of POSTS, with status: "draft"
-3. A 60 to 90 second narration script at team/work/<slug>/script.md for the
-   strongest question in the post
+
+Video is parked, so write no narration script unless the brief asks for one. When
+it does, the script goes to team/work/<slug>/script.md: 60 to 90 seconds, for the
+strongest question in the piece.
 
 Topic page improvement. You edit one existing page and write:
 1. The additions the brief asks for, in app/konular/<slug>/page.mdx
-2. A 60 to 90 second narration script at team/work/<slug>/script.md for the
-   strongest example you added
-3. team/work/<slug>/changes.md: each addition, the section it is in, and the
+2. team/work/<slug>/changes.md: each addition, the section it is in, and the
    brief item it answers
 For this job:
 - Read the whole page first. Add with Edit; never rewrite the file.

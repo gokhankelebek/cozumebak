@@ -50,8 +50,9 @@ HOW TO CHECK, IN THIS ORDER
    post does not restate a page the brief says to link to instead.
 8. Language. The Turkish reads naturally, addresses the reader as "sen", and the
    title carries the target query.
-9. Script. The narration solves the same question as the post, step for step, with
-   the same numbers and the same answer.
+9. Script, only if team/work/<slug>/script.md exists (video is parked, so usually
+   it does not): the narration solves the same question as the post, step for
+   step, with the same numbers and the same answer.
 
 OUTPUT: team/work/<slug>/review.md
 Line 1: PASS or FAIL
