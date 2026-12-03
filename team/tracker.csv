@@ -1,3 +1,3 @@
 slug,target_query,type,track,impressions_28d,clicks_28d,avg_position,stage,checker_rounds,owner_minutes,branch_or_pr,published_date,video,notes
 tyt-isci-havuz-problemleri-soru-tipleri,havuz problemleri,blog,tyt,2,0,9,published,0,,https://github.com/gokhankelebek/cozumebak/pull/112,2026-12-01,script written; no audio,Day 2 test piece; hand-written brief; no Checker yet
-turevin-tanimi,türevin limit tanımı,topic-page-improvement,ayt,1750,2,8.62,in-review,2,,piece/turevin-tanimi,,,Scout brief 2026-12-02; improve existing page
+turevin-tanimi,türevin limit tanımı,topic-page-improvement,ayt,1750,2,8.62,awaiting-owner,2,,https://github.com/gokhankelebek/cozumebak/pull/117,,,Scout brief 2026-12-02; improve existing page
