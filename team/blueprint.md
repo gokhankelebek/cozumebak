@@ -1,5 +1,9 @@
 # Çözümebak AI Team: Version-One Blueprint
 
+> This is the plan as written before the team was built, kept for the record. The agent
+> prompts in section 4 are the first drafts. The current ones are in `.claude/agents/`
+> and `.claude/commands/team.md`, and the current routine is in `team/README.md`.
+
 Written 1 December 2026. Built on these assumptions; correct any that are wrong:
 
 - You have about 5 hours for setup this week and about 2 hours a week for review afterwards. This is my guess, not something you told me.
