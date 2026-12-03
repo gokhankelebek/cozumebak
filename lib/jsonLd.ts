@@ -3,6 +3,7 @@
 // <script type="application/ld+json"> tag. All data is app-controlled (derived
 // from the curriculum manifest), never user input.
 // ─────────────────────────────────────────────────────────────────────────────
+import { mathToPlain } from "@/lib/mathText";
 import { getTopic, getUnit, trackMeta, breadcrumb } from "@/lib/curriculum";
 import { getPost, tagsOf } from "@/lib/blog";
 import { getYazili, yaziliBaslik, SINAVLAR } from "@/lib/yazili";
@@ -187,8 +188,8 @@ export function soruTipleriFaqLd(slug: string) {
     .filter((t) => t.ornek)
     .map((t) => ({
       "@type": "Question",
-      name: t.ornek!.soru,
-      acceptedAnswer: { "@type": "Answer", text: t.ornek!.cevap },
+      name: mathToPlain(t.ornek!.soru),
+      acceptedAnswer: { "@type": "Answer", text: mathToPlain(t.ornek!.cevap) },
     }));
   if (mainEntity.length === 0) return null;
   return {

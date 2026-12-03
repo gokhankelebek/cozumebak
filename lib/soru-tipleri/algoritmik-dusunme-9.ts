@@ -29,7 +29,7 @@ const kb: TopicSoruTipleri = {
       sikCikar: false,
       ornek: {
         soru: "\"1. Bir sayı al. 2. Sayıyı uygun bir sayıyla çarp. 3. Sonucu yaz.\" adımları bir algoritma için hangi özelliği taşımaz?",
-        cevap: "2. adımda \"uygun bir sayı\" tek anlamlı değildir ⇒ belirlilik (kesinlik) özelliği eksiktir",
+        cevap: "2. adımda \"uygun bir sayı\" tek anlamlı değildir $\\Rightarrow$ belirlilik (kesinlik) özelliği eksiktir",
       },
     },
     {
@@ -45,14 +45,14 @@ const kb: TopicSoruTipleri = {
       ],
       celdiriciler: [
         { hata: "Koşul sorusunu işlem saymak", uretir: "Üçü de dikdörtgen" },
-        { hata: "İşlem ile kararın sembolünü yer değiştirmek", uretir: "t = a + b eşkenar dörtgen, \"x > 0 mı?\" dikdörtgen" },
+        { hata: "İşlem ile kararın sembolünü yer değiştirmek", uretir: "$t = a + b$ eşkenar dörtgen, \"$x > 0$ mı?\" dikdörtgen" },
         { hata: "Bitir adımını işlem saymak", uretir: "Bitir dikdörtgen" },
       ],
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
-        soru: "Bir akış şemasında \"t = a + b\", \"x > 0 mı?\" ve \"Bitir\" adımları hangi sembollerle gösterilir?",
-        cevap: "t = a + b: dikdörtgen (işlem). \"x > 0 mı?\": eşkenar dörtgen (karar). Bitir: oval",
+        soru: "Bir akış şemasında \"$t = a + b$\", \"$x > 0$ mı?\" ve \"Bitir\" adımları hangi sembollerle gösterilir?",
+        cevap: "$t = a + b$: dikdörtgen (işlem). \"$x > 0$ mı?\": eşkenar dörtgen (karar). Bitir: oval",
       },
     },
     {
@@ -67,15 +67,15 @@ const kb: TopicSoruTipleri = {
         "\"Yaz\" denilen değişkenin değerini ver.",
       ],
       celdiriciler: [
-        { hata: "Son adımı atlayıp y'yi yazmak", uretir: "10" },
-        { hata: "3x − 2 yerine 3x + 2 hesaplamak", uretir: "18" },
+        { hata: "Son adımı atlayıp $y$'yi yazmak", uretir: "10" },
+        { hata: "$3x - 2$ yerine $3x + 2$ hesaplamak", uretir: "18" },
         { hata: "Çıktı olarak girdiyi yazmak", uretir: "4" },
       ],
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
-        soru: "\"x = 4 al; y = 3x − 2 hesapla; z = y + x hesapla; z'yi yaz\" algoritmasının çıktısı kaçtır?",
-        cevap: "y = 3⋅4 − 2 = 10, z = 10 + 4 = 14 ⇒ çıktı 14",
+        soru: "\"$x = 4$ al; $y = 3x - 2$ hesapla; $z = y + x$ hesapla; $z$'yi yaz\" algoritmasının çıktısı kaçtır?",
+        cevap: "$y = 3 \\cdot 4 - 2 = 10$, $z = 10 + 4 = 14 \\Rightarrow$ çıktı 14",
       },
     },
     {
@@ -97,31 +97,31 @@ const kb: TopicSoruTipleri = {
       zorluk: "Orta",
       sikCikar: true,
       ornek: {
-        soru: "\"x al; eğer x çift ise y = x ⁄ 2, değilse y = 3x + 1; y'yi yaz\" algoritmasının x = 7 ve x = 10 için çıktılarını bulunuz.",
-        cevap: "x = 7 tek: y = 3⋅7 + 1 = 22. x = 10 çift: y = 10 ⁄ 2 = 5",
+        soru: "\"$x$ al; eğer $x$ çift ise $y = \\frac{x}{2}$, değilse $y = 3x + 1$; $y$'yi yaz\" algoritmasının $x = 7$ ve $x = 10$ için çıktılarını bulunuz.",
+        cevap: "$x = 7$ tek: $y = 3 \\cdot 7 + 1 = 22$. $x = 10$ çift: $y = \\frac{10}{2} = 5$",
       },
     },
     {
       id: "algo9-05-sinir-degeri",
       ad: "Koşulda sınır değeri",
       aciklama:
-        "Girdi tam koşuldaki sınır değerine eşittir ve çıktı sorulur. Sonucu, koşulda \">\" mi yoksa \"≥\" mi yazdığı belirler; sözle anlatılan kural ile yazılan koşulun uyuşup uyuşmadığı da sorulabilir.",
+        "Girdi tam koşuldaki sınır değerine eşittir ve çıktı sorulur. Sonucu, koşulda \"$>$\" mi yoksa \"$\\ge$\" mi yazdığı belirler; sözle anlatılan kural ile yazılan koşulun uyuşup uyuşmadığı da sorulabilir.",
       yontem: [
         "Koşuldaki karşılaştırma işaretini dikkatle oku.",
-        "Sınır değerini yerine yaz: 50 > 50 yanlış, 50 ≥ 50 doğrudur.",
+        "Sınır değerini yerine yaz: $50 > 50$ yanlış, $50 \\ge 50$ doğrudur.",
         "Buna göre hangi dalın çalışacağını belirle.",
-        "Kural \"50 ve üzeri\" diyorsa koşulun ≥ olması gerektiğini belirt.",
+        "Kural \"50 ve üzeri\" diyorsa koşulun $\\ge$ olması gerektiğini belirt.",
       ],
       celdiriciler: [
-        { hata: "\">\" işaretini \"≥\" gibi okumak", uretir: "Geçti" },
+        { hata: "\"$>$\" işaretini \"$\\ge$\" gibi okumak", uretir: "Geçti" },
         { hata: "Sınır değerinde iki dalın da çalıştığını düşünmek", uretir: "Geçti ve Kaldı" },
-        { hata: "Koşulu düzeltirken n > 49,5 gibi dolaylı bir yol önermek", uretir: "n > 49,5" },
+        { hata: "Koşulu düzeltirken $n > 49{,}5$ gibi dolaylı bir yol önermek", uretir: "$n > 49{,}5$" },
       ],
       zorluk: "Orta",
       sikCikar: false,
       ornek: {
-        soru: "Notu 50 ve üzeri olanların geçtiği bir sınav için \"n al; eğer n > 50 ise 'Geçti' yaz, değilse 'Kaldı' yaz\" algoritması yazılmıştır. n = 50 için çıktı nedir? Algoritma kurala uygun mudur?",
-        cevap: "50 > 50 yanlıştır ⇒ çıktı \"Kaldı\". Kurala uygun değildir; koşul n ≥ 50 olmalıdır",
+        soru: "Notu 50 ve üzeri olanların geçtiği bir sınav için \"$n$ al; eğer $n > 50$ ise 'Geçti' yaz, değilse 'Kaldı' yaz\" algoritması yazılmıştır. $n = 50$ için çıktı nedir? Algoritma kurala uygun mudur?",
+        cevap: "$50 > 50$ yanlıştır $\\Rightarrow$ çıktı \"Kaldı\". Kurala uygun değildir; koşul $n \\ge 50$ olmalıdır",
       },
     },
     {
@@ -136,15 +136,15 @@ const kb: TopicSoruTipleri = {
         "Koşul bozulunca dur ve istenen değeri yaz.",
       ],
       celdiriciler: [
-        { hata: "Son turu atlamak (k ≤ 3 yerine k < 3)", uretir: "8" },
-        { hata: "k = 4 için bir tur daha çalıştırmak", uretir: "42" },
-        { hata: "Her turda s yerine başlangıç değerini kullanmak (2⋅1 + 3)", uretir: "5" },
+        { hata: "Son turu atlamak ($k \\le 3$ yerine $k < 3$)", uretir: "8" },
+        { hata: "$k = 4$ için bir tur daha çalıştırmak", uretir: "42" },
+        { hata: "Her turda $s$ yerine başlangıç değerini kullanmak ($2 \\cdot 1 + 3$)", uretir: "5" },
       ],
       zorluk: "Orta",
       sikCikar: true,
       ornek: {
-        soru: "\"s = 1; k = 1; k ≤ 3 olduğu sürece: s = 2s + k, k = k + 1; s'yi yaz\" algoritmasının çıktısı kaçtır?",
-        cevap: "k = 1: s = 3. k = 2: s = 8. k = 3: s = 19. k = 4 olunca döngü durur ⇒ çıktı 19",
+        soru: "\"$s = 1$; $k = 1$; $k \\le 3$ olduğu sürece: $s = 2s + k$, $k = k + 1$; $s$'yi yaz\" algoritmasının çıktısı kaçtır?",
+        cevap: "$k = 1$: $s = 3$. $k = 2$: $s = 8$. $k = 3$: $s = 19$. $k = 4$ olunca döngü durur $\\Rightarrow$ çıktı 19",
       },
     },
     {
@@ -159,15 +159,15 @@ const kb: TopicSoruTipleri = {
         "Değişken koşula hiç yaklaşmıyorsa döngünün bitmeyeceğini belirt.",
       ],
       celdiriciler: [
-        { hata: "x = 12,5 için koşulu sağlanmıyor sayıp erken durmak", uretir: "3" },
+        { hata: "$x = 12{,}5$ için koşulu sağlanmıyor sayıp erken durmak", uretir: "3" },
         { hata: "Koşul bozulduktan sonra bir tur daha saymak", uretir: "5" },
-        { hata: "Tur sayısı yerine x'in son değerini yazmak", uretir: "6,25" },
+        { hata: "Tur sayısı yerine $x$'in son değerini yazmak", uretir: "6,25" },
       ],
       zorluk: "Zor",
       sikCikar: false,
       ornek: {
-        soru: "\"x = 100; x > 10 olduğu sürece: x = x ⁄ 2\" döngüsünde gövde kaç kez çalışır?",
-        cevap: "x sırasıyla 50, 25, 12,5 ve 6,25 olur; 6,25 > 10 sağlanmadığı için döngü durur ⇒ 4 kez",
+        soru: "\"$x = 100$; $x > 10$ olduğu sürece: $x = \\frac{x}{2}$\" döngüsünde gövde kaç kez çalışır?",
+        cevap: "$x$ sırasıyla $50$, $25$, $12{,}5$ ve $6{,}25$ olur; $6{,}25 > 10$ sağlanmadığı için döngü durur $\\Rightarrow$ 4 kez",
       },
     },
   ],

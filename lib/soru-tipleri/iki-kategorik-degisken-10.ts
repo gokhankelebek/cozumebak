@@ -29,7 +29,7 @@ const kb: TopicSoruTipleri = {
       sikCikar: true,
       ornek: {
         soru: "Bir sınıf düzeyindeki 80 kız öğrencinin 35'i, 70 erkek öğrencinin 28'i okula servisle gelmektedir. Servisle gelmeyen kaç öğrenci vardır?",
-        cevap: "Kızlarda 80 − 35 = 45, erkeklerde 70 − 28 = 42 ⇒ toplam 45 + 42 = 87 öğrenci",
+        cevap: "Kızlarda $80 - 35 = 45$, erkeklerde $70 - 28 = 42 \\Rightarrow$ toplam $45 + 42 = 87$ öğrenci",
       },
     },
     {
@@ -40,18 +40,18 @@ const kb: TopicSoruTipleri = {
       yontem: [
         "Sorudaki iki özelliği birlikte taşıyan hücreyi bul.",
         "Genel toplamı belirle.",
-        "Hücre ⁄ genel toplam oranını yüzdeye çevir.",
+        "$\\frac{\\text{Hücre}}{\\text{genel toplam}}$ oranını yüzdeye çevir.",
       ],
       celdiriciler: [
-        { hata: "Hücreyi satır toplamına bölmek (80 ⁄ 100)", uretir: "%80" },
-        { hata: "Hücreyi sütun toplamına bölmek (80 ⁄ 120)", uretir: "Yaklaşık %67" },
-        { hata: "Sütun toplamını genel toplama bölmek (120 ⁄ 200)", uretir: "%60" },
+        { hata: "Hücreyi satır toplamına bölmek ($\\frac{80}{100}$)", uretir: "%80" },
+        { hata: "Hücreyi sütun toplamına bölmek ($\\frac{80}{120}$)", uretir: "Yaklaşık %67" },
+        { hata: "Sütun toplamını genel toplama bölmek ($\\frac{120}{200}$)", uretir: "%60" },
       ],
       zorluk: "Kolay",
       sikCikar: false,
       ornek: {
         soru: "Bir okulda 9. sınıftaki 100 öğrencinin 20'si spor, 80'i müzik kulübüne; 10. sınıftaki 100 öğrencinin 60'ı spor, 40'ı müzik kulübüne üyedir. Tüm öğrencilerin yüzde kaçı müzik kulübüne üye 9. sınıf öğrencisidir?",
-        cevap: "Hücre 80, genel toplam 200 ⇒ 80 ⁄ 200 = %40",
+        cevap: "Hücre 80, genel toplam 200 $\\Rightarrow \\frac{80}{200} =$ %40",
       },
     },
     {
@@ -65,15 +65,15 @@ const kb: TopicSoruTipleri = {
         "İstenen hücreyi satır toplamına böl ve yüzdeye çevir.",
       ],
       celdiriciler: [
-        { hata: "Hücreyi genel toplama bölmek (20 ⁄ 200)", uretir: "%10" },
-        { hata: "Hücreyi sütun toplamına bölmek (20 ⁄ 80)", uretir: "%25" },
-        { hata: "Spor kulübünün genel yüzdesini yazmak (80 ⁄ 200)", uretir: "%40" },
+        { hata: "Hücreyi genel toplama bölmek ($\\frac{20}{200}$)", uretir: "%10" },
+        { hata: "Hücreyi sütun toplamına bölmek ($\\frac{20}{80}$)", uretir: "%25" },
+        { hata: "Spor kulübünün genel yüzdesini yazmak ($\\frac{80}{200}$)", uretir: "%40" },
       ],
       zorluk: "Kolay",
       sikCikar: true,
       ornek: {
         soru: "Bir okulda 9. sınıftaki 100 öğrencinin 20'si spor, 80'i müzik kulübüne; 10. sınıftaki 100 öğrencinin 60'ı spor, 40'ı müzik kulübüne üyedir. 9. sınıf öğrencilerinin yüzde kaçı spor kulübüne üyedir?",
-        cevap: "Bütün 9. sınıf satırıdır: 20 ⁄ 100 = %20",
+        cevap: "Bütün 9. sınıf satırıdır: $\\frac{20}{100} =$ %20",
       },
     },
     {
@@ -87,15 +87,15 @@ const kb: TopicSoruTipleri = {
         "İstenen hücreyi sütun toplamına böl ve yüzdeye çevir.",
       ],
       celdiriciler: [
-        { hata: "Hücreyi satır toplamına bölmek (60 ⁄ 100)", uretir: "%60" },
-        { hata: "Hücreyi genel toplama bölmek (60 ⁄ 200)", uretir: "%30" },
-        { hata: "9. sınıfların payını yazmak (20 ⁄ 80)", uretir: "%25" },
+        { hata: "Hücreyi satır toplamına bölmek ($\\frac{60}{100}$)", uretir: "%60" },
+        { hata: "Hücreyi genel toplama bölmek ($\\frac{60}{200}$)", uretir: "%30" },
+        { hata: "9. sınıfların payını yazmak ($\\frac{20}{80}$)", uretir: "%25" },
       ],
       zorluk: "Orta",
       sikCikar: true,
       ornek: {
         soru: "Bir okulda 9. sınıftaki 100 öğrencinin 20'si spor, 80'i müzik kulübüne; 10. sınıftaki 100 öğrencinin 60'ı spor, 40'ı müzik kulübüne üyedir. Spor kulübüne üye olanların yüzde kaçı 10. sınıf öğrencisidir?",
-        cevap: "Spor kulübü sütunu 20 + 60 = 80 kişi ⇒ 60 ⁄ 80 = %75",
+        cevap: "Spor kulübü sütunu $20 + 60 = 80$ kişi $\\Rightarrow \\frac{60}{80} =$ %75",
       },
     },
     {
@@ -110,15 +110,15 @@ const kb: TopicSoruTipleri = {
         "Gerekirse toplamı genel toplama bölerek genel yüzdeyi bul.",
       ],
       celdiriciler: [
-        { hata: "İki yüzdeyi toplayıp tüm gruba uygulamak (%65⋅150)", uretir: "97,5" },
-        { hata: "Yüzdelerin ortalamasını tüm gruba uygulamak (%32,5⋅150)", uretir: "48,75" },
-        { hata: "İki yüzdeyi de kadın sayısına uygulamak (15 + 24)", uretir: "39" },
+        { hata: "İki yüzdeyi toplayıp tüm gruba uygulamak ($\\%65 \\cdot 150$)", uretir: "$97{,}5$" },
+        { hata: "Yüzdelerin ortalamasını tüm gruba uygulamak ($\\%32{,}5 \\cdot 150$)", uretir: "$48{,}75$" },
+        { hata: "İki yüzdeyi de kadın sayısına uygulamak ($15 + 24$)", uretir: "39" },
       ],
       zorluk: "Orta",
       sikCikar: false,
       ornek: {
         soru: "150 kişilik bir grubun 60'ı kadın, diğerleri erkektir. Kadınların %25'i, erkeklerin %40'ı araba kullanmaktadır. Grupta araba kullanan kaç kişi vardır?",
-        cevap: "Kadın: 60⋅0,25 = 15. Erkek: 90⋅0,40 = 36 ⇒ toplam 51 kişi",
+        cevap: "Kadın: $60 \\cdot 0{,}25 = 15$. Erkek: $90 \\cdot 0{,}40 = 36 \\Rightarrow$ toplam 51 kişi",
       },
     },
     {
@@ -133,7 +133,7 @@ const kb: TopicSoruTipleri = {
         "Belirgin fark varsa \"ilişki var\", yüzdeler eşit ya da çok yakınsa \"ilişki yok\" de.",
       ],
       celdiriciler: [
-        { hata: "Ham sayıları karşılaştırmak (90 > 30)", uretir: "İlişki var; kadınlar daha çok tercih ediyor" },
+        { hata: "Ham sayıları karşılaştırmak ($90 > 30$)", uretir: "İlişki var; kadınlar daha çok tercih ediyor" },
         { hata: "Yüzdeler eşit çıkınca bunu ilişki saymak", uretir: "İlişki var; ikisi de %30" },
         { hata: "Hücreleri genel toplama bölmek (%22,5 ve %7,5)", uretir: "İlişki var" },
       ],
@@ -141,7 +141,7 @@ const kb: TopicSoruTipleri = {
       sikCikar: true,
       ornek: {
         soru: "Bir ankete katılan 300 kadından 90'ı, 100 erkekten 30'u A ürününü tercih etmiştir. Cinsiyet ile A ürününü tercih etme arasında ilişki var mıdır?",
-        cevap: "Kadınlarda 90 ⁄ 300 = %30, erkeklerde 30 ⁄ 100 = %30. Oranlar eşit ⇒ ilişki yoktur",
+        cevap: "Kadınlarda $\\frac{90}{300} =$ %30, erkeklerde $\\frac{30}{100} =$ %30. Oranlar eşit $\\Rightarrow$ ilişki yoktur",
       },
     },
     {
@@ -165,7 +165,7 @@ const kb: TopicSoruTipleri = {
       kombinasyon: ["kosullu-olasilik"],
       ornek: {
         soru: "Bir okulda 9. sınıftaki 100 öğrencinin 20'si spor, 80'i müzik kulübüne; 10. sınıftaki 100 öğrencinin 60'ı spor, 40'ı müzik kulübüne üyedir. 9. sınıfların yüzde kaçı spor kulübündedir? Spor kulübündekilerin yüzde kaçı 9. sınıftır?",
-        cevap: "9. sınıfların sporcu oranı: 20 ⁄ 100 = %20. Sporcuların 9. sınıf oranı: 20 ⁄ 80 = %25",
+        cevap: "9. sınıfların sporcu oranı: $\\frac{20}{100} =$ %20. Sporcuların 9. sınıf oranı: $\\frac{20}{80} =$ %25",
       },
     },
   ],

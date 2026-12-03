@@ -1,3 +1,5 @@
+import MathText from "@/components/quiz/MathText";
+import { lowerOutsideMath } from "@/lib/mathText";
 import Link from "next/link";
 import { getSoruTipleri } from "@/lib/soru-tipleri";
 import { getQuizCount } from "@/lib/sorular";
@@ -52,7 +54,7 @@ export default function SoruTipleri({ slug }: { slug: string }) {
               <span className="st-num" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h2>{t.ad}</h2>
+              <h2><MathText text={t.ad} /></h2>
               <span className={`st-badge ${ZORLUK_TONE[t.zorluk] ?? ""}`}>
                 {t.zorluk}
               </span>
@@ -61,14 +63,14 @@ export default function SoruTipleri({ slug }: { slug: string }) {
               )}
             </div>
 
-            <p className="st-aciklama">{t.aciklama}</p>
+            <p className="st-aciklama"><MathText text={t.aciklama} /></p>
 
             {t.yontem.length > 0 && (
               <div className="st-yontem">
                 <p className="st-label">Nasıl çözülür</p>
                 <ol>
                   {t.yontem.map((step, j) => (
-                    <li key={j}>{step}</li>
+                    <li key={j}><MathText text={step} /></li>
                   ))}
                 </ol>
               </div>
@@ -80,12 +82,12 @@ export default function SoruTipleri({ slug }: { slug: string }) {
                 <ul>
                   {t.celdiriciler.map((c, j) => (
                     <li key={j}>
-                      <span className="st-hata">{c.hata}</span>
+                      <span className="st-hata"><MathText text={c.hata} /></span>
                       <span className="st-arrow" aria-hidden="true">
                         →
                       </span>
                       <span className="st-uretir">
-                        {c.uretir.toLocaleLowerCase("tr")}
+                        <MathText text={lowerOutsideMath(c.uretir)} />
                       </span>
                     </li>
                   ))}
@@ -96,8 +98,8 @@ export default function SoruTipleri({ slug }: { slug: string }) {
             {t.ornek && (
               <div className="st-ornek">
                 <p className="st-label">Örnek</p>
-                <p className="st-ornek-soru">{t.ornek.soru}</p>
-                <p className="st-ornek-cevap">{t.ornek.cevap}</p>
+                <p className="st-ornek-soru"><MathText text={t.ornek.soru} /></p>
+                <p className="st-ornek-cevap"><MathText text={t.ornek.cevap} /></p>
               </div>
             )}
 

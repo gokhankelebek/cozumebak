@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getSoruTipleri } from "@/lib/soru-tipleri";
 import { isGradeTopic } from "@/lib/curriculum";
+import MathText from "@/components/quiz/MathText";
+import { lowerOutsideMath } from "@/lib/mathText";
 
 // "Sınavda Tuzaklar" — surfaces the soru-tipleri knowledge base on lesson
 // pages. Each line pairs an ÖSYM archetype with the classic student mistake
@@ -34,8 +36,8 @@ export default function Tuzaklar({ slug }: { slug: string }) {
       <ul>
         {rows.map((r) => (
           <li key={r.id}>
-            <strong>{r.ad}:</strong> {r.c.hata} <span aria-hidden="true">→</span>{" "}
-            <em>{r.c.uretir.toLocaleLowerCase("tr")}</em>
+            <strong><MathText text={r.ad} />:</strong> <MathText text={r.c.hata} /> <span aria-hidden="true">→</span>{" "}
+            <em><MathText text={lowerOutsideMath(r.c.uretir)} /></em>
           </li>
         ))}
       </ul>

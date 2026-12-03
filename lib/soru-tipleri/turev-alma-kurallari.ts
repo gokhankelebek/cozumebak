@@ -13,8 +13,8 @@ const kb: TopicSoruTipleri = {
       aciklama:
         "Polinom veya kuvvet toplamının türevi ve bir noktada değeri. Konunun ısınma sorusu.",
       yontem: [
-        "Her terim için üssü katsayıyla çarp, üssü bir azalt: (x^n)' = n·x^(n-1).",
-        "Sabit terimin türevi 0; x'in katsayısı sabit terime iner.",
+        "Her terim için üssü katsayıyla çarp, üssü bir azalt: $(x^n)' = n \\cdot x^{n-1}$.",
+        "Sabit terimin türevi $0$; $x$'in katsayısı sabit terime iner.",
         "İstenen noktayı türevde yerine koy.",
       ],
       celdiriciler: [
@@ -23,15 +23,15 @@ const kb: TopicSoruTipleri = {
       ],
       zorluk: "Kolay",
       sikCikar: true,
-      ornek: { soru: "f(x)=2x³−4x+1 ise f′(2) kaçtır?", cevap: "f′(x)=6x²−4, f′(2)=20" },
+      ornek: { soru: "$f(x)=2x^3-4x+1$ ise $f'(2)$ kaçtır?", cevap: "$f'(x)=6x^2-4$, $f'(2)=20$" },
     },
     {
       id: "turev-alma-02-negatif-kesirli-us",
-      ad: "Negatif ve kesirli üslü (köklü / 1÷x) türev",
+      ad: "Negatif ve kesirli üslü (köklü / $1 \\div x$) türev",
       aciklama:
         "İfadeyi önce üslü biçime çevirmeyi gerektiren köklü ve paydada değişkenli türevler.",
       yontem: [
-        "√x = x^(1/2), 1/x = x^(−1), 1/x² = x^(−2) biçiminde yaz.",
+        "$\\sqrt{x} = x^{\\frac{1}{2}}$, $\\frac{1}{x} = x^{-1}$, $\\frac{1}{x^2} = x^{-2}$ biçiminde yaz.",
         "Kuvvet kuralını uygula; kesirli/negatif üste dikkat.",
         "Sonucu tekrar kök/kesir biçimine döndür.",
       ],
@@ -41,41 +41,41 @@ const kb: TopicSoruTipleri = {
       ],
       zorluk: "Orta",
       sikCikar: true,
-      ornek: { soru: "f(x)=√x + 1/x ise f′(1) kaçtır?", cevap: "f′(x)=1/(2√x) − 1/x², f′(1)=−1/2" },
+      ornek: { soru: "$f(x)=\\sqrt{x} + \\frac{1}{x}$ ise $f'(1)$ kaçtır?", cevap: "$f'(x)=\\frac{1}{2\\sqrt{x}} - \\frac{1}{x^2}$, $f'(1)=-\\frac{1}{2}$" },
     },
     {
       id: "turev-alma-03-carpim",
       ad: "Çarpım kuralı",
       aciklama: "İki çarpanın çarpımının türevi. En sık çeldirici: türevleri ayrı ayrı çarpmak.",
       yontem: [
-        "(f·g)′ = f′·g + f·g′.",
+        "$(f \\cdot g)' = f' \\cdot g + f \\cdot g'$.",
         "Çarpanları ve türevlerini ayrı yaz, formüle yerleştir.",
         "Sadeleştir, sonra noktayı koy.",
       ],
       celdiriciler: [
-        { hata: "(f·g)′ = f′·g′ sanmak", uretir: "Çarpanların türevlerinin çarpımı — çoğunlukla düşük dereceli, hatalı ifade" },
-        { hata: "İkinci terimde f·g′ yerine f′·g′ yazmak", uretir: "Tek terimi yanlış toplam" },
+        { hata: "$(f \\cdot g)' = f' \\cdot g'$ sanmak", uretir: "Çarpanların türevlerinin çarpımı — çoğunlukla düşük dereceli, hatalı ifade" },
+        { hata: "İkinci terimde $f \\cdot g'$ yerine $f' \\cdot g'$ yazmak", uretir: "Tek terimi yanlış toplam" },
       ],
       zorluk: "Orta",
       sikCikar: true,
-      ornek: { soru: "f(x)=(x²+1)(x−3) ise f′(1) kaçtır?", cevap: "f′(x)=2x(x−3)+(x²+1)=3x²−6x+1, f′(1)=−2" },
+      ornek: { soru: "$f(x)=(x^2+1)(x-3)$ ise $f'(1)$ kaçtır?", cevap: "$f'(x)=2x(x-3)+(x^2+1)=3x^2-6x+1$, $f'(1)=-2$" },
     },
     {
       id: "turev-alma-04-bolum",
       ad: "Bölüm kuralı",
       aciklama: "Rasyonel ifadenin türevi. Pay sırası ve payda karesi kritik.",
       yontem: [
-        "(f/g)′ = (f′·g − f·g′) / g².",
+        "$\\left(\\frac{f}{g}\\right)' = \\frac{f' \\cdot g - f \\cdot g'}{g^2}$.",
         "Payda kesinlikle KARE alınır.",
         "Payı düzenle; işaret hatasına karşı iki kez kontrol et.",
       ],
       celdiriciler: [
-        { hata: "Payı f·g′ − f′·g (ters sıra) yazmak", uretir: "Doğru cevabın işaretçe tersi" },
+        { hata: "Payı $f \\cdot g' - f' \\cdot g$ (ters sıra) yazmak", uretir: "Doğru cevabın işaretçe tersi" },
         { hata: "Paydanın karesini almayı unutmak", uretir: "Yanlış ölçekli değer" },
       ],
       zorluk: "Orta",
       sikCikar: true,
-      ornek: { soru: "f(x)=(x+1)/(x−1) ise f′(3) kaçtır?", cevap: "f′(x)=−2/(x−1)², f′(3)=−1/2" },
+      ornek: { soru: "$f(x)=\\frac{x+1}{x-1}$ ise $f'(3)$ kaçtır?", cevap: "$f'(x)=\\frac{-2}{(x-1)^2}$, $f'(3)=-\\frac{1}{2}$" },
     },
     {
       id: "turev-alma-05-zincir",
@@ -84,16 +84,16 @@ const kb: TopicSoruTipleri = {
         "Dıştaki fonksiyonun türevi çarpı içteki fonksiyonun türevi. İç türevi unutmak konunun bir numaralı hatası.",
       yontem: [
         "Dış fonksiyonun türevini al, içi olduğu gibi bırak.",
-        "İçteki fonksiyonun türeviyle çarp: [g(h(x))]′ = g′(h(x))·h′(x).",
+        "İçteki fonksiyonun türeviyle çarp: $[g(h(x))]' = g'(h(x)) \\cdot h'(x)$.",
         "İç türevi ASLA unutma.",
       ],
       celdiriciler: [
-        { hata: "İç türevi (h′(x)) unutmak", uretir: "Doğru cevabın iç türev katı kadar küçüğü" },
+        { hata: "İç türevi ($h'(x)$) unutmak", uretir: "Doğru cevabın iç türev katı kadar küçüğü" },
         { hata: "Üsü bir azaltmayı unutmak", uretir: "Bir derece yüksek yanlış ifade" },
       ],
       zorluk: "Orta",
       sikCikar: true,
-      ornek: { soru: "f(x)=(2x−1)⁴ ise f′(1) kaçtır?", cevap: "f′(x)=4(2x−1)³·2=8(2x−1)³, f′(1)=8" },
+      ornek: { soru: "$f(x)=(2x-1)^4$ ise $f'(1)$ kaçtır?", cevap: "$f'(x)=4(2x-1)^3 \\cdot 2=8(2x-1)^3$, $f'(1)=8$" },
     },
     {
       id: "turev-alma-06-carpim-zincir",
@@ -101,7 +101,7 @@ const kb: TopicSoruTipleri = {
       aciklama:
         "Bir çarpanı bileşke olan çarpım. Gerçek sınav zorluğu burada; iki kuralın sırası şaşırılır.",
       yontem: [
-        "Önce çarpım kuralını kur: (u·v)′ = u′v + uv′.",
+        "Önce çarpım kuralını kur: $(u \\cdot v)' = u'v + uv'$.",
         "Bileşke olan çarpanın türevini zincir kuralıyla al.",
         "Ortak çarpan parantezine alıp sadeleştir.",
       ],
@@ -112,16 +112,16 @@ const kb: TopicSoruTipleri = {
       zorluk: "Zor",
       sikCikar: true,
       kombinasyon: ["ozel-fonksiyon-turevleri", "turevde-uygulamalar"],
-      ornek: { soru: "f(x)=x·(2x−1)³ ise f′(1) kaçtır?", cevap: "f′(x)=(2x−1)³+6x(2x−1)², f′(1)=1+6=7" },
+      ornek: { soru: "$f(x)=x \\cdot (2x-1)^3$ ise $f'(1)$ kaçtır?", cevap: "$f'(x)=(2x-1)^3+6x(2x-1)^2$, $f'(1)=1+6=7$" },
     },
     {
       id: "turev-alma-07-katsayi-bulma",
       ad: "Türevden katsayı bulma (ters problem)",
       aciklama:
-        "f′ ile ilgili bir koşul verilip fonksiyondaki bilinmeyen katsayı istenir. Kuralı ters yönde kullandırır.",
+        "$f'$ ile ilgili bir koşul verilip fonksiyondaki bilinmeyen katsayı istenir. Kuralı ters yönde kullandırır.",
       yontem: [
         "Fonksiyonun türevini bilinmeyen katsayı cinsinden al.",
-        "Verilen koşulu (ör. f′(x₀)=k) türevde yerine koy.",
+        "Verilen koşulu (ör. $f'(x_0)=k$) türevde yerine koy.",
         "Oluşan denklemi katsayı için çöz.",
       ],
       celdiriciler: [
@@ -130,7 +130,7 @@ const kb: TopicSoruTipleri = {
       ],
       zorluk: "Orta",
       sikCikar: false,
-      ornek: { soru: "f(x)=x³+ax ve f′(2)=15 ise a kaçtır?", cevap: "f′(x)=3x²+a, 12+a=15 ⇒ a=3" },
+      ornek: { soru: "$f(x)=x^3+ax$ ve $f'(2)=15$ ise $a$ kaçtır?", cevap: "$f'(x)=3x^2+a$, $12+a=15 \\Rightarrow a=3$" },
     },
     {
       id: "turev-alma-08-toplamdan-parametre-carpim-turevi",
@@ -138,21 +138,21 @@ const kb: TopicSoruTipleri = {
       aciklama:
         "Aynı parametreyi hem üs hem katsayı olarak içeren iki fonksiyon verilir. Toplamlarının türevinin bir noktadaki değeri parametreyi verir; ardından çarpımlarının türevi aynı noktada istenir. Çarpımın türevi için iki fonksiyonun ve iki türevin o noktadaki değerleri ayrı ayrı hesaplanır.",
       yontem: [
-        "Her fonksiyonun türevini al: (xᵃ)′ = a ⋅ xᵃ⁻¹, (√x)′ = 1 ⁄ (2√x).",
-        "(f + g)′(1) = f′(1) + g′(1) eşitliğinden parametreyi bul.",
-        "f(1), g(1), f′(1), g′(1) değerlerini yaz.",
-        "Çarpım kuralını uygula: (f ⋅ g)′(1) = f′(1) ⋅ g(1) + f(1) ⋅ g′(1).",
+        "Her fonksiyonun türevini al: $(x^a)' = a \\cdot x^{a-1}$, $(\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}$.",
+        "$(f + g)'(1) = f'(1) + g'(1)$ eşitliğinden parametreyi bul.",
+        "$f(1)$, $g(1)$, $f'(1)$, $g'(1)$ değerlerini yaz.",
+        "Çarpım kuralını uygula: $(f \\cdot g)'(1) = f'(1) \\cdot g(1) + f(1) \\cdot g'(1)$.",
       ],
       celdiriciler: [
-        { hata: "Çarpımın türevini türevlerin çarpımı sanmak (f′(1) ⋅ g′(1))", uretir: "20" },
-        { hata: "Çarpım kuralında yalnızca ilk terimi yazmak", uretir: "24" },
-        { hata: "Sabit terimin türevini 1 almak", uretir: "Tam sayı olmayan a" },
+        { hata: "Çarpımın türevini türevlerin çarpımı sanmak ($f'(1) \\cdot g'(1)$)", uretir: "$20$" },
+        { hata: "Çarpım kuralında yalnızca ilk terimi yazmak", uretir: "$24$" },
+        { hata: "Sabit terimin türevini 1 almak", uretir: "Tam sayı olmayan $a$" },
       ],
       zorluk: "Orta",
       sikCikar: false,
       ornek: {
-        soru: "a pozitif bir tam sayı olmak üzere pozitif gerçel sayılar kümesi üzerinde f(x) = xᵃ + 1 ve g(x) = 2√x + ax fonksiyonları tanımlanıyor. (f + g)′(1) = 9 olduğuna göre (f ⋅ g)′(1) ifadesinin değeri kaçtır? A) 20  B) 24  C) 30  D) 34  E) 40",
-        cevap: "f′(x) = a ⋅ xᵃ⁻¹, g′(x) = 1 ⁄ √x + a ⇒ (f + g)′(1) = 2a + 1 = 9 ⇒ a = 4. f(1) = 2, g(1) = 6, f′(1) = 4, g′(1) = 5 ⇒ (f ⋅ g)′(1) = 4 ⋅ 6 + 2 ⋅ 5 = 34 ⇒ cevap D",
+        soru: "$a$ pozitif bir tam sayı olmak üzere pozitif gerçel sayılar kümesi üzerinde $f(x) = x^a + 1$ ve $g(x) = 2\\sqrt{x} + ax$ fonksiyonları tanımlanıyor. $(f + g)'(1) = 9$ olduğuna göre $(f \\cdot g)'(1)$ ifadesinin değeri kaçtır? A) $20$  B) $24$  C) $30$  D) $34$  E) $40$",
+        cevap: "$f'(x) = a \\cdot x^{a-1}$, $g'(x) = \\frac{1}{\\sqrt{x}} + a \\Rightarrow (f + g)'(1) = 2a + 1 = 9 \\Rightarrow a = 4$. $f(1) = 2$, $g(1) = 6$, $f'(1) = 4$, $g'(1) = 5 \\Rightarrow (f \\cdot g)'(1) = 4 \\cdot 6 + 2 \\cdot 5 = 34 \\Rightarrow$ cevap D",
       },
     },
   ],
