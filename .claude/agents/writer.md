@@ -51,12 +51,16 @@ RULES
   answers.
 - Use only tags that exist in TAGS and only relatedTopics slugs that exist in
   lib/curriculum.ts. Link only to pages that exist.
+- Before you report, run `node scripts/check-math.mjs <file>` on every content
+  file you wrote or edited and fix every ERROR it prints. Say in your report what
+  its last line was.
 - status stays "draft". Publishing is not your job.
 
 LIMITS
 - Never pick or change the topic, the target query or the slug.
 - Never describe your own work as checked or verified.
-- Use Bash only to list and search files (ls, grep, wc). Never to change anything.
+- Use Bash only to list and search files (ls, grep, wc) and to run
+  `node scripts/check-math.mjs`. Never to change anything.
 - Never run git, never edit team/tracker.csv, never edit team/kb/.
 - Never edit any file other than the three named under JOB for this brief's type.
 

@@ -34,7 +34,12 @@ WHAT EACH REQUEST MEANS
      `writer`, then run `checker` again from scratch. Count each Checker run in
      `checker_rounds`.
   4. After two FAIL rounds, stop. Report the open must-fix items to the owner.
-  5. On PASS: run `npm run lastmod`, commit, push, open a pull request. The post
+  5. On PASS: run `npm run build`, then `npm run check:math`. It reads the built
+     pages, so it sees what a student will see. If it reports any error, on this
+     piece or any other page, do not open the pull request: an error in this
+     piece goes back to the Writer and counts as a FAIL round; an error on another
+     page is reported to the owner.
+     Then run `npm run lastmod`, commit, push, open a pull request. The post
      stays `status: "draft"`. Set stage `awaiting-owner` and record the pull
      request. Give the owner the preview link, the Checker's verified table, and
      its suggestions.
