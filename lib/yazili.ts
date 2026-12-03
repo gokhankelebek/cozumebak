@@ -17,6 +17,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { Track } from "@/lib/curriculum";
+import { getOrnekSorular } from "@/lib/yazili-ornek";
 
 /** Shared exam-season facts, true for every grade. */
 export const SEASON = {
@@ -502,4 +503,15 @@ export function getYazili(slug: string): YaziliGrade | undefined {
 
 export function yaziliSlugs(): string[] {
   return YAZILILAR.map((y) => y.slug);
+}
+
+/**
+ * Page heading / <title> base. Pages that carry çözümlü örnek sorular say so,
+ * because that is what students search for in exam week ("… yazılı soruları").
+ */
+export function yaziliBaslik(y: YaziliGrade): string {
+  const term = SINAVLAR[y.sinav ?? 1].term;
+  return getOrnekSorular(y.slug).length > 0
+    ? `${y.gradeLabel} Matematik ${term} Konuları ve Soruları`
+    : `${y.gradeLabel} Matematik ${term} Konuları`;
 }

@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { getTopic, getUnit, trackMeta, breadcrumb } from "@/lib/curriculum";
 import { getPost, tagsOf } from "@/lib/blog";
-import { getYazili, SINAVLAR } from "@/lib/yazili";
+import { getYazili, yaziliBaslik, SINAVLAR } from "@/lib/yazili";
 import { getSoruTipleri } from "@/lib/soru-tipleri";
 import { SITE_URL, SITE_NAME, lessonDescription } from "@/lib/seo";
 
@@ -127,7 +127,7 @@ export function yaziliLd(slug: string) {
     "@context": "https://schema.org",
     "@type": "LearningResource",
     "@id": url,
-    name: `${y.gradeLabel} Matematik ${SINAVLAR[y.sinav ?? 1].term} Konuları`,
+    name: yaziliBaslik(y),
     description: y.lead,
     url,
     inLanguage: "tr-TR",
