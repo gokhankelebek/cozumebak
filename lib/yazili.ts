@@ -17,6 +17,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { Track } from "@/lib/curriculum";
+import { getOrnekSorular } from "@/lib/yazili-ornek";
 
 /** Shared exam-season facts, true for every grade. */
 export const SEASON = {
@@ -128,20 +129,20 @@ export const YAZILILAR: YaziliGrade[] = [
     takvimNotu:
       "9. sınıf matematik 1. yazılısı okul düzeyinde ortak sınavdır; tarihini okul kasım ayının ilk yarısında belirleyip en az bir hafta önceden duyurur. (Dikkat: 9. sınıfın ülke geneli ortak matematik sınavı 6 Ocak 2027'de, yani 1. dönemin ikinci yazılısında yapılır — bu ilk yazılı değildir.)",
     kapsam: [
-      { topic: "kumelerde-temel-kavramlar", not: "Sayı kümeleri (ℕ, ℤ, ℚ, ℝ), küme işlemleri (birleşim, kesişim, fark, tümleyen) ve Venn şemasıyla eleman sayısı." },
+      { topic: "kumelerde-temel-kavramlar", not: "Sayı kümeleri ($\\mathbb{N}$, $\\mathbb{Z}$, $\\mathbb{Q}$, $\\mathbb{R}$), küme işlemleri (birleşim, kesişim, fark, tümleyen) ve Venn şemasıyla eleman sayısı." },
       { topic: "gercek-sayilar", not: "Gerçek sayı kümeleri, sayı doğrusu, aralık gösterimi ve mutlak değerin temeli." },
       { topic: "uslu-ifadeler-9", not: "Üs kuralları, negatif ve sıfır üs, bilimsel gösterim ve üslü ifadelerde sadeleştirme." },
       { topic: "koklu-ifadeler-9", not: "Kök kuralları, köklü ifadelerde işlem ve paydayı rasyonel yapma." },
     ],
     nasilSorulur: [
-      "Küme sorularının çoğu, kelime problemine gömülü eleman sayısı sorusudur: iki–üç kümeli Venn şeması kurup s(A∪B) formülünü uygulatır.",
+      "Küme sorularının çoğu, kelime problemine gömülü eleman sayısı sorusudur: iki–üç kümeli Venn şeması kurup $s(A \\cup B)$ formülünü uygulatır.",
       "Gerçek sayılarda sık çıkan tip, bir aralığı eşitsizlik ya da mutlak değerle verip sayı doğrusunda göstertmektir.",
       "Üslü ve köklü ifadeler neredeyse her zaman 'sadeleştir / eşit olanı bul' biçiminde, tek bir kural hatasını yakalamak için kurulur.",
     ],
     tuzaklar: [
       { baslik: "Fark ile tümleyeni karıştırmak", aciklama: "A\\B ile A' farklı kümelerdir; soruyu okurken hangisinin istendiğini işaretle." },
-      { baslik: "Negatif tabanda parantez", aciklama: "(−2)⁴ ile −2⁴ aynı değildir: ikincisinde üs yalnızca 2'ye uygulanır, eksi en sonda gelir — yani −2⁴ = −(2⁴) = −16 iken (−2)⁴ = 16." },
-      { baslik: "Aralıkta açık/kapalı uç", aciklama: "> ile ≥ farkı, uç noktayı dahil edip etmemeyi değiştirir — çözümü tümden kaydırır." },
+      { baslik: "Negatif tabanda parantez", aciklama: "$(-2)^4$ ile $-2^4$ aynı değildir: ikincisinde üs yalnızca 2'ye uygulanır, eksi en sonda gelir — yani $-2^4 = -(2^4) = -16$ iken $(-2)^4 = 16$." },
+      { baslik: "Aralıkta açık/kapalı uç", aciklama: "$>$ ile $\\ge$ farkı, uç noktayı dahil edip etmemeyi değiştirir — çözümü tümden kaydırır." },
       { baslik: "Paydayı rasyonel yapmadan bırakmak", aciklama: "Köklü ifadelerde cevap genelde paydada kök kalmayacak biçimde beklenir; eşini bulamayınca buradan şaşılır." },
     ],
     plan: [
@@ -179,9 +180,9 @@ export const YAZILILAR: YaziliGrade[] = [
     ],
     tuzaklar: [
       { baslik: "Özel üçgen oranını yanlış yerleştirmek", aciklama: "30-60-90 üçgeninde karşı/komşu kenarları karıştırmak en sık net kaybı; üçgeni her seferinde çizip etiketle." },
-      { baslik: "Kosinüs teoreminde işaret", aciklama: "a² = b² + c² − 2bc·cosA formülünde eksi terimi atlamak klasik hatadır; geniş açıda cos negatiftir, bunu da gözden kaçırma." },
+      { baslik: "Kosinüs teoreminde işaret", aciklama: "$a^2 = b^2 + c^2 - 2bc \\cdot \\cos A$ formülünde eksi terimi atlamak klasik hatadır; geniş açıda cos negatiftir, bunu da gözden kaçırma." },
       { baslik: "Yardımcı elemanları karıştırmak", aciklama: "Kenarortay, açıortay ve yükseklik farklı noktalarda kesişir ve farklı bağıntılara uyar; hangisinin sorulduğunu önce netleştir." },
-      { baslik: "Alan formülü seçimi", aciklama: "Verilenler iki kenar ve aralarındaki açıysa ½·a·b·sinC formülü işini bitirir; taban–yükseklik aramaya kalkma." },
+      { baslik: "Alan formülü seçimi", aciklama: "Verilenler iki kenar ve aralarındaki açıysa $\\frac{1}{2} \\cdot a \\cdot b \\cdot \\sin C$ formülü işini bitirir; taban–yükseklik aramaya kalkma." },
     ],
     plan: [
       { aralik: "1. hafta", is: "Dik üçgende trigonometri ve yardımcı elemanları bitir; iki temel özel üçgeni ezberden değil, çizerek kur." },
@@ -221,7 +222,7 @@ export const YAZILILAR: YaziliGrade[] = [
       {
         baslik: "Korelasyon katsayısı (r) ne anlatır?",
         icerik:
-          "Korelasyon katsayısı r, serpme diyagramındaki ilişkiyi tek bir sayıya indirir ve her zaman −1 ile +1 arasındadır. İşareti yönü verir: r pozitifse ilişki artan, negatifse azalandır. Mutlak değeri gücü verir: r, +1 veya −1'e yaklaştıkça ilişki güçlenir; 0'a yaklaştıkça zayıflar, 0 ise doğrusal ilişki yok demektir. Örneğin r = −0,9 güçlü ve negatif, r = 0,2 ise zayıf ve pozitif bir ilişkidir. En kritik nokta: güçlü bir korelasyon bile nedensellik kanıtlamaz. Dondurma satışı ile boğulma vakaları birlikte artar; sebep biri değil, ikisini birden etkileyen sıcak havadır. Sınav tam da bu ayrımı ölçmeyi sever.",
+          "Korelasyon katsayısı $r$, serpme diyagramındaki ilişkiyi tek bir sayıya indirir ve her zaman $-1$ ile $+1$ arasındadır. İşareti yönü verir: $r$ pozitifse ilişki artan, negatifse azalandır. Mutlak değeri gücü verir: $r$, $+1$ veya $-1$'e yaklaştıkça ilişki güçlenir; 0'a yaklaştıkça zayıflar, 0 ise doğrusal ilişki yok demektir. Örneğin $r = -0{,}9$ güçlü ve negatif, $r = 0{,}2$ ise zayıf ve pozitif bir ilişkidir. En kritik nokta: güçlü bir korelasyon bile nedensellik kanıtlamaz. Dondurma satışı ile boğulma vakaları birlikte artar; sebep biri değil, ikisini birden etkileyen sıcak havadır. Sınav tam da bu ayrımı ölçmeyi sever.",
       },
     ],
     nasilSorulur: [
@@ -269,9 +270,9 @@ export const YAZILILAR: YaziliGrade[] = [
       "Logaritmik denklemlerde cevap bulunduktan sonra mutlaka tanım kümesi kontrolü ister — bu adım atlanınca yanlış şık hazır bekler.",
     ],
     tuzaklar: [
-      { baslik: "Tanım kümesini unutmak", aciklama: "log(f(x)) için f(x) > 0 olmalı; denklemi çözüp kökü tanım kümesinde kontrol etmeyen öğrenci fazladan kök kabul eder." },
+      { baslik: "Tanım kümesini unutmak", aciklama: "$\\log(f(x))$ için $f(x) > 0$ olmalı; denklemi çözüp kökü tanım kümesinde kontrol etmeyen öğrenci fazladan kök kabul eder." },
       { baslik: "Taban ve argüman koşulu", aciklama: "Logaritmanın tabanı pozitif ve 1'den farklı olmalı; bu koşulu göz ardı etmek sahte çözüm üretir." },
-      { baslik: "Üslü–logaritma geçişinde hata", aciklama: "aˣ = b ⇔ x = logₐb dönüşümünü ters çevirmek sık yapılan bir karıştırmadır." },
+      { baslik: "Üslü–logaritma geçişinde hata", aciklama: "$a^x = b \\Leftrightarrow x = \\log_a b$ dönüşümünü ters çevirmek sık yapılan bir karıştırmadır." },
       { baslik: "log çarpımı toplama açarken", aciklama: "log(a+b) ile log a + log b aynı değildir; kural yalnızca çarpım/bölümde geçerlidir." },
     ],
     plan: [
@@ -315,8 +316,8 @@ YAZILILAR.push(
       { topic: "koklu-ifadeler-9", not: "Kök kuralları, köklü ifadelerde işlem ve paydayı rasyonel yapma." },
       { topic: "kumelerde-temel-kavramlar", not: "Sayı kümeleri ve küme sembolleriyle gösterim." },
       { topic: "gercek-sayilar", not: "Gerçek sayılarda işlem özellikleri, aralıklar ve sayı doğrusunda gösterim." },
-      { topic: "dogrusal-fonksiyonlar-9", yeni: true, not: "f(x) = x referans fonksiyonu, eğim, grafik çizme ve grafikten değer okuma." },
-      { topic: "mutlak-deger-fonksiyonlari-9", yeni: true, not: "f(x) = |x| grafiği, tepe noktası ve ötelemeler." },
+      { topic: "dogrusal-fonksiyonlar-9", yeni: true, not: "$f(x) = x$ referans fonksiyonu, eğim, grafik çizme ve grafikten değer okuma." },
+      { topic: "mutlak-deger-fonksiyonlari-9", yeni: true, not: "$f(x) = |x|$ grafiği, tepe noktası ve ötelemeler." },
       { topic: "birinci-derece-problemler-9", yeni: true, not: "Birinci dereceden denklem ve eşitsizliklerle modellenen problemler; çözüm kümesini sayı doğrusunda gösterme." },
     ],
     nasilSorulur: [
@@ -326,9 +327,9 @@ YAZILILAR.push(
       "Üslü ve köklü ifadeler yine 'sadeleştir' biçiminde gelir; adımların tek tek yazılması beklenir.",
     ],
     tuzaklar: [
-      { baslik: "Eşitsizlikte yönü çevirmemek", aciklama: "İki tarafı negatif bir sayıyla çarpar ya da bölersen eşitsizlik yön değiştirir: −2x < 6 ise x > −3." },
-      { baslik: "Eğimi ters hesaplamak", aciklama: "Eğim dikey değişimin yatay değişime oranıdır: (y₂ − y₁)/(x₂ − x₁). Pay ile paydayı yer değiştirmek en sık hatadır." },
-      { baslik: "Mutlak değerde tek durumu yazmak", aciklama: "|x − 2| = 5 denkleminin iki çözümü vardır: x − 2 = 5 ve x − 2 = −5. İkincisini unutan yarım puan alır." },
+      { baslik: "Eşitsizlikte yönü çevirmemek", aciklama: "İki tarafı negatif bir sayıyla çarpar ya da bölersen eşitsizlik yön değiştirir: $-2x < 6$ ise $x > -3$." },
+      { baslik: "Eğimi ters hesaplamak", aciklama: "Eğim dikey değişimin yatay değişime oranıdır: $\\dfrac{y_2 - y_1}{x_2 - x_1}$. Pay ile paydayı yer değiştirmek en sık hatadır." },
+      { baslik: "Mutlak değerde tek durumu yazmak", aciklama: "$|x - 2| = 5$ denkleminin iki çözümü vardır: $x - 2 = 5$ ve $x - 2 = -5$. İkincisini unutan yarım puan alır." },
       { baslik: "Yalnızca sonucu yazmak", aciklama: "Kâğıdını seni tanımayan bir öğretmen okuyacak. İşlem adımı yazılmamış doğru sonuç, tam puan getirmeyebilir." },
     ],
     plan: [
@@ -367,7 +368,7 @@ YAZILILAR.push(
       { topic: "ebob-ekok-10", yeni: true, not: "EBOB ve EKOK hesabı ve bunlarla kurulan problemler." },
       { topic: "bolunebilme-kurallari-10", yeni: true, not: "2, 3, 4, 5, 8, 9, 10 ve 11 ile bölünebilme kuralları." },
       { topic: "fonksiyon-kavrami-tyt", yeni: true, not: "Bir bağıntının fonksiyon olma şartları; tanım ve görüntü kümesi." },
-      { topic: "karesel-fonksiyonlar-10", yeni: true, not: "f(x) = x² referans fonksiyonu, parabol, tepe noktası ve grafiğin yorumu." },
+      { topic: "karesel-fonksiyonlar-10", yeni: true, not: "$f(x) = x^2$ referans fonksiyonu, parabol, tepe noktası ve grafiğin yorumu." },
     ],
     nasilSorulur: [
       "Üçgen soruları 1. yazılıdakiyle aynı tiplerdedir; çoğu senaryoda en az bir sinüs ya da kosinüs teoremi sorusu bulunur.",
@@ -377,8 +378,8 @@ YAZILILAR.push(
     ],
     tuzaklar: [
       { baslik: "EBOB ile EKOK'u karıştırmak", aciklama: "Problemi çözmeden önce hangisinin istendiğini kâğıda yaz: parçalara bölüyorsan EBOB, ortak katı arıyorsan EKOK." },
-      { baslik: "Bölen sayısında üsse 1 eklememek", aciklama: "2³·3² sayısının pozitif bölen sayısı (3+1)(2+1) = 12'dir; üsleri doğrudan çarpmak yanlış sonuç verir." },
-      { baslik: "Tepe noktasının işaretini şaşırmak", aciklama: "f(x) = (x − 2)² + 1 parabolünün tepe noktası (2, 1)'dir; parantez içindeki işaret ters okunur." },
+      { baslik: "Bölen sayısında üsse 1 eklememek", aciklama: "$2^3 \\cdot 3^2$ sayısının pozitif bölen sayısı $(3+1)(2+1) = 12$'dir; üsleri doğrudan çarpmak yanlış sonuç verir." },
+      { baslik: "Tepe noktasının işaretini şaşırmak", aciklama: "$f(x) = (x - 2)^2 + 1$ parabolünün tepe noktası $(2, 1)$'dir; parantez içindeki işaret ters okunur." },
       { baslik: "Yalnızca yeni konulara çalışmak", aciklama: "Üçgen konuları 2. yazılının tablosunda da yer alıyor. Kasımda çalışıp bıraktıysan bir tur tekrar şart." },
     ],
     plan: [
@@ -419,10 +420,10 @@ YAZILILAR.push(
       "Trigonometri giren senaryolarda soru, bir açının birim çemberdeki yerini ve sinüs–kosinüs değerinin işaretini belirletir.",
     ],
     tuzaklar: [
-      { baslik: "Çokgen formüllerini karıştırmak", aciklama: "n kenarlı dışbükey çokgende iç açılar toplamı (n − 2)·180°, dış açılar toplamı her zaman 360°, köşegen sayısı n(n − 3)/2'dir." },
-      { baslik: "Düzgün olmayan çokgende bir açıyı bölerek bulmak", aciklama: "Bir iç açı = toplam ÷ n yalnızca düzgün çokgende geçerlidir; soruda 'düzgün' yazmıyorsa kullanma." },
-      { baslik: "Yamukta alan formülünü yanlış kurmak", aciklama: "Alan, paralel kenarların toplamının yarısı ile yüksekliğin çarpımıdır: (a + c)·h/2. Yan kenar yükseklik değildir." },
-      { baslik: "Derece ile radyanı karıştırmak", aciklama: "π radyan 180°'dir. Hesap makinesi mantığıyla π'yi 3,14 derece gibi düşünmek birim çember sorusunu baştan bozar." },
+      { baslik: "Çokgen formüllerini karıştırmak", aciklama: "$n$ kenarlı dışbükey çokgende iç açılar toplamı $(n - 2) \\cdot 180^\\circ$, dış açılar toplamı her zaman $360^\\circ$, köşegen sayısı $\\dfrac{n(n - 3)}{2}$'dir." },
+      { baslik: "Düzgün olmayan çokgende bir açıyı bölerek bulmak", aciklama: "Bir iç açı = toplam ÷ $n$ yalnızca düzgün çokgende geçerlidir; soruda 'düzgün' yazmıyorsa kullanma." },
+      { baslik: "Yamukta alan formülünü yanlış kurmak", aciklama: "Alan, paralel kenarların toplamının yarısı ile yüksekliğin çarpımıdır: $\\dfrac{(a + c) \\cdot h}{2}$. Yan kenar yükseklik değildir." },
+      { baslik: "Derece ile radyanı karıştırmak", aciklama: "$\\pi$ radyan $180^\\circ$'dir. Hesap makinesi mantığıyla $\\pi$'yi 3,14 derece gibi düşünmek birim çember sorusunu baştan bozar." },
     ],
     plan: [
       { aralik: "1. hafta", is: "1. yazılı kâğıdına dön: serpme diyagramı ve korelasyon yorumlarını tekrar et, dörtgen özelliklerini tek şemada topla." },
@@ -454,18 +455,18 @@ YAZILILAR.push(
       { topic: "aritmetik-dizi", not: "Genel terim, ortak fark ve ilk n terim toplamı." },
       { topic: "geometrik-dizi", not: "Genel terim, ortak çarpan ve ilk n terim toplamı." },
       { topic: "toplam-fark-formulleri", yeni: true, not: "Toplam–fark ve iki kat açı formülleri; özel açılardan yeni değerler üretme." },
-      { topic: "trigonometrik-denklemler", yeni: true, not: "sin x = a, cos x = a, tan x = a tipinde denklemler ve çözüm kümeleri. Yedi senaryonun hepsinde var." },
+      { topic: "trigonometrik-denklemler", yeni: true, not: "$\\sin x = a$, $\\cos x = a$, $\\tan x = a$ tipinde denklemler ve çözüm kümeleri. Yedi senaryonun hepsinde var." },
       { topic: "geometrik-donusumler-9", yeni: true, not: "Analitik düzlemde öteleme, dönme ve simetri. 12. sınıfta koordinatlarla çalışılır; temel fikir için bu anlatım yeterli bir başlangıç." },
     ],
     nasilSorulur: [
       "Trigonometrik denklemde çözüm kümesi istenir: ya belli bir aralıktaki bütün çözümler ya da genel çözüm.",
-      "Toplam–fark formülleri çoğunlukla 15°, 75°, 105° gibi bir açının değerini buldurarak ya da bir ifadeyi sadeleştirerek sorulur.",
+      "Toplam–fark formülleri çoğunlukla $15^\\circ$, $75^\\circ$, $105^\\circ$ gibi bir açının değerini buldurarak ya da bir ifadeyi sadeleştirerek sorulur.",
       "Dizilerde tipik soru iki terimi verip genel terimi ya da ilk n terimin toplamını isteyen sorudur.",
       "Dönüşümlerde bir noktanın ya da şeklin öteleme, yansıma veya dönme altındaki görüntüsünün koordinatları sorulur.",
     ],
     tuzaklar: [
-      { baslik: "Trigonometrik denklemde tek çözüm yazmak", aciklama: "sin x = 1/2 denkleminin [0, 2π) aralığında iki çözümü vardır: π/6 ve 5π/6. Aralık verilmediyse + 2kπ ile genel çözüm yazılır." },
-      { baslik: "İki kat açıda işaret hatası", aciklama: "cos 2x = cos²x − sin²x'tir; artı ile yazmak sonucu her zaman 1 yapar. Formülü önce harflerle yaz." },
+      { baslik: "Trigonometrik denklemde tek çözüm yazmak", aciklama: "$\\sin x = \\frac{1}{2}$ denkleminin $[0, 2\\pi)$ aralığında iki çözümü vardır: $\\frac{\\pi}{6}$ ve $\\frac{5\\pi}{6}$. Aralık verilmediyse $+\\,2k\\pi$ ile genel çözüm yazılır." },
+      { baslik: "İki kat açıda işaret hatası", aciklama: "$\\cos 2x = \\cos^2 x - \\sin^2 x$'tir; artı ile yazmak sonucu her zaman 1 yapar. Formülü önce harflerle yaz." },
       { baslik: "Tanım kümesini kontrol etmemek", aciklama: "Logaritmik denklemde bulduğun kökü mutlaka log'un içine koy: içerisi pozitif değilse o kök çözüm değildir." },
       { baslik: "Aritmetik ile geometrik diziyi karıştırmak", aciklama: "Ardışık terimlerin farkı sabitse aritmetik, oranı sabitse geometriktir. Önce hangisi olduğunu belirle, sonra formülü seç." },
     ],
@@ -502,4 +503,15 @@ export function getYazili(slug: string): YaziliGrade | undefined {
 
 export function yaziliSlugs(): string[] {
   return YAZILILAR.map((y) => y.slug);
+}
+
+/**
+ * Page heading / <title> base. Pages that carry çözümlü örnek sorular say so,
+ * because that is what students search for in exam week ("… yazılı soruları").
+ */
+export function yaziliBaslik(y: YaziliGrade): string {
+  const term = SINAVLAR[y.sinav ?? 1].term;
+  return getOrnekSorular(y.slug).length > 0
+    ? `${y.gradeLabel} Matematik ${term} Konuları ve Soruları`
+    : `${y.gradeLabel} Matematik ${term} Konuları`;
 }
