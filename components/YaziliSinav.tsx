@@ -4,6 +4,7 @@ import { getOrnekSorular } from "@/lib/yazili-ornek";
 import { getTopic } from "@/lib/curriculum";
 import { getSoruTipleri } from "@/lib/soru-tipleri";
 import JsonLd from "@/components/JsonLd";
+import MathText from "@/components/quiz/MathText";
 import { yaziliBreadcrumbLd, yaziliLd, yaziliFaqLd } from "@/lib/jsonLd";
 
 // Manifest-driven first-term exam-prep page for one grade. All content comes
@@ -75,7 +76,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
                     <span className="yk-soon-badge">Yakında</span>
                   </span>
                 )}
-                <span className="yk-not">{k.not}</span>
+                <span className="yk-not"><MathText text={k.not} /></span>
               </li>
             );
           })}
@@ -93,7 +94,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
           {y.ekAnlatim.map((e, i) => (
             <div key={i} className="yazili-ekanlatim-item">
               <h3>{e.baslik}</h3>
-              <p>{e.icerik}</p>
+              <p><MathText text={e.icerik} /></p>
             </div>
           ))}
         </section>
@@ -103,7 +104,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
         <h2>Sınavda nasıl sorulur?</h2>
         <ul className="yazili-list">
           {y.nasilSorulur.map((n, i) => (
-            <li key={i}>{n}</li>
+            <li key={i}><MathText text={n} /></li>
           ))}
         </ul>
       </section>
@@ -122,16 +123,16 @@ export default function YaziliSinav({ slug }: { slug: string }) {
                 <h3>
                   Soru {i + 1} <span className="yo-konu">{o.konu}</span>
                 </h3>
-                <p className="yo-soru">{o.soru}</p>
+                <p className="yo-soru"><MathText text={o.soru} /></p>
                 <details>
                   <summary>Çözümü göster</summary>
                   <ol className="yo-cozum">
                     {o.cozum.map((c, j) => (
-                      <li key={j}>{c}</li>
+                      <li key={j}><MathText text={c} /></li>
                     ))}
                   </ol>
                   <p className="yo-cevap">
-                    <strong>Cevap:</strong> {o.cevap}
+                    <strong>Cevap:</strong> <MathText text={o.cevap} />
                   </p>
                 </details>
               </li>
@@ -145,7 +146,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
         <ul>
           {y.tuzaklar.map((t, i) => (
             <li key={i}>
-              <strong>{t.baslik}.</strong> {t.aciklama}
+              <strong>{t.baslik}.</strong> <MathText text={t.aciklama} />
             </li>
           ))}
         </ul>
