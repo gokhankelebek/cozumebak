@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getTopic, trackMeta, getUnit, type Track } from "@/lib/curriculum";
 import { getPost, getTag } from "@/lib/blog";
-import { getYazili, SEASON, SINAVLAR } from "@/lib/yazili";
+import { getYazili, yaziliBaslik, SEASON, SINAVLAR } from "@/lib/yazili";
+import { getOrnekSorular } from "@/lib/yazili-ornek";
 import { getQuizCount } from "@/lib/sorular";
 
 export const SITE_URL = "https://cozumebak.com";
@@ -297,17 +298,25 @@ export function yaziliMetadata(slug: string): Metadata {
   }
   const sinav = SINAVLAR[y.sinav ?? 1];
   const no = y.sinav ?? 1;
-  const title = `${y.gradeLabel} Matematik ${sinav.term} Konuları`;
-  const description = `${y.gradeLabel} matematik ${no}. yazılı konuları (${y.tema}), sınav tarihi, nasıl sorulur, sık yapılan hatalar ve ${sinav.planSure} çalışma planı. ${SEASON.year}${y.grade === "12" ? "" : " Maarif Modeli'ne uygun"}.`;
+  const title = yaziliBaslik(y);
+  const ornekSayisi = getOrnekSorular(slug).length;
+  const description =
+    ornekSayisi > 0
+      ? `${y.gradeLabel} matematik 1. dönem ${no}. yazılı konuları, ${ornekSayisi} çözümlü açık uçlu örnek soru, sınav tarihi, sık yapılan hatalar ve çalışma planı. ${SEASON.year}.`
+      : `${y.gradeLabel} matematik ${no}. yazılı konuları (${y.tema}), sınav tarihi, nasıl sorulur, sık yapılan hatalar ve ${sinav.planSure} çalışma planı. ${SEASON.year}${y.grade === "12" ? "" : " Maarif Modeli'ne uygun"}.`;
+  // With "ve Soruları" the title no longer fits beside the site-name suffix.
+  const fullTitle: Metadata["title"] =
+    title.length + ` | ${SITE_NAME}`.length <= TITLE_MAX ? title : { absolute: title };
   const url = `/yazili-sinavlar/${slug}`;
   return {
-    title,
+    title: fullTitle,
     description,
     keywords: [
       `${y.gradeLabel} matematik ${no}. yazılı`,
       `${y.gradeLabel} matematik ${no}. yazılı konuları`,
       `${y.gradeLabel} 1. dönem ${no}. yazılı`,
       `${y.gradeLabel} matematik yazılı`,
+      `${y.gradeLabel} matematik ${no}. yazılı soruları`,
       y.tema,
     ],
     alternates: { canonical: url },
