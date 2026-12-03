@@ -15,9 +15,74 @@ $$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$$
 
 Burada $h$ küçüldükçe, $x$ ile $x+h$ noktalarını birleştiren **kesen doğru**, $x$ noktasındaki **teğet doğruya** yaklaşır. Yani $f'(x)$, grafiğe $\big(x,\,f(x)\big)$ noktasında çizilen teğetin eğimidir.
 
+Formülü parça parça oku:
+
+- $h$ → $x$'e eklediğin küçük **artış**; ikinci noktanın birinciye yatay uzaklığı.
+- $f(x+h)-f(x)$ → bu artışa karşılık fonksiyon değerindeki **değişim**.
+- $\dfrac{f(x+h)-f(x)}{h}$ → iki noktadan geçen kesenin eğimi, yani ortalama değişim oranı.
+- $h\to 0$ → ikinci nokta birinciye **yaklaşır**; ortalama değişim, anlık değişime döner.
+
+Neden doğrudan $h=0$ yazmıyoruz? Çünkü pay da payda da sıfır olur: $\dfrac{0}{0}$ [belirsizliği](/konular/limit-hesaplama). Bu yüzden polinomlarda iş hep aynı sırayla yürür: **payı aç, $h$ parantezine al, sadeleştir, sonra $h=0$ yaz.**
+
+<Ornek>
+
+<Soru>
+
+$f(x)=2x^{2}+5x$ fonksiyonunun türevini limit tanımını kullanarak bulunuz.
+
+</Soru>
+
+<Cozum>
+
+1. Tanımı yaz: $f'(x)=\lim\limits_{h\to 0}\dfrac{f(x+h)-f(x)}{h}$.
+2. $f(x+h)$'yi aç: $f(x+h)=2(x+h)^2+5(x+h)=2x^2+4xh+2h^2+5x+5h$.
+3. Farkı al: $f(x+h)-f(x)=4xh+2h^2+5h$.
+4. $h$ parantezine al: $4xh+2h^2+5h=h(4x+2h+5)$.
+5. $h$ ile sadeleştir: $\dfrac{h(4x+2h+5)}{h}=4x+2h+5$.
+6. Limiti al: $f'(x)=\lim\limits_{h\to 0}(4x+2h+5)=4x+5$.
+
+<Cevap>$f'(x)=4x+5$</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Türev fonksiyonunu bir kez bulunca, istediğin noktadaki türevi yerine koyarak okursun: $f'(1)=4\cdot 1+5=9$. Yani eğrinin $x=1$ noktasındaki teğetinin eğimi $9$'dur.
+
 Aynı limitin bir noktaya ($x=a$) sabitlenmiş hâli şöyle de yazılır:
 
 $$f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}$$
+
+İki biçim aynı limittir. İkinci noktaya $x$ dersen artış $h=x-a$ olur; $x\to a$ demek $h\to 0$ demektir. Hangisini ne zaman kullanırsın?
+
+- **$h$ biçimi:** türev fonksiyonunu, yani her $x$ için geçerli $f'(x)$'i ararken.
+- **$x\to a$ biçimi:** tek bir noktadaki türevi ararken; pay çarpanlarına ayrılır, $(x-a)$ sadeleşir.
+
+<Ornek>
+
+<Soru>
+
+$f(x)=x^{2}-7x$ fonksiyonunun $x=3$ noktasındaki türevini $x\to a$ biçimiyle bulunuz.
+
+</Soru>
+
+<Cozum>
+
+1. $f(3)$'ü hesapla: $f(3)=3^2-7\cdot 3=9-21=-12$.
+2. Tanıma yerleştir: $f'(3)=\lim\limits_{x\to 3}\dfrac{f(x)-f(3)}{x-3}=\lim\limits_{x\to 3}\dfrac{x^2-7x+12}{x-3}$.
+3. Payı çarpanlarına ayır: $x^2-7x+12=(x-3)(x-4)$.
+4. $(x-3)$ ile sadeleştir: $\lim\limits_{x\to 3}(x-4)$.
+5. $x=3$ yaz: $3-4=-1$.
+
+<Cevap>$f'(3)=-1$</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Aynı noktada $h$ biçimini denersen sonuç değişmez: $f(3+h)-f(3)=h^{2}-h$ olur, $h$ ile sadeleşince $h-1$ kalır ve $h\to 0$ için limit yine $-1$ çıkar.
+
+Sınavda bu iki limit kılık değiştirerek de karşına çıkabilir. O biçimlerin tamamı [türevin tanımı soru tipleri](/soru-tipleri/turevin-tanimi) sayfasında.
 
 <Figur>
 
@@ -60,6 +125,12 @@ Tersi **doğru değildir**: süreklilik türevlenebilirliği gerektirmez. $f(x)=
 > **Sık yapılan hata:** "Süreklilik varsa türev de vardır" sanmak. Doğrusu: türev varsa süreklilik kesin vardır; ama süreklilik tek başına türevi garanti etmez.
 
 ## 4. Temel Türev Kuralları
+
+Kurallar ezber değil, tanımın sonucudur. $f(x)=x^{3}$ için tanımı uygula:
+
+$$\frac{(x+h)^{3}-x^{3}}{h}=\frac{3x^{2}h+3xh^{2}+h^{3}}{h}=3x^{2}+3xh+h^{2}$$
+
+$h\to 0$ için $3xh$ ve $h^{2}$ sıfıra gider, geriye $3x^{2}$ kalır. Bu, kuvvet kuralının $n=3$ hâlidir: $\left(x^{3}\right)'=3x^{2}$. Tablodaki öbür kurallar da aynı limitten çıkar; hepsi örnekleriyle [türev alma kuralları](/konular/turev-alma-kurallari) sayfasında.
 
 Limit tanımını her seferinde uygulamak yerine, aşağıdaki kuralları doğrudan kullanırız (ayrıntılı işlenişi bir sonraki konuda):
 
