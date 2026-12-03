@@ -41,7 +41,13 @@ for (const route of ["yks-puan-hesaplama", "tercih-robotu", "hedef-net", "hakkim
   const d = newest(`app/${route}/page.tsx`, `app/${route}/page.mdx`);
   if (d) out[`/${route}`] = d;
 }
-const yazili = newest("lib/yazili.ts", "components/YaziliSinav.tsx");
+const yazili = newest(
+  "lib/yazili.ts",
+  "lib/yazili-ornek.ts",
+  "lib/yazili-denemeler.ts",
+  "components/YaziliSinav.tsx",
+  "components/YaziliDeneme.tsx",
+);
 if (yazili) out["/yazili-sinavlar"] = yazili;
 
 const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));

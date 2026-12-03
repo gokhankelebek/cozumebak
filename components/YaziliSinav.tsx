@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getYazili, digerYazili, yaziliBaslik, SEASON, SINAVLAR } from "@/lib/yazili";
 import { getOrnekSorular } from "@/lib/yazili-ornek";
+import { getDenemeler, denemePdfPath } from "@/lib/yazili-denemeler";
 import { getTopic } from "@/lib/curriculum";
 import { getSoruTipleri } from "@/lib/soru-tipleri";
 import JsonLd from "@/components/JsonLd";
@@ -19,6 +20,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
   const diger = digerYazili(y);
   const yeniVar = y.kapsam.some((k) => k.yeni);
   const ornekler = getOrnekSorular(slug);
+  const denemeler = getDenemeler(slug);
 
   return (
     <main className="konu container yazili">
@@ -138,6 +140,37 @@ export default function YaziliSinav({ slug }: { slug: string }) {
               </li>
             ))}
           </ol>
+        </section>
+      )}
+
+      {denemeler.length > 0 && (
+        <section aria-label="Deneme sınavları" className="yazili-deneme" id="deneme-sinavlari">
+          <h2>Yazdırılabilir deneme sınavları (PDF)</h2>
+          <p className="yazili-kapsam-note">
+            Gerçek yazılı kâğıdı düzeninde, {denemeler[0].sorular.length} açık uçlu soruluk denemeler.
+            Her PDF&apos;in sonunda adım adım çözümlü cevap anahtarı var. Ücretsizdir; öğretmenler
+            sınıfta çoğaltıp kullanabilir.
+          </p>
+          <ul className="yazili-deneme-list">
+            {denemeler.map((d) => (
+              <li key={d.no}>
+                <span className="yd-ad">
+                  Deneme {d.no}
+                  <span className="yd-meta">
+                    {d.sorular.length} soru · 100 puan · {d.sure} dk
+                  </span>
+                </span>
+                <span className="yd-links">
+                  <a className="btn btn-primary" href={denemePdfPath(slug, d.no)} download>
+                    PDF indir
+                  </a>
+                  <Link className="btn btn-ghost" href={`/yazili-sinavlar/${slug}/deneme-${d.no}`}>
+                    Sayfada aç
+                  </Link>
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

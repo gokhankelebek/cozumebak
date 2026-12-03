@@ -3,6 +3,7 @@ import { TRACKS, publishedTopics, soonTopics } from "@/lib/curriculum";
 import { publishedPosts, allTagsWithCounts } from "@/lib/blog";
 import { coveredTopics } from "@/lib/soru-tipleri";
 import { yaziliSlugs } from "@/lib/yazili";
+import { DENEMELER } from "@/lib/yazili-denemeler";
 import { SITE_URL } from "@/lib/seo";
 import LASTMOD from "@/lib/lastmod.json";
 
@@ -116,6 +117,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const denemeler = Object.entries(DENEMELER).flatMap(([slug, list]) =>
+    list.map((d) => ({
+      url: `${SITE_URL}/yazili-sinavlar/${slug}/deneme-${d.no}`,
+      lastModified: changed("/yazili-sinavlar", buildDate),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  );
+
   return [
     ...staticRoutes,
     ...tools,
@@ -129,5 +139,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...soruTipleri,
     ...yaziliIndex,
     ...yazili,
+    ...denemeler,
   ];
 }
