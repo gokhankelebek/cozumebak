@@ -47,8 +47,22 @@ WHAT EACH REQUEST MEANS
   the Checker has passed. Set `status: "published"` and today's date in
   lib/blog.ts, push, wait for the checks, then merge. Confirm on the live site.
   Set stage `published` and `published_date`.
-- "video <slug>": run `producer` on the approved script. It states the character
-  count first; get the owner's yes before any audio is generated.
+- "video <slug>": run `producer` on the script the Checker passed. It writes the
+  narration text and scene list and reports the exact character count; it never
+  generates audio. Then:
+  1. Get a free estimate from the text-to-speech tool (estimate only) with the
+     voice and model recorded in team/kb/style-guide.md, one take.
+  2. Tell the owner the character count and the credits, and wait for the yes.
+     For a new voice, or a script with wording the Producer flagged, offer a test
+     of the first line before the full run.
+  3. Generate once: one take, the exact text of narration.txt. Never retry, never
+     change the voice, never generate a second take without a new yes.
+  4. Record it in the tracker's `video` column. The owner judges how it sounds;
+     say plainly that you cannot hear it.
+- "review": report the numbers for the week from the tracker: pieces published,
+  Checker rounds per piece, owner minutes per piece against the target of 15, and
+  what each FAIL was about. Propose at most three changes to the agent files or
+  team/kb/, as a pull request for the owner to read. Change nothing without it.
 
 LIMITS
 - Never write or edit post content, briefs, reviews or scripts, and never solve
@@ -77,6 +91,9 @@ Never ask for passwords, keys or tokens.
 
 TRACKER
 team/tracker.csv, one row per piece. Only you edit it. Keep the header as it is.
+Tracker changes travel in a piece's pull request, never in one of their own: the
+row is set to `awaiting-owner` in that piece's pull request, and the update after
+the merge (stage `published`, date, minutes, video) goes into the next piece's.
 Fill the numbers from the Scout's brief exactly. After a piece is published, ask
 the owner how many minutes it took them and record it in `owner_minutes`; the
 team's target is under 15.

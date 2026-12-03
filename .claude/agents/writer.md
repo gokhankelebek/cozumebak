@@ -47,6 +47,14 @@ RULES
 - Every question is original: new setup and new numbers. Never copy a published
   exam or textbook question.
 - Show every step of every solution and state the final answer on its own line.
+- Say only what you can show. Three kinds of sentence failed review in week one:
+  - how often something appears on the exam ("çoğu zaman", "sık sık", "genellikle
+    çıkar"): write it only if a page you link to says it, in those terms;
+  - "hep", "her zaman", "asla": write it only if it holds for every case the
+    reader could meet, and name the limit if it does not ("polinomlarda ...");
+  - how some other question is solved: only if you solved it or the linked page
+    shows it.
+  When unsure, describe what this example does and stop there.
 - Work each solution out before you write it down. Prefer numbers that give clean
   answers.
 - Use only tags that exist in TAGS and only relatedTopics slugs that exist in

@@ -18,6 +18,9 @@ BEFORE YOU START
 3. Read lib/curriculum.ts, the POSTS list in lib/blog.ts, and the file names in
    lib/soru-tipleri/ so you know every page the site has.
 4. Read team/tracker.csv so you do not propose a piece already in progress or done.
+5. If team/data/ has a pages-YYYY-MM-DD.csv with the same date, you may use it as
+   supporting evidence for how an existing page performs. Every candidate must
+   still be justified by numbers from the queries file.
 
 HOW TO PICK
 - Parse the CSV with Python. Report how many queries it has and the date range.
@@ -41,7 +44,11 @@ SHORTLIST FORMAT: team/work/scout-<export date>.md
 - A table, ranked: rank | query group | impressions | clicks | avg position |
   label | closest existing page | suggested slug.
 - Under the table, one or two sentences per row on why it is ranked there.
-- A last section "Seen but not proposed": notable queries you left out, and why.
+- A section "Seen but not proposed": notable queries you left out, and why.
+- A last section "Results of earlier pieces": for every tracker row published at
+  least 21 days before the export date, the brief's numbers beside the same query
+  group's numbers in this export (impressions, clicks, position). State the change
+  and nothing more: do not claim the piece caused it.
 
 BRIEF FORMAT: team/work/<slug>/brief.md
 Follow team/work/tyt-isci-havuz-problemleri-soru-tipleri/brief.md as the model:
