@@ -432,6 +432,8 @@ section[id]{scroll-margin-top:90px}
    z-index inside the search wrapper, so the later .stats context painted over
    it. Lifting the search wrapper's context above the stats fixes the overlap. */
 .hero-search{position:relative;z-index:30}
+.hero-exams-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;padding:0 12px;border-radius:8px;color:var(--coral-deep);font-weight:700}
+.hero-exams-link:hover{text-decoration:underline}
 .search-wrap{position:relative;width:100%}
 .search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:40;background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -32px rgba(14,27,51,.5);overflow:hidden;max-height:420px;overflow-y:auto}
 .search-result{display:flex;flex-direction:column;gap:2px;padding:13px 18px;border-bottom:1px solid var(--line);transition:background .15s}
@@ -610,6 +612,13 @@ section[id]{scroll-margin-top:90px}
 .yazili-card:hover{border-color:var(--coral);transform:translateY(-3px)}
 .yc-grade{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--ink)}
 .yc-tema{color:var(--ink-soft);font-size:.98rem}
+#yazili-denemeleri{scroll-margin-top:96px}
+.yazili-card-group{display:flex;flex-direction:column;gap:8px;min-width:0}
+.yazili-card-group .yazili-card{flex:1}
+.yazili-practice-links{display:flex;flex-wrap:wrap;gap:8px}
+.yazili-practice-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper-2);color:var(--coral-deep);font-size:.9rem;font-weight:650}
+.yazili-practice-links a:hover{border-color:var(--coral);text-decoration:underline}
+.hero-exams-link:focus-visible,.yazili-practice-links a:focus-visible{outline:2px solid var(--coral-deep);outline-offset:2px}
 .yc-cta{margin-top:4px;font-family:var(--mono);font-size:.74rem;letter-spacing:.03em;color:var(--coral-deep)}
 .yazili-blogcta{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:24px 0}
 .yazili-blogcta p{margin:0;font-size:1.05rem;color:#1f2c46}
