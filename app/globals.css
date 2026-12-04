@@ -406,6 +406,7 @@ table.rules tbody tr:nth-child(even),.konu table tbody tr:nth-child(even){backgr
 .konu p,.konu li,.post>p,.post>ul li,.post>ol li{overflow-wrap:break-word}
 @media(prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
+  .reveal-up{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
 
