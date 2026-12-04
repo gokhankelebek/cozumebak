@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { YAZILILAR, SEASON } from "@/lib/yazili";
+import { DENEMELER } from "@/lib/yazili-denemeler";
 import { yaziliHubMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { faqLd, type FaqItem } from "@/lib/jsonLd";
@@ -17,7 +18,7 @@ const HUB_FAQ: FaqItem[] = [
   {
     question: "2. yazılıda 1. yazılının konuları da çıkar mı?",
     answer:
-      "Evet. MEB'in konu–soru dağılım tablolarında 2. yazılı, dönem başından sınav gününe kadar işlenen bütün konuları kapsar. Yeni konuların ağırlığı daha fazladır, ama 1. yazılının konularından da soru gelir.",
+      "İlk yazılıdan bazı konular ikinci yazılıda da yer alabilir. Okul düzeyindeki ortak yazılıda hangi kazanımdan kaç soru geleceğini, okulunun seçtiği senaryo belirler. 9. sınıfın ülke geneli sınavı için MEB’in sınava özel kılavuzuna bak.",
   },
   {
     question: "1. dönem 1. yazılı sınavları ne zaman?",
@@ -58,10 +59,10 @@ export default function YaziliHubPage() {
       </header>
 
       <p className="lead">
-        Ara tatil bitti, sırada dönemin ikinci yazılıları var. İkinci yazılıda
-        kapsam birikimli: 1. yazılının konuları da soruluyor, 9. sınıfta ise sınav
-        ülke geneli. Aşağıda her sınıf için iki yazılının da konu listesi, nasıl
-        sorulduğu, sık yapılan hatalar ve çalışma planı var.
+        İlk yazılıdan bazı konular ikinci yazılıda da yer alabilir. Kesin kapsamı
+        okulunun duyurduğu senaryodan, 9. sınıfın ülke geneli sınavı için ise MEB’in
+        sınava özel kılavuzundan kontrol et. Aşağıda çalışma rehberleri ve
+        çözümlü cevap anahtarı olan yazdırılabilir denemeler var.
       </p>
 
       <section aria-label="Yazılı sistemi" className="yazili-takvim">
@@ -78,16 +79,41 @@ export default function YaziliHubPage() {
       </section>
 
       {([2, 1] as const).map((no) => (
-        <section key={no} aria-label={`${no}. yazılı`} className="yazili-grid">
-          <h2>{no === 2 ? "2. yazılı: sınıfını seç" : "1. yazılı: sınıfını seç"}</h2>
+        <section
+          key={no}
+          id={no === 2 ? "yazili-denemeleri" : undefined}
+          aria-label={`${no}. yazılı`}
+          className="yazili-grid"
+        >
+          <h2>{no === 2 ? "2. yazılı denemeleri ve konu rehberleri" : "1. yazılı: sınıfını seç"}</h2>
+          {no === 2 && <p>Denemeyi seç, soruları çevrimiçi çöz veya PDF’yi yazdır.</p>}
           <div className="yazili-cards">
-            {YAZILILAR.filter((y) => (y.sinav ?? 1) === no).map((y) => (
-              <Link key={y.slug} href={`/yazili-sinavlar/${y.slug}`} className="yazili-card">
-                <span className="yc-grade">{y.gradeLabel}</span>
-                <span className="yc-tema">{y.tema}</span>
-                <span className="yc-cta">{no}. yazılı konuları →</span>
-              </Link>
-            ))}
+            {YAZILILAR.filter((y) => (y.sinav ?? 1) === no).map((y) => {
+              const gradePath = `/yazili-sinavlar/${y.slug}`;
+              const denemeler = DENEMELER[y.slug] ?? [];
+              return (
+                <div key={y.slug} className="yazili-card-group">
+                  <Link href={gradePath} className="yazili-card">
+                    <span className="yc-grade">{y.gradeLabel}</span>
+                    <span className="yc-tema">{y.tema}</span>
+                    <span className="yc-cta">{no}. yazılı konuları →</span>
+                  </Link>
+                  {denemeler.length > 0 && (
+                    <div className="yazili-practice-links">
+                      {denemeler.map(({ no: denemeNo }) => (
+                        <Link
+                          key={denemeNo}
+                          href={`${gradePath}/deneme-${denemeNo}`}
+                          aria-label={`${y.gradeLabel} Deneme ${denemeNo} ve PDF`}
+                        >
+                          Deneme {denemeNo}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
       ))}

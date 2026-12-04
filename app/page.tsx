@@ -32,6 +32,9 @@ export default function Home() {
         <div className="reveal-up d4 hero-search">
           <SearchBox variant="hero" />
         </div>
+        <Link href="/yazili-sinavlar#yazili-denemeleri" className="hero-exams-link">
+          Yazılı denemeleri ve PDF’ler <span aria-hidden="true">→</span>
+        </Link>
         <div className="stats reveal-up d5">
           <div className="stat"><strong>140+</strong><span>konu anlatımı</span></div>
           <div className="stat"><strong>2.500+</strong><span>çözümlü soru</span></div>
