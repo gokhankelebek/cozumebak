@@ -183,7 +183,7 @@ export const DENEMELER: Record<string, Deneme[]> = {
         {
           puan: 13,
           konu: "Denklem problemleri",
-          soru: "Bir sınıftaki öğrenciler sıralara ikişer ikişer oturursa 6 öğrenci ayakta kalıyor; üçer üçer oturursa 2 sıra boş kalıyor. Sınıftaki sıra sayısını ve öğrenci sayısını bulunuz.",
+          soru: "Bir sınıftaki öğrenciler sıralara ikişer ikişer oturursa 6 öğrenci ayakta kalıyor; üçer üçer oturursa 2 sıra boş kalıyor ve diğer sıraların her birinde tam 3 öğrenci oturuyor. Sınıftaki sıra sayısını ve öğrenci sayısını bulunuz.",
           cozum: [
             "Sıra sayısı $s$ olsun. İkişer oturulunca öğrenci sayısı $2s + 6$'dır.",
             "Üçer oturulunca $s - 2$ sıra dolar; öğrenci sayısı $3(s - 2)$'dir.",
