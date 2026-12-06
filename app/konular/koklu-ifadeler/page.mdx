@@ -4,7 +4,7 @@ export const metadata = topicMetadata("koklu-ifadeler");
 
 <Konu slug="koklu-ifadeler" />
 
-<p className="lead">Köklü ifadeler, üslü sayıların **kesirli üs** olarak yazılmış hâlidir. Bu konuda kökü üs cinsinden tanımlar, kök kurallarını çıkarır, **kök dışına çıkarma** ve **benzer köklü terimlerle dört işlem** tekniklerini işleriz. TYT'de bu konu hem doğrudan sadeleştirme sorularında hem de üslü sayılarla birlikte sık çıkar.</p>
+<p className="lead">Köklü ifadeler, üslü sayıların **kesirli üs** olarak yazılmış hâlidir. Bu konuda kökü üs cinsinden tanımlar, kök kurallarını çıkarır, **kök dışına çıkarma** ve **benzer köklü terimlerle dört işlem** tekniklerini işleriz. 2026 TYT'nin 3. sorusu bir köklü ifade sorusuydu; ayrıntısı [2026 TYT matematik analizi](/blog/2026-tyt-matematik-analizi) yazısında.</p>
 
 ## 1. Kök Tanımı ve Üs–Kök İlişkisi
 
@@ -16,7 +16,7 @@ $$\sqrt[n]{a}=a^{1/n},\qquad \sqrt[n]{a^{m}}=a^{m/n}$$
 
 $$\sqrt{a}=\sqrt[2]{a}=a^{1/2}$$
 
-> **Tanım kümesi uyarısı:** Karekökte (ve çift dereceli tüm köklerde) kök içi **negatif olamaz**. Yani $\sqrt{a}$ ifadesinin reel sayı olması için $a\ge 0$ olmalıdır. Tek dereceli köklerde ($\sqrt[3]{a}$ gibi) bu kısıt yoktur; $\sqrt[3]{-8}=-2$ tanımlıdır.
+> **Tanım kümesi uyarısı:** Karekökte (ve çift dereceli tüm köklerde) kök içi **negatif olamaz**. Yani $\sqrt{a}$ ifadesinin reel sayı olması için $a\ge 0$ olmalıdır. Tek dereceli köklerde ($\sqrt[3]{a}$ gibi) bu kısıt yoktur; $\sqrt[3]{-8}=-2$ tanımlıdır. Kök içi **sıfır olabilir**: kökün derecesi tek de olsa çift de olsa $\sqrt[n]{0}=0$'dır, örneğin $\sqrt{0}=0$ ve $\sqrt[3]{0}=0$. Çift dereceli kökte yasak olan sıfır değil, negatif sayıdır. Kök paydadaysa durum değişir: $\dfrac{1}{\sqrt{a}}$ ifadesinde payda sıfır olamayacağı için $a>0$ gerekir.
 
 ## 2. Kök Kuralları
 
@@ -31,6 +31,54 @@ Aşağıdaki kurallarda, çift dereceli kökler için $a\ge 0,\ b\ge 0$ kabul ed
 | Üs–kök | $\sqrt[n]{a^{m}}=a^{m/n}$ |
 
 Bu kuralların tümü üs özelliklerinden gelir; örneğin çarpım kuralı $a^{1/n}\cdot b^{1/n}=(ab)^{1/n}$ eşitliğinin kök yazımıdır.
+
+### Kök İçinde Kök
+
+Bir kökün içinde yalnızca başka bir kök varsa tablodaki kökün kökü kuralı geçerlidir; **kök derecelerini çarp**, kök içini aynen bırak:
+
+$$\sqrt[m]{\sqrt[n]{a}}=\sqrt[mn]{a}$$
+
+Kural, [üslü ifadelerdeki](/konular/uslu-ifadeler) üssün üssü kuralından gelir: $\sqrt[n]{a}=a^{1/n}$ olduğundan dıştaki kök $\left(a^{1/n}\right)^{1/m}=a^{1/(mn)}$ verir.
+
+Örneğin $\sqrt[3]{\sqrt{729}}=\sqrt[3\cdot 2]{729}=\sqrt[6]{729}=3$ olur, çünkü $3^{6}=729$.
+
+> Dereceler **çarpılır, toplanmaz**. $\sqrt[3]{\sqrt{a}}$ ifadesi $\sqrt[6]{a}$'dır; $3+2=5$ deyip $\sqrt[5]{a}$ yazmak yanlış olur. Yukarıdaki örnekte $\sqrt[5]{729}$ bir tam sayı bile değildir, çünkü $3^{5}=243$ ve $4^{5}=1024$'tür.
+
+İç içe üç kökte de aynı yol işler: $a\ge 0$ için $\sqrt{\sqrt{\sqrt{a}}}=\sqrt[2\cdot 2\cdot 2]{a}=\sqrt[8]{a}$.
+
+İki kökün arasında bir **çarpan** varsa ($\sqrt[3]{7\sqrt{7}}$ gibi) kuralı hemen uygulayamazsın. Önce o çarpanı içteki kökün içine al, sonra dereceleri çarp.
+
+<Ornek>
+
+<Soru>
+
+$\sqrt[3]{7\sqrt{7}}$ ifadesini en sade biçimde yazınız.
+
+</Soru>
+
+<Ipucu>
+
+Dıştaki küp kök ile içteki karekökün arasında $7$ çarpanı duruyor. Kök içine alma kuralını kullan: $a\sqrt{b}=\sqrt{a^{2}b}$.
+
+</Ipucu>
+
+<Cozum>
+
+1. $7$ çarpanını içteki karekökün içine al: $7\sqrt{7}=\sqrt{7^{2}\cdot 7}=\sqrt{7^{3}}$.
+
+2. Artık kökün içinde yalnızca kök var; dereceleri çarp: $\sqrt[3]{\sqrt{7^{3}}}=\sqrt[3\cdot 2]{7^{3}}=\sqrt[6]{7^{3}}$.
+
+3. Üs–kök ilişkisiyle yaz ve üssü sadeleştir: $\sqrt[6]{7^{3}}=7^{3/6}=7^{1/2}=\sqrt{7}$.
+
+4. Kontrol et: $\left(\sqrt{7}\right)^{3}=\left(\sqrt{7}\right)^{2}\cdot\sqrt{7}=7\sqrt{7}$. Küpü kök içindeki ifadeyi verdiğine göre $\sqrt{7}$ aranan küp köktür.
+
+<Cevap>$\sqrt[3]{7\sqrt{7}}=\sqrt{7}$</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Aynı tipi kesirli üsle çözmenin yolu aşağıda, Çözümlü Sorular bölümündeki $\sqrt{3\sqrt{3}}$ örneğinde. İç içe kök tipinin çeldiricileri [köklü ifadeler soru tipleri](/soru-tipleri/koklu-ifadeler) sayfasında.
 
 ### Mutlak Değer Kuralı
 
@@ -392,8 +440,8 @@ $x=\sqrt{7}+\sqrt{5}$ olduğuna göre, $x^{2}$ ifadesinin değeri kaçtır?
 ## Sınav İpucu
 
 - Kökü sadeleştirirken kök içini **en büyük tam kare çarpanına** ayır: $\sqrt{72}=\sqrt{36\cdot 2}=6\sqrt{2}$. Küçük çarpanla başlarsan (ör. $\sqrt{4\cdot 18}$) birkaç adım daha uğraşırsın.
-- Köklü toplam/çıkarma sorularında **önce her kökü ayrı ayrı sadeleştir**, sonra benzer terimleri grupla. Çoğu TYT sorusu sadeleştirme sonrası tek terime iner.
-- $\sqrt{a^{2}}$ tipi ifadelerde, $a$'nın işareti belirsizse cevabı **mutlak değerle** ver; bu, ÖSYM'nin sık kontrol ettiği bir ayrıntıdır.
+- Köklü toplam/çıkarma sorularında **önce her kökü ayrı ayrı sadeleştir**, sonra benzer terimleri grupla. Sadeleştirmeden sonra kök içleri aynı çıkan terimler tek terimde birleşir; yukarıdaki $\sqrt{75}-\sqrt{48}+\sqrt{12}$ örneğinde sonuç $3\sqrt{3}$'tür.
+- $\sqrt{a^{2}}$ tipi ifadelerde, $a$'nın işareti belirsizse cevabı **mutlak değerle** ver; $a$ negatifken $\sqrt{a^{2}}=a$ yazmak yanlış olur.
 - Payda kök varsa (ör. $\dfrac{1}{\sqrt{2}}$) ifadeyi paydayı rasyonel yaparak sadeleştirme ayrı bir teknik gerektirir; o konu ilgili derste ayrıntılı işlenir.
 
 <KonuNav slug="koklu-ifadeler" />
