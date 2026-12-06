@@ -1008,3 +1008,15 @@ section[id]{scroll-margin-top:90px}
 .yazili-deneme-list .yd-ad{font-family:var(--serif);font-weight:600;font-size:1.12rem;display:flex;flex-direction:column;gap:2px}
 .yazili-deneme-list .yd-meta{font-family:var(--sans);font-weight:400;font-size:.88rem;color:var(--ink-soft)}
 .yazili-deneme-list .yd-links{display:flex;flex-wrap:wrap;gap:8px}
+.ys-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2)}
+.ys-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.98rem}
+.ys-table th,.ys-table td{padding:10px 12px;border-bottom:1px solid var(--line-soft);text-align:center}
+.ys-table thead th{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--ink-soft);background:var(--paper-3);border-bottom:1px solid var(--line)}
+.ys-table th[scope=row],.ys-table thead th:first-child{text-align:left;font-weight:500;position:sticky;left:0;background:var(--paper-2)}
+.ys-table thead th,.ys-table thead th:first-child{background:var(--ink);color:#fff}
+.ys-table tbody td,.ys-table tbody tr:nth-child(even) td,.ys-table tbody tr:nth-child(odd) td{background:var(--paper-2)}
+.ys-table th[scope=row] a{color:var(--coral-deep)}
+.ys-table td{font-variant-numeric:tabular-nums;font-weight:600;color:#1f2c46}
+.ys-table td.ys-bos{color:var(--ink-faint)}
+.ys-table tfoot th,.ys-table tfoot td{border-top:2px solid var(--line);border-bottom:0;font-weight:700;background:var(--paper-3)}
+.ys-table abbr{text-decoration:none}

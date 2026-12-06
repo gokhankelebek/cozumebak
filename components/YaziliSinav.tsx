@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getYazili, digerYazili, yaziliBaslik, SEASON, SINAVLAR } from "@/lib/yazili";
 import { getOrnekSorular } from "@/lib/yazili-ornek";
 import { getDenemeler, denemePdfPath } from "@/lib/yazili-denemeler";
+import { getSenaryolar, senaryoToplamlari } from "@/lib/yazili-senaryo";
 import { getTopic } from "@/lib/curriculum";
 import { getSoruTipleri } from "@/lib/soru-tipleri";
 import JsonLd from "@/components/JsonLd";
@@ -21,6 +22,8 @@ export default function YaziliSinav({ slug }: { slug: string }) {
   const yeniVar = y.kapsam.some((k) => k.yeni);
   const ornekler = getOrnekSorular(slug);
   const denemeler = getDenemeler(slug);
+  const senaryo = getSenaryolar(slug);
+  const toplamlar = senaryo ? senaryoToplamlari(senaryo) : [];
 
   return (
     <main className="konu container yazili">
@@ -84,6 +87,61 @@ export default function YaziliSinav({ slug }: { slug: string }) {
           })}
         </ul>
       </section>
+
+      {senaryo && (
+        <section aria-label="Senaryo tablosu" className="yazili-senaryo" id="senaryolar">
+          <h2>Senaryolara göre soru dağılımı</h2>
+          <p className="yazili-kapsam-note">
+            MEB bu sınav için {toplamlar.length} senaryo yayımladı; okulunun matematik zümresi
+            birini seçer. Öğretmeninden senaryo numarasını öğren, o sütuna bak: hangi konudan
+            kaç soru geleceğini gösterir. Boş hücre, o senaryoda o konudan soru olmadığı
+            anlamına gelir.
+          </p>
+          <div className="ys-wrap">
+            <table className="ys-table">
+              <thead>
+                <tr>
+                  <th scope="col">Konu</th>
+                  {toplamlar.map((_, i) => (
+                    <th key={i} scope="col">
+                      <abbr title={`Senaryo ${i + 1}`}>S{i + 1}</abbr>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {senaryo.satirlar.map((r, i) => (
+                  <tr key={i}>
+                    <th scope="row">
+                      {r.topic && getTopic(r.topic) ? <Link href={`/konular/${r.topic}`}>{r.konu}</Link> : r.konu}
+                    </th>
+                    {r.sayilar.map((n, j) => (
+                      <td key={j} className={n === 0 ? "ys-bos" : undefined}>
+                        {n === 0 ? "" : n}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Toplam soru</th>
+                  {toplamlar.map((n, i) => (
+                    <td key={i}>{n}</td>
+                  ))}
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p className="yazili-plan-note">
+            Kaynak:{" "}
+            <a href={senaryo.kaynakUrl} rel="noopener noreferrer" target="_blank">
+              MEB ÖDSGM, 1. Dönem Konu Soru Dağılım Tabloları (2026-2027)
+            </a>
+            . Sayılar tablodan birebir alınmıştır.
+          </p>
+        </section>
+      )}
 
       {y.ekAnlatim && y.ekAnlatim.length > 0 && (
         <section aria-label="Yeni konular — kısa anlatım" className="yazili-ekanlatim">

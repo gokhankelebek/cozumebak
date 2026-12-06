@@ -164,6 +164,28 @@ export const ORNEK_SORULAR: Record<string, OrnekSoru[]> = {
       cevap: "$6\\sqrt{2}$ cm",
     },
     {
+      konu: "İki kategorik değişkenli veriler",
+      soru: "50 öğrencilik bir sınıfta 20 kız, 30 erkek öğrenci vardır. Kızların 12'si, erkeklerin 15'i spor kulübüne üyedir. a) Cinsiyet ve kulüp üyeliği için çapraz tabloyu oluşturunuz. b) Kızların ve erkeklerin yüzde kaçının kulübe üye olduğunu bulunuz. c) Kulüp üyeliği ile cinsiyet arasında bir ilişki görünüyor mu?",
+      cozum: [
+        "a) Kız: 12 üye, 8 üye değil (toplam 20). Erkek: 15 üye, 15 üye değil (toplam 30). Sütun toplamları: 27 üye, 23 üye değil; genel toplam 50.",
+        "b) Her satırı kendi toplamına böl: kızlarda $\\dfrac{12}{20} = \\%60$, erkeklerde $\\dfrac{15}{30} = \\%50$.",
+        "c) Üyelik oranı iki grupta farklıdır (oranlar eşit olsaydı ilişki olmazdı). Bu veride kızların üye olma oranı daha yüksektir; yani iki değişken ilişkili görünüyor.",
+        "Karşılaştırma sayılarla değil oranlarla yapılır: üye erkek sayısı (15) üye kız sayısından (12) fazladır, ama erkeklerin sayısı da fazladır.",
+      ],
+      cevap: "b) Kızlarda %60, erkeklerde %50 · c) Evet; üyelik oranı kızlarda daha yüksek.",
+    },
+    {
+      konu: "Başkalarının oluşturduğu verileri inceleme",
+      soru: "Bir okul gazetesinde şu cümle yer alıyor: “Kütüphane kartı olan 60 öğrencinin 36'sı 10. sınıf, 24'ü 9. sınıf öğrencisidir; demek ki 10. sınıflar okumaya daha ilgili.” Okulda 180 tane 10. sınıf ve 80 tane 9. sınıf öğrencisi olduğuna göre bu yorumu değerlendiriniz.",
+      cozum: [
+        "Yorum, kart sahiplerinin sayısını karşılaştırıyor; ama iki sınıf düzeyinin öğrenci sayıları eşit değildir.",
+        "Her sınıf düzeyinde kart sahibi olma oranına bak: 10. sınıflarda $\\dfrac{36}{180} = \\%20$, 9. sınıflarda $\\dfrac{24}{80} = \\%30$.",
+        "Oran 9. sınıflarda daha yüksektir; veriler gazetedeki yorumun tersini gösteriyor.",
+        "Ayrıca kart sahibi olmak, okumaya ilgiyi tek başına ölçmez; bu veriden böyle bir sonuç çıkarmak için başka bilgi gerekir.",
+      ],
+      cevap: "Yorum hatalıdır: kart sahibi olma oranı 9. sınıflarda %30, 10. sınıflarda %20'dir.",
+    },
+    {
       konu: "Asal çarpanlar ve bölen sayısı",
       soru: "360 sayısını asal çarpanlarına ayırınız ve pozitif bölenlerinin sayısını bulunuz.",
       cozum: [
