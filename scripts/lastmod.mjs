@@ -45,6 +45,7 @@ const yazili = newest(
   "lib/yazili.ts",
   "lib/yazili-ornek.ts",
   "lib/yazili-denemeler.ts",
+  "lib/yazili-senaryo.ts",
   "components/YaziliSinav.tsx",
   "components/YaziliDeneme.tsx",
 );
