@@ -24,6 +24,14 @@ For this job:
 - Change only what the brief asks for. Do not reword, reorder or delete existing
   content, and do not touch the page's metadata, lib/curriculum.ts, lib/sorular/
   or lib/soru-tipleri/ unless the brief names them.
+- One standing exception (owner's decision, 2026-12-07): when the existing page
+  says how often something appears on the exam ("sık çıkan", "çoğu zaman",
+  "genellikle çıkar") and no page it links to says so in those terms, rewrite
+  that sentence without the frequency claim. Keep what it teaches. List each
+  one in changes.md with the old and the new sentence. Do not ask first.
+- If you add or remove an <Ornek> block or a quiz question, update the topic's
+  `questionCount` in lib/curriculum.ts as the style guide's "Titles and search"
+  section counts it, and say so in changes.md.
 - Use the components the page already uses (<Ornek>, <Soru>, <Cozum>, <Cevap> and
   so on), exactly as it uses them.
 - New examples must not reuse numbers from this page or from the pages the brief

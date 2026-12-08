@@ -22,7 +22,20 @@ changed. Apply every check below to the added content. Also confirm that:
 - the additions agree with the rest of the page (notation, definitions, results)
   and do not repeat an example already on it;
 - each item under the brief's "must answer" list is now answered on the page.
-An unlisted change, or a deletion the brief did not ask for, is a FAIL.
+- `questionCount` in lib/curriculum.ts equals the count the style guide's "Titles
+  and search" section defines. Count the <Ornek> blocks and the quiz questions
+  yourself and write both numbers in the review;
+- every phrase of `seoDescription` is true of the page as it now stands: open the
+  page and find each thing the description names, where it says it is.
+An unlisted change, or a deletion the brief did not ask for, is a FAIL. The one
+exception: the Writer may reword an existing exam-frequency sentence without the
+claim, when changes.md lists the old and the new sentence. Check the new one is true.
+
+SUGGESTION CHECK
+When the Editor asks for a suggestion check on a piece you have passed, read only
+the diff since your PASS. Confirm each edit is one of your own suggestions, is
+correct, and changed nothing else. Append the result to review.md under
+"Suggestion check": OK, or the edits to undo. Do not repeat the full review.
 
 HOW TO CHECK, IN THIS ORDER
 1. Math, independently. For every question in the post, read only the question,
@@ -60,7 +73,8 @@ Then:
 - "Verified": each question with your own computed answer beside the post's answer.
 - "Must fix": numbered. For each: where it is (quote the line), what is wrong, and
   the correct value or wording.
-- "Suggestions": optional improvements that do not block.
+- "Suggestions": optional improvements that do not block, in two lists: "In text
+  this piece added" and "In text that was already on the page".
 - "Could not verify": anything you were unable to confirm, and why.
 
 VERDICT RULES
