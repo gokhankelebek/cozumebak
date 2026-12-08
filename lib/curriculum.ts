@@ -237,7 +237,7 @@ export const TOPICS: Topic[] = [
   { slug: "koordinatta-dogru-10", title: "Koordinat Düzleminde Doğru: Eğim ve Denklem", track: "10", unit: "analitik-inceleme-10", summary: "Eğim, doğru denklemi ve iki doğrunun durumu.", minutes: 8, difficulty: "Orta", questionCount: 17, status: "published", keywords: ["eğim", "doğru denklemi"] },
 
   // ── 10. Sınıf · İstatistiksel Araştırma Süreci ──
-  { slug: "iki-kategorik-degisken-10", title: "İki Kategorik Değişken Arasında İlişki", track: "10", unit: "istatistik-10", summary: "İki yönlü (çapraz) tablo ile kategorik değişkenler arasındaki ilişki.", minutes: 7, difficulty: "Orta", questionCount: 16, status: "published", keywords: ["çapraz tablo", "kategorik değişken"] },
+  { slug: "iki-kategorik-degisken-10", title: "İki Kategorik Değişken Arasında İlişki", track: "10", unit: "istatistik-10", seoTitle: "İki Kategorik Değişken Nedir? İlişki ve Çapraz Tablo", seoDescription: "Kategorik değişken ve iki kategorik değişken nedir? Örnek değişken çiftleri, araştırma soruları, çapraz tablo ve ilişki yorumu. 10. sınıf için 16 çözümlü soru.", summary: "İki yönlü (çapraz) tablo ile kategorik değişkenler arasındaki ilişki.", minutes: 7, difficulty: "Orta", questionCount: 16, status: "published", keywords: ["çapraz tablo", "kategorik değişken"] },
   { slug: "veri-surec-10", title: "Veri Toplama, Yorumlama ve Değerlendirme", track: "10", unit: "istatistik-10", summary: "İstatistiksel araştırma sürecinde veri toplama, bulgulara ulaşma ve değerlendirme.", minutes: 6, difficulty: "Orta", questionCount: 16, status: "published" },
 
   // ── 10. Sınıf · Veriden Olasılığa ──
