@@ -5,7 +5,7 @@ export const metadata = topicMetadata("dik-ucgen-pisagor");
 
 <Konu slug="dik-ucgen-pisagor" />
 
-<p className="lead">Bir açısı $90°$ olan üçgene **dik üçgen** denir. Dik açının karşısındaki en uzun kenar **hipotenüs**, diğer iki kenar ise **dik kenar**dır. Bu konuda Pisagor teoremini, sık çıkan Pisagor üçlülerini, $30°$-$60°$-$90°$ ile $45°$-$45°$-$90°$ özel üçgenlerini ve Öklid bağıntılarını TYT düzeyinde, sınav mantığıyla işliyoruz.</p>
+<p className="lead">Bir açısı $90°$ olan üçgene **dik üçgen** denir. Dik açının karşısındaki en uzun kenar **hipotenüs**, diğer iki kenar ise **dik kenar**dır. Bu konuda Pisagor teoremini, Pisagor üçlülerini, $30°$-$60°$-$90°$ ile $45°$-$45°$-$90°$ özel üçgenlerini ve Öklid bağıntılarını TYT düzeyinde, sınav mantığıyla işliyoruz.</p>
 
 ## 1. Pisagor Teoremi
 
@@ -27,7 +27,7 @@ $$a^{2}=c^{2}-b^{2}$$
 
 ## 2. Pisagor Üçlüleri
 
-Üçü de **tam sayı** olan ve $a^{2}+b^{2}=c^{2}$ eşitliğini sağlayan $(a,b,c)$ üçlülerine **Pisagor üçlüsü** denir. Bunları ezberlemek sınavda büyük zaman kazandırır. En sık çıkanlar:
+Üçü de **tam sayı** olan ve $a^{2}+b^{2}=c^{2}$ eşitliğini sağlayan $(a,b,c)$ üçlülerine **Pisagor üçlüsü** denir. Bunları ezbere bilirsen, iki kenarı bir üçlüye uyan soruda üçüncü kenarı karekök hesabı yapmadan yazarsın. Önce şu dördünü öğren:
 
 | Dik kenar | Dik kenar | Hipotenüs |
 | --- | --- | --- |
@@ -38,7 +38,50 @@ $$a^{2}=c^{2}-b^{2}$$
 
 Bir üçlünün **tam katları** da Pisagor üçlüsüdür. Örneğin $3$-$4$-$5$ üçlüsünü $2$ ile çarparsak $6$-$8$-$10$, $3$ ile çarparsak $9$-$12$-$15$ elde edilir; bunların hepsi dik üçgendir.
 
-> **Hız ipucu:** Soruda iki kenar bu listedeki bir üçlüye (veya katına) uyuyorsa, hesap yapmadan üçüncü kenarı doğrudan yazabilirsiniz.
+Dört üçlünün ilk katları:
+
+| Üçlü | $2$ katı | $3$ katı | $4$ katı |
+| --- | --- | --- | --- |
+| $3$-$4$-$5$ | $6$-$8$-$10$ | $9$-$12$-$15$ | $12$-$16$-$20$ |
+| $5$-$12$-$13$ | $10$-$24$-$26$ | $15$-$36$-$39$ | $20$-$48$-$52$ |
+| $8$-$15$-$17$ | $16$-$30$-$34$ | $24$-$45$-$51$ | $32$-$60$-$68$ |
+| $7$-$24$-$25$ | $14$-$48$-$50$ | $21$-$72$-$75$ | $28$-$96$-$100$ |
+
+$3$-$4$-$5$'in $5$ katı $15$-$20$-$25$'tir: $225+400=625$. Yani hipotenüsü $25$ olan iki üçlü vardır: $7$-$24$-$25$ ve $15$-$20$-$25$.
+
+Bu dördünün katı olmayan üçlüler de vardır. Her birinin kontrolü yanında:
+
+| Üçlü | Kontrol |
+| --- | --- |
+| $20$-$21$-$29$ | $400+441=841=29^{2}$ |
+| $9$-$40$-$41$ | $81+1600=1681=41^{2}$ |
+| $12$-$35$-$37$ | $144+1225=1369=37^{2}$ |
+| $11$-$60$-$61$ | $121+3600=3721=61^{2}$ |
+| $36$-$77$-$85$ | $1296+5929=7225=85^{2}$ |
+
+> **Hız ipucu:** Soruda iki kenar bu listedeki bir üçlüye (veya katına) uyuyorsa, hesap yapmadan üçüncü kenarı doğrudan yazabilirsin.
+
+### Bu Üç Sayı Dik Üçgen Yapar mı?
+
+1. En büyük sayıyı ayır. Hipotenüs en uzun kenar olduğundan, hipotenüs olabilecek tek sayı odur.
+2. Diğer iki sayının karelerini topla.
+3. Toplam, en büyük sayının karesine eşitse üçgen **diktir**; eşit değilse dik üçgen değildir.
+
+**$16$, $30$, $34$:** $16^{2}+30^{2}=256+900=1156$ ve $34^{2}=1156$. Eşit; dik üçgendir. ($8$-$15$-$17$ üçlüsünün $2$ katı.)
+
+**$8$, $24$, $25$:** $8^{2}+24^{2}=64+576=640$ ama $25^{2}=625$. Eşit değil; dik üçgen değildir. $24$ ile $25$'i görünce aklına $7$-$24$-$25$ gelebilir; o üçlüde üçüncü sayı $8$ değil, $7$'dir.
+
+Aynı kontrolle $9$, $12$, $13$ de elenir: $9^{2}+12^{2}=81+144=225$, oysa $13^{2}=169$. $12$, $18$, $24$ de elenir: $12^{2}+18^{2}=144+324=468$, oysa $24^{2}=576$.
+
+### İki Kenar Verildiyse Üçlüyü Bulmak
+
+1. İki sayıyı en büyük ortak bölenlerine böl.
+2. Küçülen çifti yukarıdaki üçlülerde ara. Dik kenar dik kenarın, hipotenüs hipotenüsün yerine oturmalı.
+3. Bulduysan üçlünün üçüncü sayısını, böldüğün sayıyla çarp. Bulamadıysan Pisagor'u hesapla.
+
+**Dik kenarlar $24$ ve $45$:** İkisini $3$'e böl; $8$ ve $15$ kalır. Bunlar $8$-$15$-$17$ üçlüsünün dik kenarlarıdır. Hipotenüs $17\cdot 3=51$ olur.
+
+**Dik kenarlar $15$ ve $24$:** İkisini $3$'e böl; $5$ ve $8$ kalır. Yukarıdaki üçlülerin hiçbirinde $5$ ile $8$ birlikte dik kenar değildir. Hesapla: $15^{2}+24^{2}=225+576=801$. $28^{2}=784$ ve $29^{2}=841$ olduğundan $801$ tam kare değildir. Hipotenüs $\sqrt{801}$'dir; tam sayı çıkmaz.
 
 ## 3. Özel Dik Üçgenler
 
@@ -80,6 +123,22 @@ Yani hipotenüs, bir dik kenarın $\sqrt{2}$ katıdır.
 | --- | --- | --- |
 | $30°$-$60°$-$90°$ | $x : x\sqrt{3} : 2x$ | En kısa kenar $30°$ karşısında; hipotenüs $=2x$ |
 | $45°$-$45°$-$90°$ | $x : x : x\sqrt{2}$ | İkizkenar; iki dik kenar eşit |
+
+### Dik Kenarları $k$ ve $2k$ Olan Üçgen ($1 : 2 : \sqrt{5}$)
+
+Bir dik kenar diğerinin $2$ katıysa hipotenüsü Pisagor verir:
+
+$$c^{2}=k^{2}+(2k)^{2}=k^{2}+4k^{2}=5k^{2} \quad\Rightarrow\quad c=k\sqrt{5}$$
+
+Kenar oranı $k : 2k : k\sqrt{5}$ olur. Örneğin dik kenarlar $11$ ve $22$ ise hipotenüs $11\sqrt{5}$'tir. Dikkat et: burada $2k$ hipotenüs değil, dik kenardır.
+
+Açıları için bu sayfadan şunları söyleyebilirsin:
+
+- Biri $90°$'dir. Diğer ikisinin toplamı $90°$'dir, çünkü [iç açılar toplamı](/konular/ucgenler-tyt) $180°$'dir.
+- Küçük olan açı $k$ kenarının, büyük olan açı $2k$ kenarının karşısındadır.
+- Bu üçgen $30°$-$60°$-$90°$ üçgeni değildir: orada hipotenüs en kısa kenarın $2$ katıdır, burada $\sqrt{5}$ katı. $45°$-$45°$-$90°$ üçgeni de değildir: dik kenarlar eşit değil.
+
+Açıların derecesi bu sayfadaki oranlardan okunmaz. Elindeki bilgi orandır: küçük açının karşısındaki dik kenarın komşu dik kenara oranı $\dfrac{k}{2k}=\dfrac{1}{2}$'dir. Bu oranın adı tanjanttır; [Dik Üçgende Trigonometrik Oranlar](/konular/dik-ucgen-trigonometri-10) sayfasında anlatılıyor.
 
 ## 4. Öklid Bağıntıları
 
@@ -388,6 +447,6 @@ Bir dik üçgenin dik kenarları $a$ ve $a+7$, hipotenüsü $a+8$ birimdir. Buna
 
 ## Sınav İpucu
 
-Soruda iki kenarın sayısal değeri veriliyorsa önce **Pisagor üçlüsü** olup olmadığını kontrol edin; $3$-$4$-$5$, $5$-$12$-$13$, $8$-$15$-$17$, $7$-$24$-$25$ ve katları çıkarsa karekök hesabına gerek kalmadan sonucu yazarsınız. Açılar $30°$, $45°$ veya $60°$ ise özel üçgen oranlarını kurun. Yükseklik veya hipotenüs parçaları geçiyorsa Öklid bağıntısı ($h^{2}=p\cdot k$) çoğu zaman en kısa yoldur.
+Soruda iki kenarın sayısal değeri veriliyorsa önce **Pisagor üçlüsü** olup olmadığını kontrol et; $3$-$4$-$5$, $5$-$12$-$13$, $8$-$15$-$17$, $7$-$24$-$25$ ve katları çıkarsa karekök hesabına gerek kalmadan sonucu yazarsın. Açılar $30°$, $45°$ veya $60°$ ise özel üçgen oranlarını kur. Yükseklik veya hipotenüs parçaları geçiyorsa önce Öklid bağıntısını ($h^{2}=p\cdot k$) dene; yukarıda parçaları $4$ ve $9$ olan örnekte yükseklik tek çarpımla $6$ çıktı.
 
 <KonuNav slug="dik-ucgen-pisagor" />
