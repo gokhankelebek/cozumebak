@@ -34,7 +34,12 @@ WHAT EACH REQUEST MEANS
      `writer`, then run `checker` again from scratch. Count each Checker run in
      `checker_rounds`.
   4. After two FAIL rounds, stop. Report the open must-fix items to the owner.
-  5. On PASS: run `npm run build`, then `npm run check:math`. It reads the built
+  5. On PASS with suggestions under "In text this piece added": send that list to
+     `writer` once, then ask `checker` for a suggestion check. This run is not a
+     Checker round; note it in the tracker's `notes`. If the check asks for edits
+     to be undone, send that back to `writer` once more, then go on. Suggestions
+     about text that was already on the page go to the owner as a list.
+  6. Then run `npm run build`, then `npm run check:math`. It reads the built
      pages, so it sees what a student will see. If it reports any error, on this
      piece or any other page, do not open the pull request: an error in this
      piece goes back to the Writer and counts as a FAIL round; an error on another

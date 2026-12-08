@@ -74,7 +74,12 @@ same idea with a new setup and new numbers.
 
 - The title contains the target query in the words students type.
 - `seoTitle` stays under about 60 characters when the title is longer.
-- The description says what the student gets, in one or two sentences.
+- The description says what the student gets, in one or two sentences. It names
+  only what is on the page, and puts each thing where the page has it. (A
+  description that credited a table with rules the table did not hold failed review.)
+- A topic's `questionCount` is the number of `<Ornek>` blocks on the page plus the
+  number of quiz questions in `lib/sorular/<slug>.ts`. The site shows it as
+  "N çözümlü soru", and a description that gives a number gives the same one.
 - Do not write a second page for a query an existing page already answers. Improve
   the existing page instead. Check all three places before writing: `app/blog/`,
   `app/konular/` and `lib/soru-tipleri/`.
