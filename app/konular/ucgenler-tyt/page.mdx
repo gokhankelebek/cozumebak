@@ -5,7 +5,7 @@ export const metadata = topicMetadata("ucgenler-tyt");
 
 <Konu slug="ucgenler-tyt" />
 
-<p className="lead">Üçgen, TYT geometrisinin temelidir; sınavda doğrudan ya da dolaylı olarak en çok bu konudan soru gelir. Bu derste **iç açılar toplamı**, **dış açı kuralı**, **üçgen eşitsizliği**, **üçgen çeşitleri** ve **kenar–açı ilişkisini** net kurallar ve çözümlü örneklerle işliyoruz. Hepsi ezber değil, mantığıyla.</p>
+<p className="lead">Üçgen, TYT geometrisinin temelidir. Bu derste **iç açılar toplamı**, **dış açı kuralı**, **üçgen eşitsizliği**, **üçgen çeşitleri** ve **kenar–açı ilişkisini** net kurallar ve çözümlü örneklerle işliyoruz. Hepsi ezber değil, mantığıyla.</p>
 
 ## 1. İç Açılar Toplamı
 
@@ -45,12 +45,18 @@ Bir üçgenin iki iç açısı $50°$ ve $70°$ ise üçüncü açı kaç derece
 
 </Ornek>
 
+**Eşkenar üçgende** de iç açılar toplamı $180°$'dir. Üç açı birbirine eşit olduğundan her biri şu kadardır:
+
+$$\dfrac{180°}{3}=60°$$
+
 ## 2. Dış Açı
 
 Bir köşedeki **dış açı**, o köşenin kenarlarından biri uzatıldığında oluşan açıdır. İki temel özelliği vardır:
 
 - **Bütünlerlik:** Bir köşedeki iç açı ile dış açı **bütünlerdir** (toplamları $180°$): $\hat{i}+\hat{d}=180°$.
 - **Toplam kuralı:** Bir köşedeki dış açı, **komşu olmayan** iki iç açının toplamına eşittir: $\hat{d}=A+C$.
+
+Toplam kuralını **iki iç bir dış** diye aklında tut: **iki iç** açıyı toplarsın, üçüncü köşedeki **bir dış** açıyı bulursun. Topladığın iki iç açı, dış açının köşesinde olmayan iki açıdır. İki iç bir dış kuralı ayrı bir ezber değildir; bütünlerlik ile iç açılar toplamından çıkar. Şekil 2'nin altındaki **Neden?** satırı bunu gösteriyor.
 
 <Figur>
 
@@ -107,6 +113,74 @@ Aynı köşede iç açı ile dış açı bütünlerdir; toplamları $180°$'dir.
 </Cozum>
 
 </Ornek>
+
+### Dış Açılar Toplamı
+
+Her köşeden **birer** dış açı alırsan, bir üçgenin üç dış açısının toplamı $360°$'dir:
+
+$$\hat{d}_A+\hat{d}_B+\hat{d}_C=360°$$
+
+Burada $\hat{d}_A$, $A$ köşesindeki dış açıdır; $\hat{d}_B$ ve $\hat{d}_C$ de aynı biçimde okunur.
+
+> **Neden?** Her köşede iç açı ile dış açı bütündür; üç köşede toplam $3\cdot 180°=540°$ eder. Bu toplamın $180°$'si iç açılardır: $A+B+C=180°$. Dış açılara $540°-180°=360°$ kalır.
+
+Üç dış açıyı tek şekilde görmek istersen [9. sınıf Üçgende Açılar](/konular/ucgende-acilar) dersindeki Şekil 3'e bak; orada dış açılar $x$, $y$, $z$ diye adlandırılmış, burada $\hat{d}_A$, $\hat{d}_B$, $\hat{d}_C$ diyoruz.
+
+<Ornek>
+
+<Soru>
+
+Bir $ABC$ üçgeninde $A$ köşesindeki dış açı $116°$, $B$ köşesindeki dış açı $138°$'dir. $C$ köşesindeki dış açı ve iç açı kaçar derecedir?
+
+</Soru>
+
+<Ipucu>
+
+Önce dış açılar toplamından üçüncü dış açıyı bul. Sonra aynı köşede iç açı ile dış açının bütünler olduğunu kullan.
+
+</Ipucu>
+
+<Cozum>
+
+1. Dış açılar toplamı $360°$'dir: $116°+138°+\hat{d}_C=360°$.
+2. Bilinen iki dış açıyı topla: $116°+138°=254°$.
+3. Üçüncü dış açıyı bul: $\hat{d}_C=360°-254°=106°$.
+4. $C$ köşesinde iç açı ile dış açı bütündür: $C=180°-106°=74°$.
+5. Kontrol et: öteki iki iç açı $A=180°-116°=64°$ ve $B=180°-138°=42°$'dir; $64°+42°+74°=180°$.
+
+<Cevap>$C$ köşesindeki dış açı $106°$, iç açı $74°$'dir.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Dış açılar toplamından bir sonuç daha çıkar. $C$ köşesinde $\hat{d}_C=180°-C$ olduğunu toplamda yerine yaz:
+
+$$\hat{d}_A+\hat{d}_B+(180°-C)=360°$$
+
+İki taraftan $180°$ çıkar:
+
+$$\hat{d}_A+\hat{d}_B-C=180°$$
+
+$C$'yi karşıya at:
+
+$$\hat{d}_A+\hat{d}_B=180°+C$$
+
+Yani iki dış açının toplamı, üçüncü köşedeki iç açının $180°$ fazlasıdır. Bunu da **iki dış bir iç** diye aklında tut. Yukarıdaki örnekte dene: $116°+138°=254°$ ve $180°+74°=254°$.
+
+### Üçgende Açı Kuralları Tablosu
+
+Bölüm 1 ve 2'deki açı kuralları bir arada:
+
+| Kural | Bağıntı | Sözle |
+| --- | --- | --- |
+| İç açılar toplamı | $A+B+C=180°$ | Üç iç açının toplamı $180°$'dir. |
+| İç açı ile dış açı | $\hat{i}+\hat{d}=180°$ | Aynı köşedeki iç açı ile dış açı bütünlerdir. |
+| İki iç bir dış | $\hat{d}_B=A+C$ | Bir dış açı, komşu olmayan iki iç açının toplamıdır. |
+| Dış açılar toplamı | $\hat{d}_A+\hat{d}_B+\hat{d}_C=360°$ | Her köşeden birer dış açı alınır; toplam $360°$'dir. |
+| İki dış bir iç | $\hat{d}_A+\hat{d}_B=180°+C$ | İki dış açının toplamı, üçüncü iç açının $180°$ fazlasıdır. |
+
+Dış açı kuralının soru tipi ve çeldiricileri [Üçgende Açılar ve Kenarlar soru tipleri](/soru-tipleri/ucgenler-tyt) sayfasında.
 
 ## 3. Üçgen Eşitsizliği
 
