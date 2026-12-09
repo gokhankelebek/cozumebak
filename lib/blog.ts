@@ -143,6 +143,8 @@ export const POSTS: BlogPost[] = [
       "belirsiz-integral",
       "logaritma-fonksiyonu",
       "limit-kavrami",
+      "polinom-kavrami-ayt",
+      "polinomlarda-bolme-ayt",
     ],
     status: "published",
   },
