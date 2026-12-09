@@ -18,6 +18,8 @@ biçimindeki fonksiyona **doğrusal fonksiyon** denir. Grafiği bir **doğru**du
 - $a$ → **eğim** (doğrunun ne kadar dik olduğu ve yönü),
 - $b$ → **$y$ kesişimi** (doğrunun $y$ eksenini kestiği nokta: $(0,b)$).
 
+Tek cümleyle: kuralı $ax+b$ biçiminde yazılabilen ($a\neq 0$) fonksiyon **doğrusal fonksiyondur**; $x$ bir birim arttığında değeri $a$ kadar değişir.
+
 <Figur>
 
 <DogruGrafik />
@@ -25,6 +27,25 @@ biçimindeki fonksiyona **doğrusal fonksiyon** denir. Grafiği bir **doğru**du
 <Altyazi>Şekil 1 — $f(x)=2x+1$ doğrusal fonksiyonu. Eğim $a=2$ (pozitif → artan), $y$ kesişimi $b=1$ olduğundan grafik $y$ eksenini $(0,1)$ noktasında keser.</Altyazi>
 
 </Figur>
+
+**Doğrusal mı, değil mi?** Kuralı $ax+b$ kalıbıyla karşılaştır:
+
+| Kural | Doğrusal mı? | Neden? |
+|---|:---:|---|
+| $f(x)=4x-9$ | Evet | $a=4$, $b=-9$ |
+| $f(x)=8-5x$ | Evet | Sırası değişik yazılmış: $a=-5$, $b=8$ |
+| $f(x)=\dfrac{x}{3}+2$ | Evet | $a=\dfrac{1}{3}$, $b=2$ |
+| $f(x)=x^{2}+4$ | Hayır | $x$'in karesi var |
+| $f(x)=\dfrac{6}{x}$ | Hayır | $x$ paydada |
+| $f(x)=7$ | Hayır | $a=0$; sabit fonksiyon (2. bölümde) |
+
+Günlük hayattan üç doğrusal fonksiyon örneği:
+
+- Bisikletle saatte $12$ km yol alıyorsun. $x$ saatte aldığın yol: $f(x)=12x$.
+- Kumbaranda $150$ TL var, her hafta $35$ TL atıyorsun. $x$ hafta sonra kumbaradaki para: $f(x)=35x+150$.
+- $30$ cm boyundaki bir mum yandıkça saatte $4$ cm kısalıyor. Mum bitene kadar, $x$ saat sonraki boyu: $f(x)=-4x+30$.
+
+Üçünde de $x$ bir birim arttığında sonuç aynı miktarda değişiyor: $+12$, $+35$, $-4$. O miktar $a$'dır.
 
 <Ornek>
 
@@ -45,6 +66,39 @@ $f(x)=3x-5$ fonksiyonunda eğim ve $y$ kesişimini belirtiniz, $f(2)$ değerini 
 
 </Ornek>
 
+### Doğru Orantılı Nicelikler
+
+İki nicelik **doğru orantılıysa** oranları sabittir ($x\neq 0$ için): $\dfrac{y}{x}=a$. İki tarafı $x$ ile çarpınca $y=ax$ çıkar, yani
+
+$$f(x)=ax$$
+
+Bu, $b=0$ olan bir doğrusal fonksiyondur. $f(0)=a\cdot 0=0$ olduğundan grafiği $(0,0)$ noktasından, yani orijinden geçer; $a$ ise bir birim $x$'e düşen miktardır. Yukarıdaki bisiklet örneği de böyledir: $f(x)=12x$, yani $b=0$.
+
+<Ornek>
+
+<Soru>
+
+Bir musluktan akan su miktarı, musluğun açık kaldığı süreyle doğru orantılıdır. Musluk $4$ dakikada $28$ litre su akıtıyor. Su miktarını süreye bağlayan fonksiyonu yazınız ve $9$ dakikada kaç litre su aktığını bulunuz.
+
+</Soru>
+
+<Cozum>
+
+1. Doğru orantı olduğundan kural $f(x)=ax$ biçimindedir; $x$ dakikayı, $f(x)$ litreyi gösterir.
+2. Verilen çifti yerine koy: $f(4)=28\Rightarrow 4a=28\Rightarrow a=7$.
+3. Kural: $f(x)=7x$. Buradaki $7$, bir dakikada akan suyun litresidir.
+4. $x=9$ koy: $f(9)=7\cdot 9=63$.
+
+<Cevap>$f(x)=7x$; $9$ dakikada $63$ litre su akar.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Kurala sabit bir başlangıç değeri eklenince ilişki doğrusal kalır ama doğru orantı olmaz. Kumbara örneğinde $f(1)=35+150=185$ ve $f(2)=70+150=220$: hafta sayısı iki katına çıktı, para iki katına çıkmadı.
+
+Bu tipin bir örneğini daha ve konunun öteki soru kalıplarını [doğrusal fonksiyonlar soru tipleri](/soru-tipleri/dogrusal-fonksiyonlar-9) sayfasında bulabilirsin.
+
 ## 2. Eğim ve İşareti
 
 Eğim, $x$ bir birim arttığında $y$'nin ne kadar değiştiğini verir. İki noktadan eğim:
@@ -56,6 +110,14 @@ $$a=\dfrac{y_2-y_1}{x_2-x_1}$$
 - $a>0$ → fonksiyon **artandır** (grafik soldan sağa yükselir).
 - $a<0$ → fonksiyon **azalandır** (grafik soldan sağa alçalır).
 - $a=0$ → $f(x)=b$ **sabit fonksiyon** (yatay doğru; doğrusal sayılmaz).
+
+**Yatay doğrular: $y=3$ ve $y=0$.** $a=0$ olunca kuralda $x$ kalmaz: $f(x)=0\cdot x+3=3$. $x$ yerine ne yazarsan yaz sonuç $3$'tür: $f(-2)=3$, $f(0)=3$, $f(5)=3$. Bu noktaların hepsi aynı yükseklikte olduğundan **$y=3$ doğrusu**, $y$ eksenini $(0,3)$ noktasında kesen ve $x$ eksenine paralel olan yatay doğrudur.
+
+$y=3$ doğrusunun eğimine iki noktasından bak: $(-2,3)$ ve $(5,3)$ için $\dfrac{3-3}{5-(-2)}=\dfrac{0}{7}=0$.
+
+**$y=0$ doğrusu** aynı kalıbın $b=0$ hâlidir: her noktasının yüksekliği $0$'dır, yani **$x$ ekseninin kendisidir**.
+
+İkisi de tanımdaki $a\neq 0$ şartını sağlamadığı için doğrusal fonksiyon değil, sabit fonksiyondur. Eğim ve doğru denklemi 10. sınıfta [Koordinat Düzleminde Doğru: Eğim ve Denklem](/konular/koordinatta-dogru-10) dersinde yeniden karşına çıkar.
 
 Bir grafikten değer okumak da kolaydır: bir $x$ değerinden yukarı çıkıp doğruya değdiğimiz noktanın yüksekliği $f(x)$'tir.
 
