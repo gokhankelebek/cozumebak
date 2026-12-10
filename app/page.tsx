@@ -9,6 +9,14 @@ const KONU = "/konular/turevin-tanimi";
 
 export default function Home() {
   const latestPosts = publishedPosts().slice(0, 3);
+  // Hero totals come from the manifest (same numbers the track pages add up
+  // to), rounded down so "N+" stays true as content grows.
+  const totals = TRACKS.map((t) => trackStats(t.key)).reduce(
+    (sum, s) => ({ topics: sum.topics + s.topics, questions: sum.questions + s.questions }),
+    { topics: 0, questions: 0 },
+  );
+  const topicTotal = globalThis.Math.floor(totals.topics / 10) * 10;
+  const questionTotal = globalThis.Math.floor(totals.questions / 100) * 100;
   return (
     <main>
       <section className="hero container">
@@ -33,8 +41,8 @@ export default function Home() {
           <SearchBox variant="hero" />
         </div>
         <div className="stats reveal-up d5">
-          <div className="stat"><strong>140+</strong><span>konu anlatımı</span></div>
-          <div className="stat"><strong>2.500+</strong><span>çözümlü soru</span></div>
+          <div className="stat"><strong>{topicTotal}+</strong><span>konu anlatımı</span></div>
+          <div className="stat"><strong>{questionTotal.toLocaleString("tr")}+</strong><span>çözümlü soru</span></div>
           <div className="stat"><strong>4</strong><span>sınıf düzeyi</span></div>
           <div className="stat"><strong>TYT + AYT</strong><span>tam kapsam</span></div>
         </div>
