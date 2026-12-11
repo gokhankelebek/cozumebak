@@ -12,7 +12,7 @@ const quiz: TopicQuiz = {
       options: ["$4$", "$5$", "$6$", "$3$", "$7$"],
       correct: 1,
       solution: ["Koşul: $-3$ dâhil, $2$ hariç tam sayılar.", "Elemanlar: $-3,\\ -2,\\ -1,\\ 0,\\ 1$.", "Sayarız: $5$ eleman vardır, yani $s(A)=5$."],
-      answer: "$s(A)=5$ (A seçeneği: $\\{-3,-2,-1,0,1\\}$).",
+      answer: "$s(A)=5$ (B seçeneği). Kümenin elemanları: $A=\\{-3,-2,-1,0,1\\}$.",
     },
     {
       id: "kumelerde-temel-kavramlar-02",
