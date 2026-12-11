@@ -34,10 +34,18 @@ $$x=-\dfrac{b}{2a}$$
 
 Fonksiyonun **en küçük / en büyük değeri**, tepe noktasının $y$ değerine ($f\!\left(-\dfrac{b}{2a}\right)$) eşittir.
 
+Tepe noktasının koordinatları $r$ ve $k$ harfleriyle de yazılır: $T(r,k)$. Burada $r$ tepe noktasının apsisi, $k$ ordinatıdır:
+
+$$r=-\dfrac{b}{2a} \qquad k=f(r)$$
+
+Yani $r$, yukarıdaki $x_{T}$ ile aynı sayıdır; $k$ da örneklerde $y_{T}$ diye yazılan ordinattır. **$r$'yi bulmak** için $-\dfrac{b}{2a}$'yı hesaplarsın. **$k$'yi bulmak** için bulduğun $r$'yi fonksiyonda yerine koyarsın. Simetri ekseni $x=r$ doğrusudur. Aşağıdaki Şekil 1'de çizilen $y=x^{2}-4x+3$ parabolünde $r=2$ ve $k=-1$'dir.
+
 ## 3. Eksen Kesişimleri
 
 - **$y$ ekseni kesişimi:** $x=0$ koyarız, $y=c$ çıkar. Yani parabol $y$ eksenini her zaman $(0,c)$ noktasında keser.
 - **$x$ ekseni kesişimleri:** $y=0$ denkleminin, yani $ax^{2}+bx+c=0$ denkleminin **kökleridir.** Diskriminant $\Delta=b^{2}-4ac$ olmak üzere $\Delta>0$ ise iki, $\Delta=0$ ise bir (tepe $x$ ekseni üzerinde), $\Delta<0$ ise sıfır kesişim vardır.
+
+Parabol $x$ eksenini $x_{1}$ ve $x_{2}$ apsisli noktalarda kesiyorsa kökler toplamı $x_{1}+x_{2}=-\dfrac{b}{a}$, kökler çarpımı $x_{1}\cdot x_{2}=\dfrac{c}{a}$'dır. Bu iki bağıntının anlatımı ve soruları [İkinci Dereceden Denklemler](/konular/ikinci-derece-denklem-ayt) konusunda.
 
 <Figur>
 
@@ -46,6 +54,93 @@ Fonksiyonun **en küçük / en büyük değeri**, tepe noktasının $y$ değerin
 <Altyazi>Şekil 1 — $y=x^{2}-4x+3$ parabolü. $a>0$ olduğundan kollar yukarıdadır. Tepe noktası $T(2,-1)$, simetri ekseni kesik çizgiyle gösterilen $x=2$ doğrusudur. Parabol $x$ eksenini $x=1$ ve $x=3$ köklerinde, $y$ eksenini $(0,3)$ noktasında keser.</Altyazi>
 
 </Figur>
+
+### Grafikten $a$, $b$, $c$'nin İşareti
+
+Grafiği verilen bir parabolde işaretleri şu sırayla oku: önce $a$, sonra $c$, en son $b$. Çünkü $b$'nin işareti, **tepe noktasının yeri ile $a$'nın işaretinden** birlikte çıkar.
+
+| Katsayı | Grafikte neye bakarsın? | İşaret |
+| --- | --- | --- |
+| $a$ | kolların yönü | yukarı ise $a>0$, aşağı ise $a<0$ |
+| $c$ | $y$ eksenini kestiği nokta $(0,c)$ | orijinin üstünde ise $c>0$, altında ise $c<0$, orijinde ise $c=0$ |
+| $b$ | tepe noktası $y$ ekseninin hangi yanında | sağında ise ($r>0$) $b$ ile $a$ **ters** işaretli, solunda ise ($r<0$) **aynı** işaretli, $y$ ekseni üzerinde ise $b=0$ |
+
+Nedeni tek satır: $r=-\dfrac{b}{2a}$ eşitliğini $b$ için çözersen $b=-2ar$ olur. $r>0$ iken $-2ar$ ile $a$ ters işaretlidir; $r<0$ iken aynı işaretlidir.
+
+Şekil 1'de dene. Kollar yukarı: $a>0$. Tepe noktası $y$ ekseninin sağında, öyleyse $b$ ile $a$ ters işaretli: $b<0$. Parabol $y$ eksenini orijinin üstünde kesiyor: $c>0$. Denklem $y=x^{2}-4x+3$ olduğundan üçü de tutuyor.
+
+<Ornek>
+
+<Soru>
+
+Bir $y=ax^{2}+bx+c$ parabolünün kolları aşağı doğrudur, tepe noktası $T(-4,7)$'dir ve parabol $y$ eksenini orijinin altında kesmektedir. Buna göre $a$, $b$ ve $c$'nin işaretlerini bulunuz.
+
+</Soru>
+
+<Ipucu>
+
+Sırayla git: kollar $a$'yı, $y$ eksenini kestiği nokta $c$'yi verir. $b$ için tepe noktasının $y$ ekseninin hangi yanında olduğuna bak.
+
+</Ipucu>
+
+<Cozum>
+
+1. Kollar aşağı: $a<0$.
+2. Parabol $y$ eksenini $(0,c)$ noktasında keser. Bu nokta orijinin altında: $c<0$.
+3. Tepe noktasının apsisi $r=-4<0$, yani tepe $y$ ekseninin solunda. Bu durumda $b$ ile $a$ aynı işaretlidir; $a<0$ olduğundan $b<0$.
+4. Bu tarife uyan bir parabolle dene: $y=-(x+4)^{2}+7=-(x^{2}+8x+16)+7=-x^{2}-8x-9$. Katsayılar $-1$, $-8$, $-9$; üçü de negatif.
+
+<Cevap>$a<0$, $b<0$, $c<0$</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Bu soru tipinin çeldiricileri [parabol soru tipleri](/soru-tipleri/parabol-ayt) sayfasında.
+
+### Tepe Noktası Eksen Üzerindeyse
+
+Soru "tepe noktası şunun üzerinde" diyorsa bu cümle sana $T(r,k)$'nin bir koordinatını verir:
+
+| Tepe noktası nerede? | Hangi koordinat belli? | Denklemde karşılığı |
+| --- | --- | --- |
+| $x$ ekseni üzerinde | $k=0$ | $f(r)=0$, yani $\Delta=0$; parabol $x$ eksenine teğettir |
+| $y$ ekseni üzerinde | $r=0$ | $b=0$; denklem $y=ax^{2}+c$ olur, tepe noktası $T(0,c)$'dir |
+| $x=m$ doğrusu üzerinde | $r=m$ | $-\dfrac{b}{2a}=m$ |
+
+İlk satırdaki $k=0$ ile $\Delta=0$ aynı koşuldur, çünkü $r$'yi fonksiyonda yerine koyunca şu çıkar:
+
+$$k=f\!\left(-\dfrac{b}{2a}\right)=\dfrac{b^{2}}{4a}-\dfrac{b^{2}}{2a}+c=\dfrac{4ac-b^{2}}{4a}=-\dfrac{\Delta}{4a}$$
+
+Öbür iki satır için kısa bir deneme: $y=2x^{2}+bx+7$ parabolünün tepe noktası $x=1$ doğrusu üzerindeyse $-\dfrac{b}{2\cdot 2}=1$, yani $b=-4$ olur. Tepe noktası $y$ ekseni üzerindeyse $b=0$ olur; denklem $y=2x^{2}+7$, tepe noktası $T(0,7)$'dir.
+
+<Ornek>
+
+<Soru>
+
+$y=x^{2}+(p-3)x+25$ parabolünün tepe noktası $x$ ekseni üzerindedir. $p$'nin alabileceği değerleri ve her biri için tepe noktasını bulunuz.
+
+</Soru>
+
+<Ipucu>
+
+Tepe noktası $x$ ekseni üzerindeyse ordinatı sıfırdır: $k=0$. Bu, $\Delta=0$ ile aynı koşuldur.
+
+</Ipucu>
+
+<Cozum>
+
+1. Katsayılar: $a=1,\ b=p-3,\ c=25$.
+2. Diskriminant: $\Delta=(p-3)^{2}-4\cdot 1\cdot 25=(p-3)^{2}-100$.
+3. $\Delta=0$ yaz: $(p-3)^{2}=100$, buradan $p-3=10$ veya $p-3=-10$. Yani $p=13$ veya $p=-7$.
+4. $p=13$ için $b=10$: $y=x^{2}+10x+25=(x+5)^{2}$. $r=-\dfrac{10}{2\cdot 1}=-5$ ve $k=f(-5)=0$, tepe noktası $T(-5,0)$.
+5. $p=-7$ için $b=-10$: $y=x^{2}-10x+25=(x-5)^{2}$. $r=-\dfrac{-10}{2\cdot 1}=5$ ve $k=f(5)=0$, tepe noktası $T(5,0)$.
+
+<Cevap>$p=13$ için $T(-5,0)$, $p=-7$ için $T(5,0)$.</Cevap>
+
+</Cozum>
+
+</Ornek>
 
 ## 4. Örneklerle Pekiştirme
 
