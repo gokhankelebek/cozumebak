@@ -16,16 +16,106 @@ Sözel olarak: $\lvert x\rvert$, $x$ sayısının sayı doğrusunda **sıfıra u
 
 > **Dikkat:** $x<0$ olduğunda $\lvert x\rvert=-x$ ifadesi **pozitif** bir sayıdır; çünkü negatif bir sayının işaretini değiştirmek onu pozitif yapar. "$-x$" görüp "negatif" sanmak en sık yapılan yanılgıdır.
 
-## 2. Temel Özellikler
+### Mutlak Değer Nasıl Bulunur?
 
-| Özellik | Açıklama |
-| --- | --- |
-| $\lvert x\rvert\ge 0$ | Mutlak değer asla negatif olamaz |
-| $\lvert -x\rvert=\lvert x\rvert$ | Zıt işaretli sayıların mutlak değeri eşittir |
-| $\lvert a\cdot b\rvert=\lvert a\rvert\cdot\lvert b\rvert$ | Çarpımın mutlak değeri = mutlak değerlerin çarpımı |
-| $\lvert a-b\rvert=\lvert b-a\rvert$ | İki sayı arasındaki uzaklık simetriktir |
+Bir ifadenin mutlak değerini bulmak, **içinin işaretine karar vermek** demektir. Üç adım yeter:
+
+1. **İçeriye bak.** Çizgilerin arasındaki ifadenin tamamı pozitif mi, sıfır mı, negatif mi? İçeride işlem varsa önce işlemi yap ya da iki sayıyı karşılaştır.
+2. **İçi pozitif ya da sıfırsa** çizgileri kaldır, ifadeyi aynen yaz: $\lvert 21\rvert=21$.
+3. **İçi negatifse** ifadenin tamamını paranteze al, önüne eksi koy: $\lvert -21\rvert=-(-21)=21$.
+
+İçeride tek bir sayı varsa işaret ortadadır. İşaret ilk bakışta görünmüyorsa asıl iş birinci adımdır; aşağıdaki örnek bunu gösteriyor.
+
+<Ornek>
+
+<Soru>
+
+$\lvert \sqrt{110}-11\rvert+\lvert \sqrt{110}-10\rvert$ işleminin sonucu kaçtır?
+
+</Soru>
+
+<Ipucu>
+
+$\sqrt{110}$ sayısının hangi iki tam sayı arasında kaldığını bul; iki mutlak değerin içinin işareti oradan çıkar.
+
+</Ipucu>
+
+<Cozum>
+
+1. İçeriye bak: $10^{2}=100$ ve $11^{2}=121$. $100<110<121$ olduğundan $10<\sqrt{110}<11$.
+
+2. $\sqrt{110}<11$ olduğundan $\sqrt{110}-11<0$. İçi negatif; paranteze al, önüne eksi koy: $\lvert \sqrt{110}-11\rvert=-(\sqrt{110}-11)=11-\sqrt{110}$.
+
+3. $\sqrt{110}>10$ olduğundan $\sqrt{110}-10>0$. İçi pozitif; aynen yaz: $\lvert \sqrt{110}-10\rvert=\sqrt{110}-10$.
+
+4. Topla: $(11-\sqrt{110})+(\sqrt{110}-10)=11-10=1$.
+
+<Cevap>$1$</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+İçeride $x$ varken işaretin verilen aralıktan nasıl bulunduğunu aşağıda, Çözümlü Sorular bölümündeki $2 < x < 5$ sorusunda görürsün. Bu tipin çeldiricileri [mutlak değer soru tipleri](/soru-tipleri/mutlak-deger-tyt) sayfasında yer alıyor.
+
+## 2. Mutlak Değerin Özellikleri (Kuralları)
+
+Aşağıdaki tabloda $x$, $y$, $a$ ve $b$ gerçek sayılardır. Her satırın son sütununda kuralı sayıyla deneyebilirsin.
+
+| Özellik | Açıklama | Sayıyla kontrol |
+| --- | --- | --- |
+| $\lvert x\rvert\ge 0$ | Mutlak değer asla negatif olamaz | $\lvert -19\rvert=19$, $\lvert 0\rvert=0$ |
+| $\lvert -x\rvert=\lvert x\rvert$ | Zıt işaretli sayıların mutlak değeri eşittir | $\lvert -23\rvert=\lvert 23\rvert=23$ |
+| $\lvert a\cdot b\rvert=\lvert a\rvert\cdot\lvert b\rvert$ | Çarpımın mutlak değeri = mutlak değerlerin çarpımı | $\lvert (-6)\cdot 7\rvert=42=\lvert -6\rvert\cdot\lvert 7\rvert$ |
+| $\lvert a-b\rvert=\lvert b-a\rvert$ | İki sayı arasındaki uzaklık simetriktir | $\lvert 4-21\rvert=\lvert -17\rvert=17$ ve $\lvert 21-4\rvert=17$ |
+| $\left\lvert \dfrac{a}{b}\right\rvert=\dfrac{\lvert a\rvert}{\lvert b\rvert}$, $b\ne 0$ | Bölümün mutlak değeri = mutlak değerlerin bölümü; payda sıfır olamaz | $\left\lvert \dfrac{-72}{8}\right\rvert=9=\dfrac{\lvert -72\rvert}{\lvert 8\rvert}$ |
+| $\lvert x\rvert^{2}=x^{2}$ | Kare alınınca mutlak değer çizgileri kalkar | $\lvert -30\rvert^{2}=30^{2}=900$ ve $(-30)^{2}=900$ |
+| $\lvert x^{n}\rvert=\lvert x\rvert^{n}$, $n$ pozitif tam sayı | Kuvvetin mutlak değeri = mutlak değerin kuvveti | $\lvert (-2)^{5}\rvert=\lvert -32\rvert=32$ ve $\lvert -2\rvert^{5}=2^{5}=32$ |
+| $\sqrt{x^{2}}=\lvert x\rvert$ | Her gerçek $x$ için karenin karekökü, sayının kendisi değil mutlak değeridir | $\sqrt{(-15)^{2}}=\sqrt{225}=15=\lvert -15\rvert$ |
+| $\lvert a+b\rvert\le\lvert a\rvert+\lvert b\rvert$ | Toplamın mutlak değeri, mutlak değerlerin toplamından büyük olamaz | $\lvert 25+(-8)\rvert=17\le 33=\lvert 25\rvert+\lvert -8\rvert$ |
+| $\lvert x\rvert=\lvert y\rvert$ ise $x=y$ veya $x=-y$ | Mutlak değerleri eşit iki sayı ya aynıdır ya da birbirinin ters işaretlisidir | $\lvert 40\rvert=\lvert -40\rvert$ ve $40=-(-40)$ |
 
 Ayrıca $\lvert x\rvert=0$ olması için tek koşul $x=0$ olmasıdır.
+
+> **Dikkat:** Çarpma ve bölmede mutlak değer parçalara ayrılır, toplamada ayrılmaz. $\lvert a+b\rvert$ ile $\lvert a\rvert+\lvert b\rvert$ yalnızca $a\cdot b\ge 0$ iken, yani iki sayı aynı işaretliyken ya da en az biri sıfırken eşittir. $a\cdot b<0$ ise $\lvert a+b\rvert$ daha küçüktür.
+
+$\sqrt{x^{2}}=\lvert x\rvert$ kuralının köklü ifadelerdeki yeri [köklü ifadeler](/konular/koklu-ifadeler) sayfasında, "Mutlak Değer Kuralı" başlığında anlatılıyor.
+
+<Ornek>
+
+<Soru>
+
+$a$ ve $b$ sıfırdan farklı gerçek sayılardır. $\lvert a\cdot b\rvert=243$ ve $\left\lvert \dfrac{a}{b}\right\rvert=3$ olduğuna göre $\lvert a\rvert+\lvert b\rvert$ toplamı kaçtır?
+
+</Soru>
+
+<Ipucu>
+
+Çarpım ve bölüm kurallarıyla iki eşitliği $\lvert a\rvert$ ve $\lvert b\rvert$ cinsinden yaz.
+
+</Ipucu>
+
+<Cozum>
+
+1. Çarpım kuralı: $\lvert a\cdot b\rvert=\lvert a\rvert\cdot\lvert b\rvert$ olduğundan $\lvert a\rvert\cdot\lvert b\rvert=243$.
+
+2. Bölüm kuralı ($b\ne 0$): $\left\lvert \dfrac{a}{b}\right\rvert=\dfrac{\lvert a\rvert}{\lvert b\rvert}$ olduğundan $\dfrac{\lvert a\rvert}{\lvert b\rvert}=3$, yani $\lvert a\rvert=3\cdot\lvert b\rvert$.
+
+3. İkinciyi birincide yerine yaz: $3\cdot\lvert b\rvert\cdot\lvert b\rvert=243 \Rightarrow \lvert b\rvert^{2}=81$.
+
+4. $\lvert b\rvert\ge 0$ olduğundan $\lvert b\rvert=9$.
+
+5. $\lvert a\rvert=3\cdot 9=27$.
+
+6. Kontrol: $27\cdot 9=243$ ve $\dfrac{27}{9}=3$; iki eşitlik de sağlanır.
+
+7. Topla: $\lvert a\rvert+\lvert b\rvert=27+9=36$.
+
+<Cevap>$36$</Cevap>
+
+</Cozum>
+
+</Ornek>
 
 ## 3. Mutlak Değerli Denklem
 
@@ -384,6 +474,7 @@ $2 < \lvert x-1\rvert < 5$ eşitsizliğinin çözüm kümesini bulunuz.
 - **Tek kök almak:** $\lvert x\rvert=a$ denkleminde yalnızca $x=a$ yazıp $x=-a$ kökünü unutmak. Mutlak değerli denklemde (sağ taraf pozitifse) **iki kök** vardır: $\pm a$.
 - **Eşitsizlik yapılarını karıştırmak:** $\lvert x\rvert < a$ ("arada", tek aralık $-a<x<a$) ile $\lvert x\rvert > a$ ("dışında", iki ayrı aralık) çözümlerini birbirinin yerine kullanmak.
 - **Çözümsüzlüğü görmemek:** $\lvert x\rvert=$ (negatif sayı) biçimindeki denklemin çözümsüz olduğunu fark etmeyip cebirsel işlem yapmaya çalışmak.
+- **Toplamı parçalamak:** $\lvert a+b\rvert$ yerine $\lvert a\rvert+\lvert b\rvert$ yazmak. $a=35$, $b=-9$ için $\lvert 35+(-9)\rvert=\lvert 26\rvert=26$, oysa $\lvert 35\rvert+\lvert -9\rvert=44$. İkisi yalnızca $a\cdot b\ge 0$ iken eşittir.
 
 ## Sınav İpucu
 
