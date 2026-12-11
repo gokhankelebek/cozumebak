@@ -36,6 +36,8 @@ $A=\{x\,:\,x,\ 10'\text{dan küçük asal sayı}\}$ kümesini liste yöntemiyle 
 
 $A$ kümesinin her elemanı $B$'de de bulunuyorsa $A$, $B$'nin **alt kümesidir** ($A\subseteq B$). Boş küme her kümenin alt kümesidir ($\varnothing\subseteq A$) ve her küme kendisinin alt kümesidir ($A\subseteq A$). $n$ elemanlı bir kümenin alt küme sayısı $2^n$'dir.
 
+Aynı ilişkiyi $B$'den bakarak da söyleyebilirsin: $A\subseteq B$ ise $B$, $A$'yı **kapsar**. 3. bölümdeki kapsama zinciri de bu anlamdadır: zincirde sağdaki küme, solundakini kapsar.
+
 <Ornek>
 
 <Soru>
@@ -59,11 +61,13 @@ $A=\{a,\ b,\ c\}$ kümesinin kaç alt kümesi vardır?
 
 Sayılar, iç içe geçmiş kümeler hâlinde sınıflandırılır:
 
-- **Doğal sayılar** $\mathbb{N}=\{0,\ 1,\ 2,\ 3,\dots\}$
-- **Tam sayılar** $\mathbb{Z}=\{\dots,-2,-1,\ 0,\ 1,\ 2,\dots\}$ — doğal sayılar ve negatifleri.
-- **Rasyonel sayılar** $\mathbb{Q}=\left\{\dfrac{a}{b}\,:\,a,b\in\mathbb{Z},\ b\neq 0\right\}$ — kesir olarak yazılabilen sayılar. Ondalık açılımı **sonlu** ya da **devirli** olanlar rasyoneldir.
-- **İrrasyonel sayılar** — kesir olarak yazılamayan, ondalık açılımı sonsuz ve devirsiz sayılar: $\sqrt{2},\ \pi,\ e$ gibi.
-- **Gerçek (reel) sayılar** $\mathbb{R}$ — rasyonel ve irrasyonel sayıların tümü.
+| Küme ve sembolü | Elemanları | Örnek |
+| --- | --- | --- |
+| **Doğal sayılar** $\mathbb{N}$ | $\mathbb{N}=\{0,\ 1,\ 2,\ 3,\dots\}$ | $76$ |
+| **Tam sayılar** $\mathbb{Z}$ | $\mathbb{Z}=\{\dots,-2,-1,\ 0,\ 1,\ 2,\dots\}$ — doğal sayılar ve negatifleri. | $-45$ |
+| **Rasyonel sayılar** $\mathbb{Q}$ | $\mathbb{Q}=\left\{\dfrac{a}{b}\,:\,a,b\in\mathbb{Z},\ b\neq 0\right\}$ — kesir olarak yazılabilen sayılar. Ondalık açılımı **sonlu** ya da **devirli** olanlar rasyoneldir. | $\dfrac{5}{8}$ |
+| **İrrasyonel sayılar** | Kesir olarak yazılamayan, ondalık açılımı sonsuz ve devirsiz sayılar. | $\sqrt{2},\ \pi,\ e$ |
+| **Gerçek (reel) sayılar** $\mathbb{R}$ | Rasyonel ve irrasyonel sayıların tümü. | $-0{,}8$ ve $\sqrt{11}$ |
 
 Bu kümeler arasında şu **kapsama** zinciri vardır:
 
@@ -78,6 +82,17 @@ $$\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}$$
 <Altyazi>Şekil 1 — Sayı kümeleri iç içedir: $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}$. En içte doğal sayılar, sonra sırayla tam ve rasyonel sayılar gelir. İrrasyonel sayılar ($\sqrt{2},\ \pi,\ e$) ise $\mathbb{R}$'nin içinde ama $\mathbb{Q}$'nun **dışında** kalan bölgedir.</Altyazi>
 
 </Figur>
+
+### Hangi Harf Hangi Küme?
+
+Aynı bilgiyi bu kez harften başlayarak oku:
+
+- $\mathbb{N}$, **doğal sayılar** kümesidir: $0,\ 1,\ 2,\ 3,\dots$
+- $\mathbb{Z}$, **tam sayılar** kümesidir: doğal sayılar ve negatifleri.
+- $\mathbb{Q}$, **rasyonel sayılar** kümesidir: payı ve paydası tam sayı olan, paydası $0$ olmayan bir kesir olarak yazılabilen sayılar.
+- $\mathbb{R}$, **gerçek sayılar** kümesidir: rasyonel ve irrasyonel sayıların tümü.
+
+İrrasyonel sayılara, yani rasyonel olmayan gerçek sayılara, bu derste ayrı bir harf vermiyoruz; onları adıyla anıyoruz.
 
 <Ornek>
 
@@ -107,6 +122,37 @@ $-3,\quad \dfrac{2}{5},\quad \sqrt{9},\quad \sqrt{5},\quad 0{,}25,\quad \pi$ say
 </Cozum>
 
 </Ornek>
+
+Yukarıdaki örneğin çözümünde, ilk adımda $-3$ için üç küme birden yazdık: $\mathbb{Z}$, $\mathbb{Q}$ ve $\mathbb{R}$. Bir sayının **en dar kümesi**, $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}$ zincirinde o sayıyı içeren en soldaki kümedir. $-3$ için bu küme $\mathbb{Z}$'dir.
+
+<Ornek>
+
+<Soru>
+
+$\dfrac{106}{2},\quad -\sqrt{169},\quad 0{,}45,\quad \sqrt{46}$ sayılarının her biri için $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ kümelerinden en dar olanını yazınız.
+
+</Soru>
+
+<Ipucu>
+
+Önce sayıyı en sade hâline getir. Sonra zinciri soldan sağa dene: $\mathbb{N}$'de mi? Değilse $\mathbb{Z}$'de mi? Değilse $\mathbb{Q}$'da mı? İlk "evet" dediğin küme en dar kümedir. Üçüne de "hayır" diyorsan sayı bu üç kümenin hiçbirinde değildir; o zaman en dar küme $\mathbb{R}$'dir.
+
+</Ipucu>
+
+<Cozum>
+
+1. $\dfrac{106}{2}=53$. $53$ bir doğal sayıdır: en dar küme $\mathbb{N}$.
+2. $13^2=169$ olduğundan $-\sqrt{169}=-13$. Negatif olduğu için doğal sayı değildir, tam sayıdır: en dar küme $\mathbb{Z}$.
+3. $0{,}45=\dfrac{45}{100}=\dfrac{9}{20}$. Tam sayı değildir ama kesir olarak yazılır: en dar küme $\mathbb{Q}$.
+4. $6^2=36$ ve $7^2=49$; $36<46<49$ olduğundan $46$ tam kare değildir. Tam kare olmayan bir doğal sayının karekökü irrasyoneldir; $\sqrt{46}$ de **irrasyoneldir**. Rasyonel olmadığı için $\mathbb{N}$, $\mathbb{Z}$ ve $\mathbb{Q}$'nun hiçbirinde yoktur: en dar küme $\mathbb{R}$.
+
+<Cevap>$\dfrac{106}{2}\to\mathbb{N}$, $\;-\sqrt{169}\to\mathbb{Z}$, $\;0{,}45\to\mathbb{Q}$, $\;\sqrt{46}\to\mathbb{R}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Sayıları kümelere yerleştirme ve kapsama sorularının öteki kalıplarını [kümeler ve sayı kümeleri soru tipleri](/soru-tipleri/kumelerde-temel-kavramlar) sayfasında bulabilirsin.
 
 ## Çözümlü Örnekler
 
