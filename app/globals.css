@@ -396,8 +396,14 @@ table.rules tbody tr:nth-child(even),.konu table tbody tr:nth-child(even){backgr
   .foot-grid{grid-template-columns:1fr}
   .featured-inner{padding:26px 20px}
   .featured-card{padding:24px 16px}
-  /* wide content tables scroll horizontally instead of clipping */
-  .konu table,.post table,table.rules{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;max-width:100%}
+  /* content tables wrap their text to fit the phone; a table that still
+     cannot fit (long formulas) scrolls horizontally instead of clipping */
+  .konu table,.post table,table.rules{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  table.rules thead th,.konu table thead th,table.rules td,.konu table td{padding:11px 12px}
+  table.rules td:first-child,.konu table td:first-child{white-space:normal}
+  /* text wraps, but a formula is never split across lines */
+  .konu table .katex,.post table .katex,table.rules .katex{white-space:nowrap}
+  .konu table td,.post table td,table.rules td{font-size:.94rem}
   /* keep footer links stacked (block), with roomier tap targets */
   .foot-col a{display:block;padding:9px 0}
   .foot-col{margin-bottom:8px}
