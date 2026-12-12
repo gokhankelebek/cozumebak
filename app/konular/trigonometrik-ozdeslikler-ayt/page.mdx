@@ -4,7 +4,34 @@ export const metadata = topicMetadata("trigonometrik-ozdeslikler-ayt");
 
 <Konu slug="trigonometrik-ozdeslikler-ayt" />
 
-<p className="lead">Trigonometrik özdeşlikler, açılar arasındaki ilişkileri kullanarak **değer hesaplama** ve **ifade sadeleştirme** yapmamızı sağlar. Pisagor özdeşliği, toplam–fark ve iki kat açı formülleri AYT'de sık çıkar; bu üç grup, çoğu sorunun çözüm anahtarıdır. Aşağıda her formülü önce kuruyor, sonra örneklerle pekiştiriyoruz.</p>
+<p className="lead">Trigonometrik özdeşlikler, açılar arasındaki ilişkileri kullanarak **değer hesaplama** ve **ifade sadeleştirme** yapmamızı sağlar. Bu sayfada üç grup var: Pisagor özdeşliği, toplam–fark formülleri ve iki kat açı formülleri. Tablonun ardından her formülü önce kuruyor, sonra örneklerle pekiştiriyoruz.</p>
+
+## Trigonometrik Özdeşlikler Tablosu
+
+Önce hepsi bir arada. Her satırın nereden geldiği ve örnekleri, tablonun gösterdiği bölümde.
+
+| Özdeşlik | Ne zaman? |
+| --- | --- |
+| **Temel** | 1. bölüm |
+| $\sin^2 x+\cos^2 x=1$ | $\sin x$ verilmiş, $\cos x$ isteniyor (ya da tersi) |
+| $\tan x=\dfrac{\sin x}{\cos x}$ | Tanjantı sinüs ve kosinüsle yazarken |
+| $\cot x=\dfrac{\cos x}{\sin x}$ | Kotanjantı sinüs ve kosinüsle yazarken |
+| $1+\tan^2 x=\dfrac{1}{\cos^2 x}$ | $\tan x$ ile $\cos x$ arasında geçerken |
+| $1+\cot^2 x=\dfrac{1}{\sin^2 x}$ | $\cot x$ ile $\sin x$ arasında geçerken |
+| **Toplam–fark** | 2. bölüm |
+| $\sin(a\pm b)$ ${}=\sin a\cos b\pm\cos a\sin b$ | Açı, bilinen iki açının toplamı ya da farkı |
+| $\cos(a\pm b)$ ${}=\cos a\cos b\mp\sin a\sin b$ | Aynı durum; açılım hazır verilmişse tek açıya topla |
+| $\tan(a\pm b)$ ${}=\dfrac{\tan a\pm\tan b}{1\mp\tan a\tan b}$ | $\tan a$ ve $\tan b$ verilmiş |
+| **İki kat açı** | 3. bölüm |
+| $\sin 2x=2\sin x\cos x$ | $\sin x\cos x$ çarpımını görünce |
+| $\cos 2x=\cos^2 x-\sin^2 x$ | $\sin x$ de $\cos x$ de belli |
+| $\cos 2x=2\cos^2 x-1$ | Yalnız $\cos x$ belli; $1+\cos 2x$ görünce |
+| $\cos 2x=1-2\sin^2 x$ | Yalnız $\sin x$ belli; $1-\cos 2x$ görünce |
+| $\tan 2x=\dfrac{2\tan x}{1-\tan^2 x}$ | $\tan x$ verilmiş, $\tan 2x$ isteniyor |
+
+Tanjant ve kotanjant içeren satırlar, bu değerlerin tanımlı olduğu ve paydaların sıfır olmadığı açılar için geçerlidir.
+
+Yarım açı ve dönüşüm formülleri bu tabloda yok; onlar [Yarım Açı ve Dönüşüm Formülleri](/konular/yarim-aci-donusum-12) dersinde. Trigonometrik özdeşliklerin soru kalıpları ve çeldiricileri [trigonometrik özdeşlikler soru tipleri](/soru-tipleri/trigonometrik-ozdeslikler-ayt) sayfasında.
 
 ## 1. Temel (Pisagor) Özdeşlikleri
 
@@ -12,12 +39,15 @@ Birim çember üzerinde bir noktanın koordinatları $(\cos x,\ \sin x)$ olduğu
 
 $$\sin^2 x+\cos^2 x=1$$
 
+Yani **$\sin^2 x+\cos^2 x$ kaçtır?** sorusunun cevabı, $x$ hangi açı olursa olsun **$1$**'dir. Nedeni şu: $(\cos x,\ \sin x)$ noktası birim çemberin üzerindedir, yani merkeze uzaklığı $1$'dir. Bu uzaklığın karesi $\cos^2 x+\sin^2 x$ olduğundan toplam $1^2=1$ eder.
+
 Bu özdeşliği $\cos^2 x$ ya da $\sin^2 x$ ile bölerek diğer iki temel bağıntıyı elde ederiz:
 
 | Özdeşlik | Formül |
 | --- | --- |
 | Pisagor | $\sin^2 x+\cos^2 x=1$ |
 | Tanjant tanımı | $\tan x=\dfrac{\sin x}{\cos x}$ |
+| Kotanjant tanımı | $\cot x=\dfrac{\cos x}{\sin x}$ |
 | Sekant bağıntısı | $1+\tan^2 x=\dfrac{1}{\cos^2 x}$ |
 | Kosekant bağıntısı | $1+\cot^2 x=\dfrac{1}{\sin^2 x}$ |
 
@@ -364,6 +394,7 @@ Kareyi aç, sonra Pisagor ve iki kat açı özdeşliklerini kullan.
 - **$\cos(a+b)$ işaretini şaşırmak:** Doğrusu $\cos(a+b)=\cos a\cos b-\sin a\sin b$ (ortada **eksi**). Toplamda eksi, farkta artı gelir. Sinüste ise tam tersi: $\sin(a+b)$ açılımında artı, $\sin(a-b)$ açılımında eksi gelir.
 - **$(\sin x+\cos x)^2=\sin^2 x+\cos^2 x$ sanmak:** Orta terim olan $2\sin x\cos x$ unutulmamalı. Doğru açılım $1+\sin 2x$ verir.
 - **$\cos 2x$ yazımını yanlış seçmek:** Elinde yalnız $\sin x$ varsa $1-2\sin^2 x$, yalnız $\cos x$ varsa $2\cos^2 x-1$ biçimini kullan; karıştırmak işlem hatasına yol açar.
+- **$\sin^2 x$ ile $\sin 2x$'i karıştırmak:** $\sin^2 x=(\sin x)^2$ bir karedir, $\sin 2x$ ise iki kat açının sinüsüdür. $\sin^2 x+\cos^2 x$ her açıda $1$ eder; $\sin 2x+\cos 2x$ ise açıya göre değişir. Örneğin $x=90^{\circ}$ için $\sin 180^{\circ}+\cos 180^{\circ}=0+(-1)=-1$ olur.
 
 ## Sınav İpucu
 
