@@ -12,7 +12,14 @@ export const metadata = topicMetadata("yonlu-acilar");
 
 Bir açıyı, bir **başlangıç kenarından** döndürülen bir **bitiş (terminal) kenarı** olarak düşünürüz. Dönme **saat yönünün tersineyse açı pozitif**, saat yönündeyse **negatiftir**.
 
+Bir açının iki kenarından birini başlangıç kenarı, öbürünü bitiş kenarı diye belirlediğinde elde ettiğin açı **yönlü açıdır**. Açıyı "yönlü" yapan da budur: başlangıç kenarından bitiş kenarına hangi yönde dönüldüğü bellidir. Bu iki kenara **başlangıç kolu** ve **bitiş kolu** da denir.
+
 Bir açı **standart konumda** çizilir: köşesi orijinde, başlangıç kenarı pozitif $x$ ekseni üzerindedir. Açı $360°$'den büyük de olabilir; bu, terminal kenarının tam turlar atması demektir.
+
+### Pozitif Yön ve Negatif Yön
+
+- **Pozitif yön:** Saatin dönme yönünün tersidir. Bu yönde dönülerek oluşan açı **pozitif yönlü açıdır**; ölçüsü pozitif yazılır.
+- **Negatif yön:** Saatin dönme yönüdür. Bu yönde dönülerek oluşan açı **negatif yönlü açıdır**; ölçüsünün başına eksi işareti gelir.
 
 <Ornek>
 
@@ -33,6 +40,38 @@ $+120°$ ve $-90°$ açılarının terminal kenarları hangi bölgededir veya ha
 
 </Ornek>
 
+Bir pozitif yönlü açı ile bir negatif yönlü açı aynı bitiş kenarında durabilir:
+
+<Ornek>
+
+<Soru>
+
+Standart konumda $+245^{\circ}$ ve $-115^{\circ}$ açıları çiziliyor. Bu iki açının bitiş kenarları aynı mıdır?
+
+</Soru>
+
+<Ipucu>
+
+Pozitif yönde $245^{\circ}$ dönen kenarın tam turu tamamlamasına kaç derece kaldığını bul.
+
+</Ipucu>
+
+<Cozum>
+
+1. İki açı da standart konumdadır: ikisinin de başlangıç kenarı pozitif $x$ eksenidir.
+2. $+245^{\circ}$: **pozitif yönde** (saat yönünün tersine) $245^{\circ}$ dönülür. $245^{\circ}$, $180^{\circ}$ ile $270^{\circ}$ arasında olduğundan bitiş kenarı III. bölgededir.
+3. Tam tur $360^{\circ}$'dir. Bu kenarın turu tamamlamasına $360^{\circ}-245^{\circ}=115^{\circ}$ kalmıştır.
+4. $-115^{\circ}$: **negatif yönde** (saat yönünde) $115^{\circ}$ dönülür. Bu, 3. adımda kalan $115^{\circ}$'lik açıklığı öbür yönden geçmektir; kenar aynı yerde durur.
+5. Kontrol: $245^{\circ}-360^{\circ}=-115^{\circ}$. İki ölçü arasında tam bir tur fark vardır.
+
+<Cevap>Evet. $+245^{\circ}$ ve $-115^{\circ}$ açılarının bitiş kenarları aynıdır; ikisi de III. bölgededir.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Aralarında tam tur farkı olan açıları 4. bölümde **esas ölçü** ile yeniden göreceksin.
+
 ## 2. Radyan ve Birim Çember
 
 Açının ikinci birimi **radyandır**. Bir çemberde, **yarıçap uzunluğunda bir yayı gören merkez açı** $1$ radyandır.
@@ -50,6 +89,8 @@ Tam çemberin çevresi $2\pi r$ olduğundan, bir tam tur $2\pi$ radyandır. Yani
 $$360°=2\pi\ \text{rad} \quad\Longrightarrow\quad 180°=\pi\ \text{rad}$$
 
 **Birim çember**, merkezi orijinde ve yarıçapı $1$ olan çemberdir. Standart konumdaki bir açının terminal kenarı, birim çemberi $P$ noktasında keser; bu nokta ileride sinüs ve kosinüsü tanımlayacaktır.
+
+Birim çemberde yön aynı kalır: $(1,0)$ noktasından başlayıp saat yönünün tersine ilerlersen **pozitif yönde**, saat yönünde ilerlersen **negatif yönde** dönmüş olursun. Şekil 2'deki I, II, III ve IV. bölgeler de pozitif yönde sıralanır.
 
 <Figur>
 
