@@ -59,6 +59,16 @@ $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}$ orantısını kur; $\sin 30°=\dfrac12$, $
 
 $$a^2=b^2+c^2-2bc\cos A$$
 
+Bu teoreme kısaca **cos teoremi** de denir; ikisi aynı teoremdir. Hangi kenarı arıyorsan formülü o kenar için yazarsın:
+
+| Aranan kenar | Formül | Bilmen gereken |
+| --- | --- | --- |
+| $a$ | $a^2=b^2+c^2-2bc\cos A$ | $b$, $c$, $\widehat{A}$ |
+| $b$ | $b^2=a^2+c^2-2ac\cos B$ | $a$, $c$, $\widehat{B}$ |
+| $c$ | $c^2=a^2+b^2-2ab\cos C$ | $a$, $b$, $\widehat{C}$ |
+
+Üç satırda da kalıp aynı: solda aradığın kenarın karesi, sağda **diğer iki kenar** ve o iki kenarın **aralarındaki açı** var. Bu açı, aradığın kenarın karşısındaki açıdır.
+
 **Ne zaman?** İki kenar + aralarındaki açı verildiğinde (üçüncü kenarı bulmak için) ya da üç kenar verildiğinde (bir açıyı bulmak için). $A=90°$ ise $\cos 90°=0$ olur ve teorem **Pisagor'a** indirgenir.
 
 <Figur>
@@ -84,6 +94,41 @@ Bir üçgende $b=4$, $c=3$ ve aralarındaki açı $\widehat{A}=60°$ ise $a$ ken
 3. $a=\sqrt{13}$.
 
 <Cevap>$a=\sqrt{13}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+**Açıyı veren biçim.** Üç kenarı biliyorsan aynı teorem sana bir açıyı verir. Bunun için $a^2=b^2+c^2-2bc\cos A$ eşitliğinde $\cos A$'yı yalnız bırak. Önce $2bc\cos A$ terimini sola, $a^2$'yi sağa geçir: $2bc\cos A=b^2+c^2-a^2$. Sonra iki tarafı $2bc$'ye böl:
+
+$$\cos A=\dfrac{b^2+c^2-a^2}{2bc}$$
+
+Kesrin payında **karesi çıkarılan** kenar, aradığın açının karşısındaki kenardır; paydada o açının iki yanındaki kenarlar çarpılır. Aynı iki adım tablonun diğer satırlarında $\cos B=\dfrac{a^2+c^2-b^2}{2ac}$ ve $\cos C=\dfrac{a^2+b^2-c^2}{2ab}$ sonucunu verir.
+
+Bu biçim açının türünü de gösterir. Payda pozitif olduğu için $\cos A$'nın işaretini pay belirler: $b^2+c^2 > a^2$ ise $\cos A$ pozitiftir ve açı dardır; $b^2+c^2=a^2$ ise $\cos A=0$ olur ve açı diktir (bu eşitlik, Pisagor bağıntısının kendisidir); $b^2+c^2 < a^2$ ise $\cos A$ negatiftir ve açı geniştir.
+
+<Ornek>
+
+<Soru>
+
+Kenarları $a=13$, $b=15$, $c=8$ olan üçgende $\widehat{A}$ açısı kaç derecedir?
+
+</Soru>
+
+<Ipucu>
+
+Üç kenar verilmiş, açı soruluyor: açıyı veren biçimi doğrudan kullan. Kesrin payında karesi çıkarılacak kenar, $\widehat{A}$'nın karşısındaki $a=13$'tür.
+
+</Ipucu>
+
+<Cozum>
+
+1. Formülü yaz: $\cos A=\dfrac{b^2+c^2-a^2}{2bc}$.
+2. Yerine koy: $\cos A=\dfrac{15^2+8^2-13^2}{2\cdot 15\cdot 8}=\dfrac{225+64-169}{240}$.
+3. Payı hesapla: $225+64=289$ ve $289-169=120$. O hâlde $\cos A=\dfrac{120}{240}=\dfrac12$.
+4. Bir üçgende kosinüsü $\dfrac12$ olan açı $60^{\circ}$'dir.
+
+<Cevap>$\widehat{A}=60^{\circ}$.</Cevap>
 
 </Cozum>
 
