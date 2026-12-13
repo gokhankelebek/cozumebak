@@ -419,7 +419,7 @@ export const TOPICS: Topic[] = [
 
   // ── AYT · Analitik Geometri ──
   { slug: "dogru-analitik-ayt", title: "Doğrunun Analitik İncelenmesi", track: "ayt", unit: "analitik-ayt", summary: "Eğim, doğru denklemi, paralel-dik doğrular ve bir noktanın doğruya uzaklığı.", minutes: 10, difficulty: "Zor", questionCount: 19, status: "published", keywords: ["doğru denklemi", "eğim", "paralel dik", "nokta doğru uzaklığı"] },
-  { slug: "cember-analitik-ayt", title: "Çemberin Analitik İncelenmesi", track: "ayt", unit: "analitik-ayt", summary: "Çemberin standart ve genel denklemi, merkez-yarıçap ve doğru-çember ilişkisi.", minutes: 9, difficulty: "Zor", questionCount: 18, status: "published", keywords: ["çember denklemi", "merkez yarıçap", "analitik çember"] },
+  { slug: "cember-analitik-ayt", title: "Çemberin Analitik İncelenmesi", track: "ayt", unit: "analitik-ayt", seoTitle: "Çember Denklemi: Standart ve Genel Denklem (AYT)", seoDescription: "Çember denklemi nasıl yazılır? Standart ve genel denklem, merkez ve yarıçapı okuma, noktanın çembere göre konumu. AYT için 18 çözümlü soru.", summary: "Çemberin standart ve genel denklemi, merkez-yarıçap ve doğru-çember ilişkisi.", minutes: 9, difficulty: "Zor", questionCount: 18, status: "published", keywords: ["çember denklemi", "merkez yarıçap", "analitik çember"] },
 ];
 
 // ── Derivation helpers (pure, no IO) ─────────────────────────────────────────
