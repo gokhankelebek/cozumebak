@@ -24,3 +24,4 @@ next-env.d.ts
 /team/data/*.csv
 /team/data/*.zip
 /team/work/
+/team/data/meb/
