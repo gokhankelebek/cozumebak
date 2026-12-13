@@ -71,6 +71,8 @@ Yani $f$ bir girdiyi bir çıktıya götürürse, $f^{-1}$ o çıktıyı tekrar 
 
 $$\big(f\circ f^{-1}\big)(x)=x \quad\text{ve}\quad \big(f^{-1}\circ f\big)(x)=x$$
 
+$f^{-1}$ simgesi "$f$'nin tersi" diye okunur; "$f$ üzeri eksi bir" dendiğini de duyarsın. "Üzeri" dense de buradaki $-1$ bir kuvvet değildir; yalnızca **ters fonksiyonu** gösteren bir işarettir.
+
 > **Uyarı:** $f^{-1}$ ifadesi **ters fonksiyon** demektir; $\dfrac{1}{f}$ (çarpmaya göre tersi) değildir. Örneğin $f(x)=x+3$ için $f^{-1}(x)=x-3$'tür, $\dfrac{1}{x+3}$ değil.
 
 ### Doğrusal Fonksiyonun Tersi
@@ -144,6 +146,70 @@ $f^{-1}(5)$ demek, "$f$ hangi değerde $5$ verir?" demektir. Yani $f(a)=5$ denkl
 $$\big(f\circ g\big)^{-1}=g^{-1}\circ f^{-1}$$
 
 Bunu sezgisel olarak şöyle düşün: $f\circ g$ önce $g$ sonra $f$ uygular. Bu işlemi geri almak için **son yapılanı önce** geri almalıyız — yani önce $f^{-1}$, sonra $g^{-1}$. Bu da $g^{-1}\circ f^{-1}$ demektir.
+
+Şimdi kuralı kullan. Aşağıdaki örnekte aynı soruyu iki yoldan çözüp sonuçları karşılaştırıyoruz.
+
+<Ornek>
+
+<Soru>
+
+$\mathbb{R}$'den $\mathbb{R}$'ye tanımlı, bire bir ve örten $f(x)=5x+4$ ve $g(x)=x-9$ fonksiyonları veriliyor. $\big(f\circ g\big)^{-1}(x)$ ifadesini önce kuralla, sonra bileşkeyi kurup tersini alarak bulunuz.
+
+</Soru>
+
+<Cozum>
+
+1. **Kuralla:** önce iki tersi ayrı ayrı bul. $y=5x+4 \Rightarrow x=\dfrac{y-4}{5}$, yani $f^{-1}(x)=\dfrac{x-4}{5}$. $y=x-9 \Rightarrow x=y+9$, yani $g^{-1}(x)=x+9$.
+
+2. Sırayı ters çevir; önce $f^{-1}$, sonra $g^{-1}$ uygula: $\big(g^{-1}\circ f^{-1}\big)(x)=g^{-1}\!\left(\dfrac{x-4}{5}\right)=\dfrac{x-4}{5}+9=\dfrac{x-4+45}{5}=\dfrac{x+41}{5}$.
+
+3. **Doğrudan:** önce bileşkeyi kur. $(f\circ g)(x)=f(x-9)=5(x-9)+4=5x-41$.
+
+4. Bu fonksiyonun tersini al: $y=5x-41 \Rightarrow x=\dfrac{y+41}{5}$. Değişkenleri yer değiştir: $\big(f\circ g\big)^{-1}(x)=\dfrac{x+41}{5}$.
+
+5. **Karşılaştır:** iki yol da $\dfrac{x+41}{5}$ verdi. Bir sayıyla da dene: $(f\circ g)(10)=5\cdot 10-41=9$ ve $\dfrac{9+41}{5}=10$. Ters fonksiyon $9$'u $10$'a geri getirdi.
+
+<Cevap>$\big(f\circ g\big)^{-1}(x)=\dfrac{x+41}{5}$</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Bu örnekte sırayı çevirmeseydin $\big(f^{-1}\circ g^{-1}\big)(x)=f^{-1}(x+9)=\dfrac{x+9-4}{5}=\dfrac{x+5}{5}$ bulurdun. Bu ifade, doğrudan yolun verdiği $\dfrac{x+41}{5}$ ile aynı değildir.
+
+Yalnızca bir değer isteniyorsa ters fonksiyonun formülünü yazmana gerek yok; bileşkeyi kurmak uzun sürecekse (aşağıdaki örnekte küp var) adım adım geri almak yeter. Kuralın verdiği sırayla ilerle: önce $f$'yi, sonra $g$'yi geri al ve her adımda bir denklem çöz. Formülün kendisi istenirse ilk örnekteki gibi bileşkeyi kurup tersini al.
+
+<Ornek>
+
+<Soru>
+
+$\mathbb{R}$'den $\mathbb{R}$'ye tanımlı, bire bir ve örten $f(x)=x^{3}+6$ ve $g(x)=3x-10$ fonksiyonları için $\big(f\circ g\big)^{-1}(14)$ değerini bulunuz.
+
+</Soru>
+
+<Ipucu>
+
+$\big(f\circ g\big)^{-1}(14)=g^{-1}\big(f^{-1}(14)\big)$ yaz. İçteki $f^{-1}(14)$ için $f(b)=14$ denklemini çöz, bulduğun $b$ ile $g(a)=b$ denklemine geç.
+
+</Ipucu>
+
+<Cozum>
+
+1. Kuralı yaz: $\big(f\circ g\big)^{-1}(14)=g^{-1}\big(f^{-1}(14)\big)$.
+
+2. Önce $f$'yi geri al: $f^{-1}(14)=b \iff f(b)=14$. $b^{3}+6=14 \Rightarrow b^{3}=8 \Rightarrow b=2$ ($2^{3}=8$; $f$ bire bir olduğundan başka çözüm yok).
+
+3. Sonra $g$'yi geri al: $g^{-1}(2)=a \iff g(a)=2$. $3a-10=2 \Rightarrow 3a=12 \Rightarrow a=4$.
+
+4. Kontrol: $g(4)=3\cdot 4-10=2$ ve $f(2)=2^{3}+6=14$; yani $(f\circ g)(4)=14$.
+
+<Cevap>$\big(f\circ g\big)^{-1}(14)=4$</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Bu kuralın sınavdaki sıra tuzağını [Bileşke ve Ters Fonksiyon soru tipleri](/soru-tipleri/bileske-ters-fonksiyon-ayt) sayfasında bulursun.
 
 ## Çözümlü Sorular
 

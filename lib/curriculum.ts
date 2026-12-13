@@ -387,7 +387,7 @@ export const TOPICS: Topic[] = [
 
   // ── AYT · Fonksiyonlar ──
   { slug: "fonksiyon-cesitleri-ayt", title: "Fonksiyon ve Çeşitleri", track: "ayt", unit: "fonksiyonlar-ayt", summary: "Fonksiyon tanımı, bire bir-örten, çift-tek fonksiyon, artan-azalan ve tanım-görüntü kümesi.", minutes: 10, difficulty: "Orta", questionCount: 20, status: "published", keywords: ["fonksiyon", "bire bir", "örten", "çift fonksiyon", "tek fonksiyon"] },
-  { slug: "bileske-ters-fonksiyon-ayt", title: "Bileşke ve Ters Fonksiyon", track: "ayt", unit: "fonksiyonlar-ayt", summary: "Bileşke fonksiyon (fog), ters fonksiyon ve bunların özellikleri.", minutes: 9, difficulty: "Orta", questionCount: 19, status: "published", keywords: ["bileşke fonksiyon", "ters fonksiyon", "fog"] },
+  { slug: "bileske-ters-fonksiyon-ayt", title: "Bileşke ve Ters Fonksiyon", track: "ayt", unit: "fonksiyonlar-ayt", seoTitle: "Bileşke Fonksiyonun Tersi ve Ters Fonksiyon (AYT)", seoDescription: "Bileşke fonksiyonun tersi nasıl alınır? Sıranın ters döndüğü kural, iki yoldan çözülen örnek, f üzeri eksi 1 ne demek. AYT için 21 çözümlü soru.", summary: "Bileşke fonksiyon (fog), ters fonksiyon ve bunların özellikleri.", minutes: 9, difficulty: "Orta", questionCount: 21, status: "published", keywords: ["bileşke fonksiyon", "ters fonksiyon", "fog"] },
   { slug: "ozel-fonksiyonlar-ayt", title: "Parçalı, Mutlak Değer ve İşaret Fonksiyonu", track: "ayt", unit: "fonksiyonlar-ayt", summary: "Parçalı fonksiyon, mutlak değer fonksiyonu, işaret fonksiyonu ve grafik dönüşümleri.", minutes: 9, difficulty: "Zor", questionCount: 20, status: "published", keywords: ["parçalı fonksiyon", "mutlak değer fonksiyonu", "grafik dönüşümü"] },
 
   // ── AYT · Polinomlar ──
