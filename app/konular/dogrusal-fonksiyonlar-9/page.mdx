@@ -161,6 +161,8 @@ Grafiğin eksenleri kestiği noktalar fonksiyonu hızlı çizmeye yarar:
 - **$y$ eksenini** kestiği nokta: $x=0$ koy → $(0,b)$.
 - **$x$ eksenini** kestiği nokta (kök): $a\neq 0$ iken $f(x)=0$ çöz → $\left(-\dfrac{b}{a},\ 0\right)$.
 
+$f(x)=0$ eşitliğini sağlayan bu $x$ değerine **fonksiyonun sıfırı** da denir.
+
 <Ornek>
 
 <Soru>
@@ -199,6 +201,199 @@ Eğimi $-2$ olan ve $(1,\ 3)$ noktasından geçen doğrusal fonksiyonu bulunuz.
 3. Fonksiyon: $f(x)=-2x+5$.
 
 <Cevap>$f(x)=-2x+5$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## 5. Doğrusal Referans Fonksiyon: $f(x)=x$
+
+Gerçek sayılarda $f(x)=x$ kuralıyla tanımlı fonksiyona **doğrusal referans fonksiyon** denir. Her sayıyı kendisiyle eşler: $f(-3)=-3$, $f(0)=0$, $f(4)=4$. Grafiği $(0,0)$ ve $(4,4)$ noktalarından geçen doğrudur; eğimi $1$'dir.
+
+Ne işe yarar? Öteki doğrusal fonksiyonların grafiğini çizerken ve özelliklerini belirlerken bu fonksiyondan yola çıkabilirsin (6. ve 7. bölüm). Önce kendi özelliklerine bak.
+
+### Tanım Kümesi ve Görüntü Kümesi
+
+Bir fonksiyonda $x$ **bağımsız değişken**, $f(x)$ **bağımlı değişkendir**.
+
+- **Tanım kümesi:** bağımsız değişkenin alabileceği bütün değerler.
+- **Görüntü kümesi:** bu değerlere karşılık bağımlı değişkenin aldığı bütün değerlerin kümesi.
+
+$f(x)=x$ kuralında $x$ yerine her gerçek sayı yazılabilir; bu yüzden **en geniş tanım kümesi** $\mathbb{R}$'dir. Her sayı kendisiyle eşlendiği için görüntü kümesi de $\mathbb{R}$'dir. Kısaca $f:\mathbb{R}\to\mathbb{R}$, $f(x)=x$ yazılır.
+
+### Nitel Özellikler
+
+Tablodan önce dört terim:
+
+- **İşaret:** $f(x)$'in hangi $x$ değerlerinde pozitif, hangilerinde negatif olduğu.
+- **Sıfır:** $f(x)=0$ eşitliğini sağlayan $x$ değeri.
+- **Maksimum ve minimum değer:** fonksiyonun aldığı en büyük ve en küçük değer. Bu değerin alındığı nokta maksimum ya da minimum noktasıdır.
+- **Bire birlik:** farklı $x$ değerlerinin görüntüleri de farklıysa fonksiyon **bire birdir**.
+
+| Nitel özellik | $f(x)=x$ | Neden? |
+|---|---|---|
+| Tanım kümesi | $\mathbb{R}$ | $x$ her gerçek sayı olabilir |
+| Görüntü kümesi | $\mathbb{R}$ | Her gerçek sayı kendisinin görüntüsüdür |
+| İşareti | $x<0$ için negatif, $x>0$ için pozitif | $f(x)$, $x$'in kendisidir |
+| Sıfırı | $x=0$ | $f(0)=0$ |
+| Maksimum-minimum noktası | Yok | Aldığı her değerden daha büyüğünü ve daha küçüğünü de alır |
+| Artanlık-azalanlık | Artan | $x$ büyüdükçe $f(x)$ de büyür |
+| Bire birlik | Bire bir | Farklı iki sayının görüntüleri yine o iki sayıdır |
+
+## 6. Referans Fonksiyondan $f(x)=ax+b$'ye
+
+$a\neq 0$ olmak üzere $g(x)=ax+b$ fonksiyonunun grafiği, $f(x)=x$ grafiğinden **iki adımlık bir dönüşümle** elde edilir.
+
+**1. adım: $x$'ten $ax$'e.** $m(x)=ax$ fonksiyonu her $x$'i kendisinin $a$ katıyla eşler. Grafikte $(0,0)$ noktası yerinde kalır, $(1,1)$ noktasının yerini $(1,a)$ alır:
+
+- $a=4$ için $m(x)=4x$ grafiği $(1,4)$ noktasından geçer; $f$'nin grafiğine göre $y$ eksenine daha yakındır.
+- $n(x)=\dfrac{x}{4}$ grafiği $(4,1)$ noktasından geçer; $f$'nin grafiğine göre $x$ eksenine daha yakındır.
+- $p(x)=-4x$ grafiği $(1,-4)$ noktasından geçer. Burada $a<0$'dır: $x$ büyüdükçe değer küçülür, fonksiyon azalandır.
+
+Bu adımda değişen şey eğimdir: $1$ yerine $a$ olur.
+
+**2. adım: $ax$'ten $ax+b$'ye.** Her değere $b$ eklenir; grafikteki her nokta $y$ ekseni boyunca aynı miktarda yer değiştirir:
+
+- $b>0$ ise $m$'nin grafiği $y$ ekseni boyunca **pozitif yönde** $b$ birim ötelenir.
+- $b<0$ ise $m$'nin grafiği $y$ ekseni boyunca **negatif yönde** $|b|$ birim ötelenir.
+- $b=0$ ise grafik yerinde kalır: $g(x)=ax$.
+
+Örneğin $m(x)=4x$ grafiğindeki $(0,0)$ ve $(1,4)$ noktaları pozitif yönde $7$ birim ötelenince $(0,7)$ ve $(1,11)$ olur. Bu iki noktadan geçen doğru $g(x)=4x+7$ fonksiyonunun grafiğidir.
+
+**Grafik ile kural arasındaki bağ.** İki adım iki katsayıyı verir. 1. adım eğimi $a$ yapar, 2. adım eğimi değiştirmez. 2. adım $(0,0)$ noktasını $(0,b)$ noktasına taşır; yani $b$, grafiğin $y$ eksenini kestiği yeri söyler. Grafikten kurala dönerken de aynı ikisini okursun: $y$ eksenini kestiği nokta $b$'yi, eğim $a$'yı verir.
+
+<Ornek>
+
+<Soru>
+
+$f(x)=x$ grafiğinden $g(x)=\dfrac{x}{5}-2$ grafiği hangi dönüşümlerle elde edilir? Her adımda grafiğin iki noktasını yazınız.
+
+</Soru>
+
+<Cozum>
+
+1. Katsayıları oku: $a=\dfrac{1}{5}$, $b=-2$.
+2. Birinci adım: $m(x)=\dfrac{x}{5}$. Her $x$, kendisinin $\dfrac{1}{5}$ katıyla eşlenir. İki nokta: $m(0)=0$ ve $m(5)=1$ olduğundan $(0,0)$ ve $(5,1)$.
+3. İkinci adım: $b=-2<0$ olduğundan $m$'nin grafiği $y$ ekseni boyunca negatif yönde $2$ birim ötelenir. Noktalar $(0,0-2)=(0,-2)$ ve $(5,1-2)=(5,-1)$ olur.
+4. Kontrol: $g(0)=0-2=-2$ ve $g(5)=\dfrac{5}{5}-2=-1$.
+
+<Cevap>Önce her $x$, $\dfrac{1}{5}$ katıyla eşlenir; sonra grafik $y$ ekseni boyunca negatif yönde $2$ birim ötelenir. $g$'nin grafiği $(0,-2)$ ve $(5,-1)$ noktalarından geçer.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$f(x)=x$ grafiğinde her $x$ önce $-6$ katıyla eşleniyor, sonra elde edilen grafik $y$ ekseni boyunca pozitif yönde $9$ birim öteleniyor. Son grafiğin ait olduğu $g$ fonksiyonunun kuralını yazınız ve $g(2)$ değerini bulunuz.
+
+</Soru>
+
+<Cozum>
+
+1. Birinci adım $a$'yı verir: $m(x)=-6x$.
+2. İkinci adım $b$'yi verir: pozitif yönde $9$ birim, yani $b=9$.
+3. Kural: $g(x)=-6x+9$.
+4. $x=2$ koy: $g(2)=-6\cdot 2+9=-12+9=-3$.
+
+<Cevap>$g(x)=-6x+9$; $g(2)=-3$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+**$a\cdot f(x\pm r)\pm k$ yazılışı.** Bir doğrusal fonksiyon, referans fonksiyon cinsinden $g(x)=a\cdot f(x-r)+k$ gibi de yazılabilir. $f(x)=x$ olduğundan $f(x-r)=x-r$'dir; parantezi açınca kural yine $cx+d$ biçimine gelir.
+
+<Ornek>
+
+<Soru>
+
+$f(x)=x$ olmak üzere $g(x)=6\cdot f(x-2)+5$ fonksiyonunu $g(x)=cx+d$ biçiminde yazınız. $g$'nin grafiği $f$'nin grafiğinden hangi iki adımla elde edilir?
+
+</Soru>
+
+<Cozum>
+
+1. $f$ her sayıyı kendisiyle eşler: $f(x-2)=x-2$.
+2. Yerine koy: $g(x)=6(x-2)+5$.
+3. Parantezi aç: $g(x)=6x-12+5=6x-7$. Yani $c=6$, $d=-7$.
+4. Birinci adım: her $x$, $6$ katıyla eşlenir ($6x$). İkinci adım: $d=-7<0$ olduğundan grafik $y$ ekseni boyunca negatif yönde $7$ birim ötelenir.
+
+<Cevap>$g(x)=6x-7$. Önce her $x$, $6$ katıyla eşlenir; sonra grafik $y$ ekseni boyunca negatif yönde $7$ birim ötelenir.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## 7. $f(x)=ax+b$'nin Nitel Özellikleri
+
+Şimdi 5. bölümdeki tablonun $a\neq 0$ olan $g(x)=ax+b$ için nasıl dolduğuna bak. Fonksiyonun sıfırı $ax+b=0$ denkleminden bulunur: $x=-\dfrac{b}{a}$.
+
+| Nitel özellik | $a>0$ | $a<0$ |
+|---|---|---|
+| En geniş tanım kümesi | $\mathbb{R}$ | $\mathbb{R}$ |
+| Görüntü kümesi | $\mathbb{R}$ | $\mathbb{R}$ |
+| İşareti | $x<-\dfrac{b}{a}$ için negatif, $x>-\dfrac{b}{a}$ için pozitif | $x<-\dfrac{b}{a}$ için pozitif, $x>-\dfrac{b}{a}$ için negatif |
+| Sıfırı | $x=-\dfrac{b}{a}$ | $x=-\dfrac{b}{a}$ |
+| Maksimum-minimum noktası | Yok | Yok |
+| Artanlık-azalanlık | Artan | Azalan |
+| Bire birlik | Bire bir | Bire bir |
+
+$a=0$ olursa, yani sabit fonksiyonda ($g(x)=b$), tablo değişir. Tanım kümesi yine $\mathbb{R}$'dir ama görüntü kümesinin tek elemanı vardır: $\{b\}$. Fonksiyon ne artandır ne azalandır. Bire bir de değildir, çünkü farklı $x$ değerlerinin görüntüsü aynıdır. $b\neq 0$ iken sıfırı yoktur; $b=0$ ise her $x$ bir sıfırdır. Aldığı tek değer $b$ olduğundan en büyük değeri de en küçük değeri de $b$'dir.
+
+### Bir Aralıkta Tanımlı Doğrusal Fonksiyon
+
+Günlük bir durumu modellerken $x$ her gerçek sayı olamayabilir; o zaman tanım kümesi bir aralık olur. Aralık gösterimini [Gerçek Sayılarda İşlemler ve Aralıklar](/konular/gercek-sayilar) dersinden hatırla.
+
+**Kapalı aralıkta** $a\neq 0$ olan doğrusal fonksiyon en küçük ve en büyük değerini **uç noktalarda** alır, çünkü ya artandır ya azalandır. Görüntü kümesi bu iki değer arasındaki kapalı aralıktır. 1. bölümdeki mum böyledir: $-4x+30=0$ eşitliğinden mum $x=\dfrac{15}{2}$ saatte biter. Tanım kümesi $\left[0,\ \dfrac{15}{2}\right]$, görüntü kümesi $[0,\ 30]$ olur.
+
+**Açık aralıkta** uç noktalar tanım kümesinde yoktur. $a\neq 0$ olan doğrusal fonksiyon bu yüzden uçlardaki değerleri almaz; maksimum ve minimum değeri de yoktur.
+
+<Ornek>
+
+<Soru>
+
+Dikildiği gün boyu $14$ cm olan bir fidan haftada $3$ cm uzuyor. Fidanın boyu $10$ hafta boyunca izleniyor. $x$ hafta sonraki boyu veren $f$ fonksiyonunun kuralını, tanım kümesini ve görüntü kümesini yazınız.
+
+</Soru>
+
+<Cozum>
+
+1. Başlangıç değeri $14$, haftalık değişim $3$: $f(x)=3x+14$.
+2. $x$ en az $0$, en çok $10$ olabilir: tanım kümesi $[0,\ 10]$.
+3. $a=3>0$ olduğundan $f$ artandır; en küçük değer $f(0)=3\cdot 0+14=14$, en büyük değer $f(10)=3\cdot 10+14=44$.
+4. Görüntü kümesi $[14,\ 44]$. Kısaca: $f:[0,\ 10]\to[14,\ 44]$, $f(x)=3x+14$.
+
+<Cevap>$f(x)=3x+14$; tanım kümesi $[0,\ 10]$, görüntü kümesi $[14,\ 44]$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Yerde $10$ cm kar varken yağış başlıyor ve kar kalınlığı saatte $6$ cm artıyor. Yağış $5$ saat sürüyor. Yağış başladıktan $x$ saat sonraki ($0<x<5$) kar kalınlığını cm olarak veren, tanım kümesi $(0,\ 5)$ olan $k(x)=6x+10$ fonksiyonu yazılıyor. $k$'nin görüntü kümesini bulunuz. $k$'nin en büyük ve en küçük değeri var mıdır?
+
+</Soru>
+
+<Ipucu>
+
+Uç noktalardaki değerleri hesapla, sonra o $x$ değerlerinin tanım kümesinde olup olmadığına bak.
+
+</Ipucu>
+
+<Cozum>
+
+1. Uçlardaki değerler: $6\cdot 0+10=10$ ve $6\cdot 5+10=40$.
+2. $a=6>0$ olduğundan $k$ artandır: $0<x<5$ için $10<k(x)<40$. Görüntü kümesi $(10,\ 40)$.
+3. $40$ değeri yalnızca $x=5$ için çıkar; $5$ tanım kümesinde yoktur. $5$'ten küçük hangi $x$'i seçersen seç, onunla $5$ arasında başka bir $x$ vardır ve $k$ orada daha büyük değer alır. En büyük değer yoktur.
+4. Aynı nedenle en küçük değer de yoktur: $10$ değeri yalnızca $x=0$ için çıkar, $0$ tanım kümesinde yoktur.
+
+<Cevap>Görüntü kümesi $(10,\ 40)$; $k$'nin en büyük değeri de en küçük değeri de yoktur.</Cevap>
 
 </Cozum>
 
@@ -473,12 +668,160 @@ Eksen kesişimlerini bul; dik kenarlar eksenlerdeki uzunluklardır.
 
 </Ornek>
 
+## Yazılıya Hazırlık: Açık Uçlu Sorular
+
+> Bu sorular birkaç basamaklıdır. Her basamağı gerekçesiyle yaz; sonra çözümü açıp karşılaştır.
+
+Yazılının kapsamını, örnek soruları ve denemeleri [9. sınıf matematik 2. yazılı](/yazili-sinavlar/9-sinif-matematik-2-yazili) sayfasında bulursun.
+
+<Ornek>
+
+<Soru>
+
+$f(x)=x$ doğrusal referans fonksiyon olmak üzere $g(x)=\dfrac{5}{2}x-4$ fonksiyonu veriliyor.
+
+a) $f$'nin grafiğinden $g$'nin grafiğine hangi dönüşümlerle geçildiğini açıklayınız.
+
+b) $g$'nin grafiği üzerindeki iki noktayı yazınız.
+
+c) $g$ artan mıdır, azalan mıdır? Nedenini yazınız.
+
+</Soru>
+
+<Cozum>
+
+1. a) Katsayılar: $a=\dfrac{5}{2}$, $b=-4$. Önce her $x$, kendisinin $\dfrac{5}{2}$ katıyla eşlenir: $m(x)=\dfrac{5}{2}x$. Sonra $b=-4<0$ olduğundan $m$'nin grafiği $y$ ekseni boyunca negatif yönde $4$ birim ötelenir.
+2. b) $m(0)=0$ ve $m(2)=\dfrac{5}{2}\cdot 2=5$ olduğundan $m$'nin grafiği $(0,0)$ ve $(2,5)$ noktalarından geçer. $4$ birim negatif yönde ötelenince noktalar $(0,-4)$ ve $(2,1)$ olur. Kontrol: $g(2)=\dfrac{5}{2}\cdot 2-4=5-4=1$.
+3. c) $a=\dfrac{5}{2}>0$ olduğundan $g$ artandır: $x$ bir birim artınca $g(x)$, $\dfrac{5}{2}$ birim artar.
+
+<Cevap>a) Önce her $x$, $\dfrac{5}{2}$ katıyla eşlenir; sonra grafik $y$ ekseni boyunca negatif yönde $4$ birim ötelenir. b) $(0,-4)$ ve $(2,1)$. c) Artandır.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$g:\mathbb{R}\to\mathbb{R}$, $g(x)=-5x+20$ fonksiyonunun nitel özelliklerini (tanım kümesi, görüntü kümesi, sıfırı, işareti, maksimum-minimum noktaları, artanlığı-azalanlığı, bire birliği) gerekçeleriyle yazınız.
+
+</Soru>
+
+<Cozum>
+
+1. Tanım kümesi $\mathbb{R}$: $x$ yerine her gerçek sayı yazılabilir.
+2. Görüntü kümesi $\mathbb{R}$: her $y$ için $-5x+20=y$ denklemi çözülür, $x=\dfrac{20-y}{5}$.
+3. Sıfırı: $-5x+20=0\Rightarrow -5x=-20\Rightarrow x=4$.
+4. İşareti: $-5x+20>0\Rightarrow -5x>-20\Rightarrow x<4$ (negatif sayıya bölünce yön değişir). $x<4$ için pozitif, $x>4$ için negatif.
+5. Maksimum ve minimum noktası yok: görüntü kümesi $\mathbb{R}$'dir.
+6. Azalan: $a=-5<0$.
+7. Bire bir: $-5p+20=-5q+20\Rightarrow -5p=-5q\Rightarrow p=q$.
+
+<Cevap>Tanım ve görüntü kümesi $\mathbb{R}$; sıfırı $x=4$; $x<4$ için pozitif, $x>4$ için negatif; maksimum ve minimum noktası yok; azalan; bire bir.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Bir uçak $9000$ m yükseklikten alçalmaya başlıyor ve dakikada $300$ m alçalıyor. Alçalma $20$ dakika sürüyor.
+
+a) $x$ dakika sonraki yüksekliği veren $h$ fonksiyonunun kuralını yazınız.
+
+b) $h$'nin tanım kümesini yazınız.
+
+c) $h$'nin görüntü kümesini bulunuz.
+
+d) Uçak kaçıncı dakikada $6000$ m yüksekliktedir?
+
+</Soru>
+
+<Cozum>
+
+1. a) Başlangıç değeri $9000$, dakikadaki değişim $-300$: $h(x)=-300x+9000$.
+2. b) Alçalma $20$ dakika sürdüğünden $0\le x\le 20$: tanım kümesi $[0,\ 20]$.
+3. c) $a=-300<0$ olduğundan $h$ azalandır; en büyük değer $h(0)=9000$, en küçük değer $h(20)=-300\cdot 20+9000=-6000+9000=3000$. Görüntü kümesi $[3000,\ 9000]$.
+4. d) $-300x+9000=6000\Rightarrow -300x=-3000\Rightarrow x=10$. $10$ sayısı tanım kümesindedir.
+
+<Cevap>a) $h(x)=-300x+9000$; b) $[0,\ 20]$; c) $[3000,\ 9000]$; d) $10$. dakikada.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Tanım kümesi $(-3,\ 9)$ olan $h(x)=-\dfrac{x}{3}+5$ fonksiyonu veriliyor.
+
+a) $h$'nin görüntü kümesini bulunuz.
+
+b) $h$'nin en büyük ya da en küçük değeri var mıdır? Nedenini yazınız.
+
+c) Tanım kümesi $[-3,\ 9)$ olsaydı b maddesinin cevabı nasıl değişirdi?
+
+</Soru>
+
+<Cozum>
+
+1. a) Uçlardaki değerler: $-\dfrac{-3}{3}+5=1+5=6$ ve $-\dfrac{9}{3}+5=-3+5=2$. $a=-\dfrac{1}{3}<0$ olduğundan $h$ azalandır: $-3<x<9$ için $2<h(x)<6$. Görüntü kümesi $(2,\ 6)$.
+2. b) Yoktur. Görüntü kümesi $(2,\ 6)$ açık aralıktır: $6$ değeri yalnızca $x=-3$, $2$ değeri yalnızca $x=9$ için çıkar; ikisi de tanım kümesinde değildir.
+3. c) $x=-3$ tanım kümesine girer, $h(-3)=6$ olur ve öteki değerler $6$'dan küçüktür: en büyük değer $6$'dır. $9$ yine tanım kümesinde olmadığından en küçük değer yoktur.
+
+<Cevap>a) $(2,\ 6)$. b) En büyük ve en küçük değer yoktur. c) En büyük değer $6$ olur, en küçük değer yine yoktur.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$k$ bir gerçek sayı olmak üzere $f:\mathbb{R}\to\mathbb{R}$, $f(x)=(12-3k)x+k$ fonksiyonu veriliyor.
+
+a) $k$'nin hangi değeri için $f$ sabit fonksiyondur? Bu durumda kuralı yazınız.
+
+b) $k$'nin hangi değerleri için $f$ artandır?
+
+c) $k$'nin hangi değerleri için $f$ azalandır?
+
+d) a maddesindeki fonksiyon doğrusal mıdır? Görüntü kümesi nedir?
+
+</Soru>
+
+<Ipucu>
+
+$x$'in katsayısı $12-3k$'dir; fonksiyonun gidişini bu sayının işareti belirler.
+
+</Ipucu>
+
+<Cozum>
+
+1. a) Sabit fonksiyonda $x$'in katsayısı $0$'dır: $12-3k=0\Rightarrow 3k=12\Rightarrow k=4$. Kural: $f(x)=0\cdot x+4=4$.
+2. b) Artan olması için katsayı pozitif olmalı: $12-3k>0\Rightarrow 12>3k\Rightarrow k<4$.
+3. c) Azalan olması için katsayı negatif olmalı: $12-3k<0\Rightarrow 12<3k\Rightarrow k>4$.
+4. d) Evet. $f(x)=4$ kuralı $a=0$, $b=4$ ile $ax+b$ biçimindedir; sabit fonksiyon da doğrusal fonksiyonlardan biridir. Her $x$ için değer $4$ olduğundan görüntü kümesi $\{4\}$'tür.
+
+<Cevap>a) $k=4$, $f(x)=4$. b) $k<4$. c) $k>4$. d) Doğrusaldır; görüntü kümesi $\{4\}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
 ## Sık Yapılan Hatalar
 
 - **Eğim formülünde sırayı karıştırmak.** Pay $y_2-y_1$ ile payda $x_2-x_1$ **aynı noktayı** başlangıç almalı; biri ters olursa işaret hatalı çıkar.
 - **$b$'yi eğim sanmak.** $f(x)=ax+b$'de eğim $a$, $y$ kesişimi $b$'dir.
 - **$x$ kesişimini $y=0$ yerine $x=0$ ile aramak.** $x$ eksenini keserken $y=f(x)=0$ alınır; $x=0$ ise $y$ kesişimini verir.
 - **Eğimin işaretini gidişle bağdaştırmamak.** $a>0$ artan, $a<0$ azalandır; bunu grafikte yükseliş/alçalış olarak gör.
+- **Açık aralığın uç değerini en büyük değer sanmak.** Tanım kümesi $(0,\ 5)$ ise $x=5$ yazılamaz; $a\neq 0$ iken o uçtaki değer alınmaz, görüntü kümesinin ucu da açık kalır.
+- **$b$'yi yatay bir kayma gibi okumak.** $g(x)=ax+b$ kuralında $b$, $ax$ grafiğinin $y$ ekseni boyunca kaç birim ötelendiğini söyler: grafik $y$ eksenini $(0,b)$ noktasında keser. $a\neq 0$ iken $x$ eksenini kestiği yer $b$ değil, $-\dfrac{b}{a}$'dır.
 
 > **Not:** Bir doğrusal fonksiyonu hızlıca çizmek için iki noktası yeter. $a\neq 0$ ve $b\neq 0$ ise en kolay iki nokta eksen kesişimleridir: $(0,b)$ ve $\left(-\tfrac{b}{a},0\right)$. Bu iki noktayı işaretleyip birleştir.
 
