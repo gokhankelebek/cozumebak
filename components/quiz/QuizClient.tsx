@@ -159,7 +159,9 @@ export default function QuizClient({
               <div
                 className={`reveal-panel solve-panel${open[qi] ? " open" : ""}`}
               >
-                <div className="inner">{q.solution}</div>
+                <div className="reveal-clip">
+                  <div className="inner">{q.solution}</div>
+                </div>
               </div>
             </div>
             {feedback && (picked !== null || open[qi]) && (
