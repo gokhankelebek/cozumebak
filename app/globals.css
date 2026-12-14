@@ -278,7 +278,8 @@ table.rules tbody tr:nth-child(even),.konu table tbody tr:nth-child(even){backgr
 .solve-panel .inner{background:var(--solve-tint);border:1px solid rgba(15,138,95,.3);border-left:4px solid var(--solve);border-radius:12px;padding:6px 24px 20px}
 
 /* a plain markdown numbered list inside a solution becomes numbered steps */
-.solve-panel .inner ol{counter-reset:step;list-style:none;padding:0;margin:14px 0 0}
+/* --step0 is set by the mdx ol override when a list resumes after a table or figure (start="N") */
+.solve-panel .inner ol{counter-reset:step var(--step0,0);list-style:none;padding:0;margin:14px 0 0}
 .solve-panel .inner ol li{position:relative;padding:14px 0 14px 46px;border-bottom:1px dashed rgba(15,138,95,.25);font-size:1.05rem}
 .solve-panel .inner ol li:last-child{border-bottom:none}
 .solve-panel .inner ol li::before{
