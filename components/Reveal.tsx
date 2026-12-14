@@ -25,7 +25,9 @@ function Reveal({
         <span className="chev">↓</span>
       </button>
       <div className={`reveal-panel ${variant}-panel${open ? " open" : ""}`}>
-        <div className="inner">{children}</div>
+        <div className="reveal-clip">
+          <div className="inner">{children}</div>
+        </div>
       </div>
     </div>
   );
