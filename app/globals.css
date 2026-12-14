@@ -273,6 +273,9 @@ table.rules tbody tr:nth-child(even),.konu table tbody tr:nth-child(even){backgr
 .reveal-panel{display:grid;grid-template-rows:0fr;grid-template-columns:minmax(0,1fr);opacity:0;overflow:hidden;transition:grid-template-rows .4s ease,opacity .35s ease,margin .3s}
 .reveal-clip{min-height:0;min-width:0;overflow:hidden}
 .reveal-panel.open{grid-template-rows:1fr;opacity:1;margin-top:16px}
+/* a formula too wide for the panel makes the panel scroll sideways instead of being cut off.
+   On the box, not on each li/p: KaTeX fractions hang a few px below their line, which a per-line overflow would clip. */
+.reveal-panel .inner{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 .hint-panel .inner{background:var(--paper-3);border:1px dashed var(--line);border-radius:12px;padding:16px 20px;font-size:1.02rem;color:var(--ink-soft)}
 .hint-panel .inner p{margin:0}
 .solve-panel .inner{background:var(--solve-tint);border:1px solid rgba(15,138,95,.3);border-left:4px solid var(--solve);border-radius:12px;padding:6px 24px 20px}
