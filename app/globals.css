@@ -276,10 +276,10 @@ table.rules tbody tr:nth-child(even),.konu table tbody tr:nth-child(even){backgr
 /* a formula too wide for the panel makes the panel scroll sideways instead of being cut off.
    On the box, not on each li/p: KaTeX fractions hang a few px below their line, which a per-line overflow would clip. */
 .reveal-panel .inner{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
-/* the same for a question's own text (worked examples and quiz prompts). The 10px of padding keeps
-   fractions that hang past their line from being clipped; the margins take it back so nothing moves. */
-.example-body .q-text,.quiz-q-prompt{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-block:10px}
-.example-body .q-text{margin-top:-10px;margin-bottom:-8px}
+/* the same for a question's own text (worked examples and quiz prompts). The 20px of padding keeps
+   fractions and piecewise braces that reach past their line from being clipped; the margins take it back so nothing moves. */
+.example-body .q-text,.quiz-q-prompt{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-block:20px}
+.example-body .q-text{margin-top:-20px;margin-bottom:-18px}
 .example-body .q-text>:last-child{margin-bottom:0}
 .hint-panel .inner{background:var(--paper-3);border:1px dashed var(--line);border-radius:12px;padding:16px 20px;font-size:1.02rem;color:var(--ink-soft)}
 .hint-panel .inner p{margin:0}
@@ -474,7 +474,7 @@ section[id]{scroll-margin-top:90px}
 .quiz-diff{font-family:var(--mono);font-size:.68rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);background:var(--paper-3)}
 .quiz-diff.kolay{background:var(--solve-tint);color:var(--solve-deep);border-color:rgba(15,138,95,.3)}
 .quiz-diff.zor{background:var(--coral-tint);color:var(--coral-deep);border-color:rgba(229,73,43,.3)}
-.quiz-q-prompt{font-size:1.06rem;margin:-10px 0 6px} /* offsets the 10px scroll padding set next to .reveal-panel .inner */
+.quiz-q-prompt{font-size:1.06rem;margin:-20px 0 -4px} /* offsets the 20px scroll padding set next to .reveal-panel .inner */
 .quiz-sekil{margin:0 0 18px;padding:10px 12px;background:var(--paper-2);border:1.5px solid var(--line);border-radius:14px;display:flex;justify-content:center}
 .quiz-sekil svg{display:block;max-width:100%;height:auto}
 .quiz-opts{display:grid;gap:10px}
