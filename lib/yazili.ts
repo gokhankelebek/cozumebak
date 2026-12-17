@@ -308,9 +308,9 @@ YAZILILAR.push(
     track: "9",
     gradeLabel: "9. Sınıf",
     tema: "Sayılar + Nicelikler ve Değişimler",
-    lead: "9. sınıfın ikinci matematik yazılısı sıradan bir okul sınavı değil: Türkiye'deki bütün 9. sınıfların aynı gün, aynı sorularla girdiği ülke geneli ortak sınav. Kapsam dönemin tamamı: 1. yazılının sayılar teması ile sonradan işlenen doğrusal fonksiyonlar, mutlak değer ve denklem–eşitsizlik problemleri.",
+    lead: "9. sınıfın ikinci matematik yazılısı sıradan bir okul sınavı değil: Türkiye'deki bütün 9. sınıfların aynı gün, aynı sorularla girdiği ülke geneli ortak sınav. Sayılar ile Nicelikler ve Değişimler temalarından açık uçlu sorularla hazırlanabilirsin. Kesin kapsamı MEB’in sınava özel kılavuzu belirler.",
     takvimNotu:
-      "9. sınıf matematik 1. dönem 2. yazılısı ülke geneli ortak sınavdır ve 6 Ocak 2027 Çarşamba günü yapılır. Soruları MEB hazırlar; sınav açık uçludur ve çözüm adımları puanlanır. Sınav saatini ve salonunu okulun duyurur.",
+      "9. sınıf matematik 1. dönem 2. yazılısı ülke geneli ortak sınavdır ve 6 Ocak 2027 Çarşamba günü yapılır. Soruları MEB hazırlar; sınavda açık uçlu sorular kullanılır. Sınav saatini ve salonunu okulun duyurur.",
     kapsam: [
       { topic: "uslu-ifadeler-9", not: "Üs kuralları, negatif ve sıfır üs, sadeleştirme. 1. yazılıdan geliyor; unutulmuş olabilir, bir tur tekrar et." },
       { topic: "koklu-ifadeler-9", not: "Kök kuralları, köklü ifadelerde işlem ve paydayı rasyonel yapma." },
@@ -321,16 +321,16 @@ YAZILILAR.push(
       { topic: "birinci-derece-problemler-9", yeni: true, not: "Birinci dereceden denklem ve eşitsizliklerle modellenen problemler; çözüm kümesini sayı doğrusunda gösterme." },
     ],
     nasilSorulur: [
-      "Ülke geneli sınavlar kazanım kazanım sorar: her soru tek bir öğrenme çıktısını ölçer ve çoğu, günlük hayattan kısa bir durumla başlar.",
+      "Hazırlıkta işlemlerini adım adım yazdığın açık uçlu sorulara yer ver.",
       "Doğrusal fonksiyonda tipik soru bir tablo ya da grafik verip kuralı yazdırır, sonra bir değeri ya da eğimin anlamını sordurur.",
-      "Mutlak değer fonksiyonunda grafik çizdirme ya da verilen V grafiğinin kuralını buldurma sık görülür.",
-      "Üslü ve köklü ifadeler yine 'sadeleştir' biçiminde gelir; adımların tek tek yazılması beklenir.",
+      "Mutlak değer fonksiyonunda V biçimli grafiği çizme ve grafikten fonksiyon kuralını bulma alıştırmaları yap.",
+      "Üslü ve köklü ifadeleri çalışırken sadeleştirme adımlarını açıkça yaz.",
     ],
     tuzaklar: [
       { baslik: "Eşitsizlikte yönü çevirmemek", aciklama: "İki tarafı negatif bir sayıyla çarpar ya da bölersen eşitsizlik yön değiştirir: $-2x < 6$ ise $x > -3$." },
       { baslik: "Eğimi ters hesaplamak", aciklama: "Eğim dikey değişimin yatay değişime oranıdır: $\\dfrac{y_2 - y_1}{x_2 - x_1}$. Pay ile paydayı yer değiştirmek en sık hatadır." },
-      { baslik: "Mutlak değerde tek durumu yazmak", aciklama: "$|x - 2| = 5$ denkleminin iki çözümü vardır: $x - 2 = 5$ ve $x - 2 = -5$. İkincisini unutan yarım puan alır." },
-      { baslik: "Yalnızca sonucu yazmak", aciklama: "Kâğıdını seni tanımayan bir öğretmen okuyacak. İşlem adımı yazılmamış doğru sonuç, tam puan getirmeyebilir." },
+      { baslik: "Mutlak değerde tek durumu yazmak", aciklama: "$|x - 2| = 5$ denkleminin iki çözümü vardır: $x - 2 = 5$ ve $x - 2 = -5$. Tam çözüm için iki durumu da yaz: $x = 7$ veya $x = -3$." },
+      { baslik: "Yalnızca sonucu yazmak", aciklama: "Kâğıdını seni tanımayan bir öğretmen okuyacak. Çözüm adımlarını açıkça yaz; puanlama sınava özel ölçütlere göre yapılır." },
     ],
     plan: [
       { aralik: "1. hafta", is: "1. yazılı kâğıdını aç; üslü–köklü ifadeler, kümeler ve aralıklardan kaybettiğin soruları yeniden çöz, her konudan 15 soru daha çöz." },
@@ -339,9 +339,9 @@ YAZILILAR.push(
     ],
     sss: [
       { soru: "9. sınıf matematik 2. yazılı ne zaman?", cevap: "6 Ocak 2027 Çarşamba günü. Bu sınav ülke geneli ortak sınavdır; bütün 9. sınıflar aynı gün, aynı sorularla sınava girer." },
-      { soru: "9. sınıf 2. yazılıda hangi konular çıkacak?", cevap: "Dönem boyunca işlenen iki tema: Sayılar (üslü ve köklü ifadeler, kümeler, gerçek sayılar ve aralıklar) ile Nicelikler ve Değişimler (doğrusal fonksiyonlar, mutlak değer fonksiyonları, birinci dereceden denklem ve eşitsizlik problemleri). Resmî konu–soru dağılımını MEB sınavdan önce kılavuzla yayımlar." },
-      { soru: "Ülke geneli ortak sınav test mi?", cevap: "Hayır. Sorular açık uçludur ve çözüm adımları puanlanır. Bu yüzden işlemi düzenli yazmak, sonucu bulmak kadar önemlidir." },
-      { soru: "1. yazılının konuları yine çıkar mı?", cevap: "Evet. Sınav dönemin tamamını kapsar; 1. yazılıda sorulan sayılar temasından da soru gelir." },
+      { soru: "9. sınıf 2. yazılıya hangi konulardan hazırlanabilirim?", cevap: "Dönem boyunca işlenen iki tema: Sayılar (üslü ve köklü ifadeler, kümeler, gerçek sayılar ve aralıklar) ile Nicelikler ve Değişimler (doğrusal fonksiyonlar, mutlak değer fonksiyonları, birinci dereceden denklem ve eşitsizlik problemleri). Resmî konu–soru dağılımını MEB sınavdan önce kılavuzla yayımlar." },
+      { soru: "Ülke geneli ortak sınav test mi?", cevap: "Hayır. Sınavda açık uçlu sorular kullanılır. Çözümünü adım adım göster; puanlama sınava özel ölçütlere göre yapılır." },
+      { soru: "1. yazılının konuları yine çıkar mı?", cevap: "İlk yazılıdaki Sayılar temasını tekrar edebilirsin. Bu temadan soru gelip gelmeyeceğini MEB’in sınava özel konu–soru dağılım tablosu belirler." },
       { soru: "Bu sınavın notu karneye girer mi?", cevap: "Evet. Ülke geneli ortak sınav, o dersin dönem içindeki yazılılarından biri olarak değerlendirilir ve dönem puanına katılır." },
     ],
     soruTipleri: ["dogrusal-fonksiyonlar-9", "mutlak-deger-fonksiyonlari-9", "birinci-derece-problemler-9", "kumelerde-temel-kavramlar", "gercek-sayilar", "uslu-ifadeler-9", "koklu-ifadeler-9"],
@@ -354,7 +354,7 @@ YAZILILAR.push(
     track: "10",
     gradeLabel: "10. Sınıf",
     tema: "Üçgenler + İstatistik + Sayılar + Karesel Fonksiyon",
-    lead: "10. sınıfın ikinci yazılısı dönemin en geniş kapsamlı sınavı. Birinci yazılının üçgen konuları yerinde duruyor; üstüne istatistiğin devamı, sayılar teması (asal çarpanlar, EBOB–EKOK, bölünebilme) ve fonksiyonların başı (karesel fonksiyon) geliyor.",
+    lead: "10. sınıfın ikinci yazılısı için MEB’in senaryolarında üçgenler, istatistik, sayılar ve fonksiyonlar yer alıyor. Hangi kazanımdan kaç soru geleceği okulunun seçtiği senaryoya göre değişir.",
     takvimNotu:
       "10. sınıf matematik 1. dönem 2. yazılısı okul düzeyinde ortak sınavdır; tarihini okul belirler ve önceden duyurur. Genellikle aralık sonu ile ocak ayının ilk yarısındadır. MEB'in tablolarına göre bu sınavda 5 senaryo var ve soru sayısı senaryoya göre 7 ile 11 arasında değişiyor.",
     kapsam: [
@@ -371,7 +371,7 @@ YAZILILAR.push(
       { topic: "karesel-fonksiyonlar-10", yeni: true, not: "$f(x) = x^2$ referans fonksiyonu, parabol, tepe noktası ve grafiğin yorumu." },
     ],
     nasilSorulur: [
-      "Üçgen soruları 1. yazılıdakiyle aynı tiplerdedir; çoğu senaryoda en az bir sinüs ya da kosinüs teoremi sorusu bulunur.",
+      "MEB’in beş senaryosundan 1 ve 5’te sinüs ve kosinüs teoremleri kazanımına birer soru ayrılmıştır.",
       "EBOB–EKOK neredeyse her zaman kelime problemiyle gelir: 'eşit parçalara ayırma' EBOB'u, 'birlikte tekrar etme' EKOK'u ister.",
       "Bölünebilmede tipik soru, içinde bilinmeyen rakam olan bir sayının belli bir sayıya bölünmesi için o rakamın alabileceği değerleri sordurur.",
       "Karesel fonksiyonda grafik çizdirme, tepe noktasını bulma ve grafikten en büyük ya da en küçük değeri okuma öne çıkar.",
@@ -383,15 +383,15 @@ YAZILILAR.push(
       { baslik: "Yalnızca yeni konulara çalışmak", aciklama: "Üçgen konuları 2. yazılının tablosunda da yer alıyor. Kasımda çalışıp bıraktıysan bir tur tekrar şart." },
     ],
     plan: [
-      { aralik: "1. hafta", is: "1. yazılı kâğıdındaki üçgen hatalarını kapat; sinüs–kosinüs teoremi ve alandan 20 soru çöz." },
+      { aralik: "1. hafta", is: "1. yazılı kâğıdındaki üçgen hatalarını gözden geçir; okulunun senaryosunda yer alan üçgen kazanımlarından soru çöz." },
       { aralik: "2. hafta", is: "Sayılar temasını bitir: asal çarpanlar, EBOB–EKOK problemleri ve bölünebilme kuralları. Kuralları tek sayfaya çıkar." },
       { aralik: "Son hafta", is: "Karesel fonksiyonu ve istatistiği çalış, ardından bütün temalardan karışık açık uçlu sorular çöz." },
     ],
     sss: [
-      { soru: "10. sınıf matematik 2. yazılı hangi konulardan?", cevap: "Dönemin tamamından: üçgenler (trigonometrik oranlar, yardımcı elemanlar, alan, sinüs–kosinüs teoremleri), istatistik, sayılar (asal çarpanlar, EBOB–EKOK, bölünebilme) ve fonksiyonların başı (fonksiyon olma şartları, karesel fonksiyon). Kesin kapsam okulun seçtiği senaryoya göre değişir." },
+      { soru: "10. sınıf matematik 2. yazılı hangi konulardan?", cevap: "Senaryolarda üçgenler, istatistik, sayılar ve fonksiyonlar bulunur. Ancak her kazanım her senaryoda yoktur. Kesin kapsam için okulunun seçtiği senaryoya bak." },
       { soru: "10. sınıf 2. yazılı ülke geneli mi?", cevap: "Hayır. 10. sınıfın ülke geneli ortak matematik sınavı 9 Haziran 2027'de, ikinci dönemin ikinci yazılısında yapılır. Birinci dönemin ikinci yazılısı okul düzeyindedir." },
       { soru: "Kaç soru sorulacak?", cevap: "MEB'in konu–soru dağılım tablolarına göre senaryoya bağlı olarak 7 ile 11 arasında açık uçlu soru. Hangi senaryonun kullanılacağını okulunun matematik zümresi belirler." },
-      { soru: "Üçgen konuları yine çıkar mı?", cevap: "Evet. İkinci yazılının tablosunda üçgen kazanımları da yer alıyor; yalnızca soru ağırlığı senaryoya göre değişiyor." },
+      { soru: "Üçgen konuları yine çıkar mı?", cevap: "Evet. İkinci yazılının tablosunda üçgen kazanımları da yer alıyor; hangi üçgen kazanımının yer aldığı senaryoya göre değişiyor." },
     ],
     soruTipleri: ["dik-ucgen-trigonometri-10", "ucgende-yardimci-elemanlar-10", "ucgende-alan-10", "sinus-kosinus-teoremi-10", "iki-kategorik-degisken-10", "veri-surec-10", "asal-carpanlar-bolenler-10", "ebob-ekok-10", "bolunebilme-kurallari-10", "karesel-fonksiyonlar-10"],
   },
@@ -403,21 +403,21 @@ YAZILILAR.push(
     track: "11",
     gradeLabel: "11. Sınıf",
     tema: "İstatistik + Dörtgenler ve Çokgenler + Trigonometriye Giriş",
-    lead: "11. sınıfın ikinci yazılısında geometri bloğu tamamlanıyor: özel dörtgenler ve çokgenler bütün senaryolarda var. Birinci yazılının istatistik konuları da yerinde. Bazı senaryolarda ise yılın üçüncü teması, trigonometrik fonksiyonlar, ilk kez sınava giriyor.",
+    lead: "11. sınıfın ikinci yazılısında geometri bloğu tamamlanıyor: dışbükey çokgenlerin özellikleri ve çokgen problemleri bütün senaryolarda var. Birinci yazılının istatistik konuları da yerinde. Bazı senaryolarda ise yılın üçüncü teması, trigonometrik fonksiyonlar, ilk kez sınava giriyor.",
     takvimNotu:
       "11. sınıf matematik 1. dönem 2. yazılısı okul düzeyinde ortak sınavdır; tarihini okul belirler ve önceden duyurur. Genellikle aralık sonu ile ocak ayının ilk yarısındadır. MEB'in tablolarına göre bu sınavda 7 senaryo var ve soru sayısı 6 ile 10 arasında değişiyor.",
     kapsam: [
       { label: "İki nicel değişken ve serpme diyagramı", soon: true, not: "Serpme diyagramını okuma, ilişkinin yönünü ve gücünü belirleme. 1. yazılıdan geliyor." },
       { label: "Korelasyon katsayısı", soon: true, not: "r'nin işareti ve büyüklüğü; korelasyonun nedensellik olmadığını ayırt etme." },
       { topic: "dortgenler-tyt", yeni: true, not: "Özel dörtgenler (paralelkenar, eşkenar dörtgen, dikdörtgen, kare, yamuk, deltoid) ve çokgenler: içbükey–dışbükey ayrımı, iç ve dış açılar, köşegen sayısı, çokgen problemleri. Çokgenler yedi senaryonun yedisinde de var." },
-      { topic: "yonlu-acilar", yeni: true, not: "Yönlü açılar, derece–radyan dönüşümü ve birim çember. Yedi senaryonun dördünde trigonometri yer alıyor." },
-      { topic: "trigonometrik-fonksiyonlar", yeni: true, not: "Sinüs ve kosinüs referans fonksiyonları, grafikleri ve bölgelere göre işaretler." },
+      { topic: "yonlu-acilar", yeni: true, not: "Yönlü açılar, derece–radyan dönüşümü ve birim çember. Trigonometri senaryoları için temel hazırlık." },
+      { topic: "trigonometrik-fonksiyonlar", yeni: true, not: "1, 2, 6 ve 7. senaryolarda trigonometrik referans fonksiyonlar ve bunlardan türetilen fonksiyonların nitel özellikleri." },
     ],
     nasilSorulur: [
       "Çokgen soruları formül uygulamasıdır: kenar sayısı verilip iç açılar toplamı ya da köşegen sayısı istenir, ya da tersine açıdan kenar sayısı buldurulur.",
       "Özel dörtgenlerde köşegen özellikleri (birbirini ortalama, dik kesişme, eş uzunlukta olma) üzerinden uzunluk ve alan sorulur.",
       "İstatistik soruları yine yorum ister: serpme diyagramından yön ve güç okunur, korelasyon katsayısı yorumlanır.",
-      "Trigonometri giren senaryolarda soru, bir açının birim çemberdeki yerini ve sinüs–kosinüs değerinin işaretini belirletir.",
+      "Trigonometri senaryonda varsa birim çemberle birlikte referans ve dönüştürülmüş fonksiyonların periyodu, görüntü kümesi ve en büyük–en küçük değerleri üzerinde çalış.",
     ],
     tuzaklar: [
       { baslik: "Çokgen formüllerini karıştırmak", aciklama: "$n$ kenarlı dışbükey çokgende iç açılar toplamı $(n - 2) \\cdot 180^\\circ$, dış açılar toplamı her zaman $360^\\circ$, köşegen sayısı $\\dfrac{n(n - 3)}{2}$'dir." },
@@ -428,11 +428,11 @@ YAZILILAR.push(
     plan: [
       { aralik: "1. hafta", is: "1. yazılı kâğıdına dön: serpme diyagramı ve korelasyon yorumlarını tekrar et, dörtgen özelliklerini tek şemada topla." },
       { aralik: "2. hafta", is: "Özel dörtgenlerde alan ve köşegen soruları, ardından çokgen formülleri. Her formülden 10 soru çöz." },
-      { aralik: "Son hafta", is: "Öğretmenine senaryoyu sor. Trigonometri varsa birim çember ve işaretleri çalış; yoksa bu haftayı karışık geometri sorularına ver." },
+      { aralik: "Son hafta", is: "Öğretmenine senaryoyu sor. Trigonometri varsa birim çemberi tekrar et, dönüşümlerden periyot ve görüntü kümesi bulmayı da çalış. Yoksa karışık geometri soruları çöz." },
     ],
     sss: [
       { soru: "11. sınıf matematik 2. yazılı hangi konulardan?", cevap: "İstatistik (iki nicel değişken, serpme diyagramı, korelasyon), dörtgenler ve özel dörtgenler, çokgenler ve bazı senaryolarda trigonometrik referans fonksiyonlar. Kesin kapsam okulun seçtiği senaryoya göre değişir." },
-      { soru: "Trigonometri 2. yazılıda çıkar mı?", cevap: "Okuluna bağlı. MEB'in yedi senaryosundan dördünde trigonometrik referans fonksiyonlardan soru var. Okulun dönem sonuna kadar trigonometriye geldiyse çıkabilir; öğretmenine sor." },
+      { soru: "Trigonometri 2. yazılıda çıkar mı?", cevap: "MEB’in 1, 2, 6 ve 7. senaryolarında trigonometrik referans fonksiyonlar ve bunlardan türetilen fonksiyonlar için soru ayrılmıştır. Öğretmenine hangi senaryonun seçildiğini sor." },
       { soru: "Kaç soru sorulacak?", cevap: "Senaryoya göre 6 ile 10 arasında açık uçlu soru. Çokgenlerle ilgili kazanımlar bütün senaryolarda yer alıyor." },
       { soru: "11. sınıfın ülke geneli ortak matematik sınavı var mı?", cevap: "Hayır. 2026-2027'de 11. sınıfın bütün matematik yazılıları okul düzeyindedir." },
     ],
