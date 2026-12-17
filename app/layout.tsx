@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
+import TrackClicks from "@/components/TrackClicks";
 import SiteHeader from "@/components/SiteHeader";
 import JsonLd from "@/components/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/jsonLd";
@@ -68,6 +69,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-G30880NL87');`}
         </Script>
+        <TrackClicks />
         <JsonLd data={organizationLd()} />
         <JsonLd data={websiteLd()} />
         <div className="paper-bg" aria-hidden="true" />
