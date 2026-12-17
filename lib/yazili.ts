@@ -515,3 +515,25 @@ export function yaziliBaslik(y: YaziliGrade): string {
     ? `${y.gradeLabel} Matematik ${term} Konuları ve Soruları`
     : `${y.gradeLabel} Matematik ${term} Konuları`;
 }
+
+// ── Ülke geneli ortak sınav duyurusu ─────────────────────────────────────────
+// A dated callout (components/YaziliDuyuru.tsx) shown under the title of the
+// lessons in this exam's kapsam and on the homepage. It hides itself on the
+// first build after the exam day; delete this block and its call sites then.
+export const ORTAK_SINAV = {
+  slug: "9-sinif-matematik-2-yazili",
+  gun: "6 Ocak",
+  /** First moment the callout is out of date (Türkiye time). */
+  biter: "2027-01-07T00:00:00+03:00",
+};
+
+export function ortakSinavAktif(now: Date = new Date()): boolean {
+  return now.getTime() < new Date(ORTAK_SINAV.biter).getTime();
+}
+
+/** Is this lesson in the ortak sınav's kapsam (and the callout still current)? */
+export function ortakSinavKonusu(topicSlug: string): boolean {
+  if (!ortakSinavAktif()) return false;
+  const y = getYazili(ORTAK_SINAV.slug);
+  return !!y && y.kapsam.some((k) => k.topic === topicSlug);
+}
