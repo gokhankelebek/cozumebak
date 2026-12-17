@@ -59,7 +59,10 @@ export default function YaziliSinav({ slug }: { slug: string }) {
           <ul className="yazili-deneme-list">
             {denemeler.map((d) => (
               <li key={d.no}>
-                <span className="yd-ad">Deneme {d.no}</span>
+                <span className="yd-ad">
+                  Deneme {d.no}
+                  {d.etiket && <span className="yd-meta">{d.etiket}</span>}
+                </span>
                 <span className="yd-links">
                   <Link className="btn btn-primary" href={`/yazili-sinavlar/${slug}/deneme-${d.no}`}>
                     Sayfada aç
@@ -241,7 +244,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
                 <span className="yd-ad">
                   Deneme {d.no}
                   <span className="yd-meta">
-                    {d.sorular.length} soru · 100 puan · {d.sure} dk
+                    {d.etiket ? `${d.etiket} · ` : ""}{d.sorular.length} soru · 100 puan · {d.sure} dk
                   </span>
                 </span>
                 <span className="yd-links">

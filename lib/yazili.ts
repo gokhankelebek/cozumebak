@@ -315,9 +315,9 @@ YAZILILAR.push(
       { topic: "uslu-ifadeler-9", not: "Üs kuralları, negatif ve sıfır üs, sadeleştirme. 1. yazılıdan geliyor; unutulmuş olabilir, bir tur tekrar et." },
       { topic: "koklu-ifadeler-9", not: "Kök kuralları, köklü ifadelerde işlem ve paydayı rasyonel yapma." },
       { topic: "kumelerde-temel-kavramlar", not: "Sayı kümeleri ve küme sembolleriyle gösterim." },
-      { topic: "gercek-sayilar", not: "Gerçek sayılarda işlem özellikleri, aralıklar ve sayı doğrusunda gösterim." },
+      { topic: "gercek-sayilar", not: "Gerçek sayılarda işlem özellikleri ve kapalılık; aralıklar ve sayı doğrusunda gösterim; aralıklarda kesişim, birleşim, fark ve tümleyen; aralıkların mutlak değer gösterimi." },
       { topic: "dogrusal-fonksiyonlar-9", yeni: true, not: "$f(x) = x$ referans fonksiyonu, eğim, grafik çizme ve grafikten değer okuma." },
-      { topic: "mutlak-deger-fonksiyonlari-9", yeni: true, not: "$f(x) = |x|$ grafiği, tepe noktası ve ötelemeler." },
+      { topic: "mutlak-deger-fonksiyonlari-9", yeni: true, not: "$f(x) = |x|$ grafiği ve nitel özellikleri (görüntü kümesi, en küçük ve en büyük değer, artan ve azalan olduğu aralıklar); tepe noktası ve ötelemeler; parçalı gösterim; mutlak değerli denklemler ve iki grafiğin kesiştiği noktalar." },
       { topic: "birinci-derece-problemler-9", yeni: true, not: "Birinci dereceden denklem ve eşitsizliklerle modellenen problemler; çözüm kümesini sayı doğrusunda gösterme." },
     ],
     nasilSorulur: [

@@ -8,16 +8,32 @@
 // Sorular özgündür; matematik $...$ içinde LaTeX ile yazılır.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import type { Sekil } from "@/lib/sorular/sekil";
+
 export interface DenemeSoru {
   puan: number;
   konu: string;
   soru: string;
+  /** Figure printed with the question (a graph or diagram to read). Figure engine spec; reviewed on /dev/sekiller. */
+  sekil?: Sekil;
+  /** Blank squared coordinate plane printed under the question for the student to draw on (integer window). */
+  izgara?: { x: [number, number]; y: [number, number]; /** axis names, default x and y (e.g. ["t (dk)", "Konum (m)"]) */ adlar?: [string, string] };
   cozum: string[];
+  /** Figure printed in the answer key (the graph the student was asked to draw). Reviewed on /dev/sekiller. */
+  cozumSekli?: Sekil;
   cevap: string;
+  /** Scoring rubric for this question, shown under the answer in the key (e.g. "Kural (3), grafik (4), ..."). */
+  puanlama?: string;
+  /** Programme outcome the question measures (e.g. "MAT.9.2.1"), shown in the key heading. */
+  cikti?: string;
 }
 
 export interface Deneme {
   no: number;
+  /** Short level or theme label shown beside "Deneme N" (e.g. "Grafik ve Yorumlama"). */
+  etiket?: string;
+  /** Extra instruction line printed under the standard one on the exam paper. */
+  not?: string;
   /** Önerilen süre, dakika. */
   sure: number;
   sorular: DenemeSoru[];
@@ -27,6 +43,7 @@ export const DENEMELER: Record<string, Deneme[]> = {
   "9-sinif-matematik-2-yazili": [
     {
       no: 1,
+      etiket: "Temel Tekrar",
       sure: 40,
       sorular: [
         {
@@ -121,6 +138,7 @@ export const DENEMELER: Record<string, Deneme[]> = {
     },
     {
       no: 2,
+      etiket: "Pekiştirme",
       sure: 40,
       sorular: [
         {
@@ -214,6 +232,368 @@ export const DENEMELER: Record<string, Deneme[]> = {
             "Kontrol: $60 + 12 \\cdot 7 = 144 \\le 150$ ✓, 13 kg için $60 + 12 \\cdot 8 = 156 > 150$ ✗.",
           ],
           cevap: "En çok 12 kilogram",
+        },
+      ],
+    },
+    {
+      no: 3,
+      etiket: "Grafik ve Yorumlama",
+      not: "Grafiklerde eksenleri ve önemli noktaları belirtiniz. Özgün çalışmadır. Resmî MEB sınavı değildir.",
+      sure: 40,
+      sorular: [
+        {
+          puan: 10,
+          konu: "Köklü ifadeler",
+          cikti: "MAT.9.1.1",
+          soru: "Bir öğrenci, $\\sqrt{16 + 9} = \\sqrt{16} + \\sqrt{9}$ eşitliğinin doğru olduğunu savunuyor. a) Eşitliğin iki tarafını ayrı ayrı hesaplayarak öğrencinin iddiasını değerlendiriniz. b) $\\sqrt{72} - 2\\sqrt{8}$ ifadesini en sade biçimde yazınız. İşleminizi gösteriniz.",
+          cozum: [
+            "a) Sol taraf: önce kökün içini topla. $\\sqrt{16 + 9} = \\sqrt{25} = 5$.",
+            "a) Sağ taraf: kökleri ayrı ayrı al. $\\sqrt{16} + \\sqrt{9} = 4 + 3 = 7$.",
+            "a) $5 \\ne 7$ olduğundan eşitlik yanlıştır; öğrencinin iddiası doğru değildir.",
+            "b) Kök içlerini tam kare çarpanla yaz: $\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}$ ve $\\sqrt{8} = \\sqrt{4 \\cdot 2} = 2\\sqrt{2}$.",
+            "b) $2\\sqrt{8} = 2 \\cdot 2\\sqrt{2} = 4\\sqrt{2}$.",
+            "b) Kök içleri aynı olan terimleri çıkar: $6\\sqrt{2} - 4\\sqrt{2} = 2\\sqrt{2}$.",
+          ],
+          cevap: "a) Sol taraf $5$, sağ taraf $7$; iddia yanlıştır · b) $2\\sqrt{2}$",
+          puanlama: "İki tarafı hesaplama (3), karşılaştırma (2), kökleri sadeleştirme (3), sonuç (2).",
+        },
+        {
+          puan: 10,
+          konu: "Gerçek sayılar ve aralıklar",
+          cikti: "MAT.9.1.2",
+          soru: "$A = [-4, 3)$ ve $B = (-1, 5]$ aralıkları veriliyor. a) $A \\cap B$ ve $A \\cup B$ kümelerini aralık biçiminde yazınız. b) $A \\setminus B$ kümesini aşağıdaki sayı doğrusunda gösteriniz. Uç noktaların bu kümeye ait olup olmadığını gerekçeleriyle açıklayınız.",
+          sekil: {
+            aciklama: "−5'ten 6'ya kadar tam sayıların işaretlendiği boş sayı doğrusu",
+            boyut: [340, 60],
+            noktalar: {},
+            sayiDogrusu: { x: [-5.7, 6.7], tikler: [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6] },
+          },
+          cozum: [
+            "İki aralığı aynı sayı doğrusunda düşün: $A$, $-4$'ten (dâhil) $3$'e (hariç); $B$, $-1$'den (hariç) $5$'e (dâhil) kadardır. İkisi $-1$ ile $3$ arasında örtüşür.",
+            "a) Kesişim örtüşen kısımdır. $-1$, $B$'de yoktur; $3$, $A$'da yoktur. İki uç da hariçtir: $A \\cap B = (-1, 3)$.",
+            "a) Birleşim: $-4$'ten $5$'e kadar her sayı en az bir aralıktadır. $-4$, $A$'da; $5$, $B$'de vardır. İki uç da dâhildir: $A \\cup B = [-4, 5]$.",
+            "b) $A \\setminus B$, $A$'da olup $B$'de olmayan sayıların kümesidir: $A$'nın $-4$ ile $-1$ arasındaki kısmı kalır.",
+            "b) $-4$: $A$'da var, $B$'de yok ($-4 < -1$). Kümeye aittir.",
+            "b) $-1$: $A$'da var; $B$'de yok, çünkü $B$'nin bu ucu açıktır. Kümeye aittir.",
+            "b) $A \\setminus B = [-4, -1]$. Sayı doğrusunda $-4$ ile $-1$ arası işaretlenir; iki uca da dolu nokta konur.",
+          ],
+          cozumSekli: {
+            aciklama: "Sayı doğrusunda [−4, −1] kapalı aralığı: −4 ve −1 dolu nokta, araları işaretli",
+            boyut: [340, 60],
+            noktalar: { P: [-4, 0], Q: [-1, 0] },
+            sayiDogrusu: { x: [-5.7, 6.7], tikler: [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6] },
+            dogrular: [{ p: ["P", "Q"], vurgu: true }],
+            isaretli: ["P", "Q"],
+            gizli: ["P", "Q"],
+          },
+          cevap: "a) $A \\cap B = (-1, 3)$, $A \\cup B = [-4, 5]$ · b) $A \\setminus B = [-4, -1]$; $-4$ ve $-1$ kümeye aittir",
+          puanlama: "Kesişim (2), birleşim (2), sayı doğrusu (3), uç noktaların gerekçesi (3).",
+        },
+        {
+          puan: 10,
+          konu: "Sayı kümeleri",
+          cikti: "MAT.9.1.3",
+          soru: "Ece, “İki irrasyonel sayının toplamı her zaman irrasyoneldir.” diyor. Ece'nin iddiasını bir karşıt örnekle çürütünüz. Seçtiğiniz sayıların ve toplamlarının hangi sayı kümelerine ait olduğunu açıklayınız.",
+          cozum: [
+            "İddia “her zaman” dediği için onu çürütmeye tek bir karşıt örnek yeter: toplamı irrasyonel olmayan iki irrasyonel sayı bul.",
+            "$\\sqrt{2}$ ve $-\\sqrt{2}$ sayılarını seç. $2$ tam kare olmadığından $\\sqrt{2}$ irrasyoneldir.",
+            "$-\\sqrt{2}$ de irrasyoneldir. Nedeni: $-\\sqrt{2}$ rasyonel olsaydı, onun $-1$ ile çarpımı olan $\\sqrt{2}$ de rasyonel olurdu, çünkü iki rasyonel sayının çarpımı rasyoneldir. Oysa $\\sqrt{2}$ rasyonel değildir.",
+            "Topla: $\\sqrt{2} + (-\\sqrt{2}) = 0$.",
+            "$0$ bir tam sayıdır ve $0 = \\dfrac{0}{1}$ biçiminde yazılabildiği için rasyoneldir. Bir gerçek sayı ya rasyonel ya da irrasyonel olduğundan $0$ irrasyonel değildir.",
+            "İki irrasyonel sayının toplamı rasyonel çıktı; Ece'nin iddiası yanlıştır.",
+          ],
+          cevap: "Karşıt örnek: $\\sqrt{2}$ ve $-\\sqrt{2}$ irrasyoneldir; toplamları $0$ bir tam sayıdır, yani rasyoneldir. İddia yanlıştır. (Koşulu sağlayan başka bir karşıt örnek de olur.)",
+          puanlama: "İki uygun irrasyonel sayı (4), rasyonel toplam (3), çıkarım (3).",
+        },
+        {
+          puan: 15,
+          konu: "Doğrusal fonksiyonlar",
+          cikti: "MAT.9.2.1",
+          soru: "Gerçek sayılarda tanımlı $f(x) = x$ ve $g(x) = -2 \\cdot f(x - 1) + 4$ fonksiyonları veriliyor. a) $g$ fonksiyonunun kuralını sadeleştiriniz. $f$ ve $g$ fonksiyonlarının grafiklerini aşağıdaki koordinat sisteminde çiziniz. b) $g$ fonksiyonunun sıfırını bulunuz. $g$'nin artan mı, azalan mı olduğunu ve bire bir olup olmadığını gerekçeleriyle açıklayınız.",
+          izgara: { x: [-3, 7], y: [-4, 8] },
+          cozum: [
+            "a) $f$ her sayıyı kendisiyle eşler: $f(x - 1) = x - 1$.",
+            "a) Yerine koy ve parantezi aç: $g(x) = -2(x - 1) + 4 = -2x + 2 + 4 = -2x + 6$.",
+            "a) $f$'nin grafiği için iki nokta: $f(0) = 0$ ve $f(4) = 4$. $(0, 0)$ ve $(4, 4)$ noktalarından geçen doğruyu çiz.",
+            "a) $g$'nin grafiği için eksenleri kestiği noktaları bul: $g(0) = 6$ olduğundan $(0, 6)$; $g(3) = -6 + 6 = 0$ olduğundan $(3, 0)$. Bu iki noktadan geçen doğruyu çiz.",
+            "b) Sıfırı: $-2x + 6 = 0 \\Rightarrow 2x = 6 \\Rightarrow x = 3$.",
+            "b) $x$'in katsayısı $-2 < 0$ olduğundan $g$ azalandır: $x$ bir birim arttığında $g(x)$ iki birim azalır.",
+            "b) $g$ bire birdir: $g(x_1) = g(x_2)$ ise $-2x_1 + 6 = -2x_2 + 6$ olur, buradan $x_1 = x_2$ çıkar. Yani farklı $x$ değerlerinin görüntüleri de farklıdır.",
+            "Şekilde kesikli çizgi $f$'nin, düz çizgi $g$'nin grafiğidir.",
+          ],
+          cozumSekli: {
+            aciklama: "f(x) = x doğrusu kesikli çizgiyle, g(x) = −2x + 6 doğrusu düz çizgiyle; g doğrusu (0, 6) ve (3, 0) noktalarından geçiyor",
+            boyut: [270, 310],
+            eksen: { x: [-3.6, 7.6], y: [-4.6, 8.6] },
+            noktalar: { A: [0, 6], B: [3, 0] },
+            egriler: [
+              { f: (x) => x, x: [-3, 7], kesik: true, metin: "f", metinX: 6.4, metinYonu: 135 },
+              { f: (x) => -2 * x + 6, x: [-1, 5], vurgu: true, metin: "g", metinX: 4.6, metinYonu: 0 },
+            ],
+            isaretli: ["A", "B"],
+            etiketMetni: { A: "(0, 6)", B: "(3, 0)" },
+            etiketYonu: { A: 20, B: 45 },
+          },
+          cevap: "a) $g(x) = -2x + 6$; grafiği $(0, 6)$ ve $(3, 0)$ noktalarından geçen doğrudur · b) Sıfırı $x = 3$; $g$ azalandır ve bire birdir",
+          puanlama: "Kural (3), $f$ grafiği (2), $g$ grafiği (4), sıfır (2), azalanlık (2), bire birlik (2).",
+        },
+        {
+          puan: 15,
+          konu: "Doğrusal fonksiyonlar",
+          cikti: "MAT.9.2.1",
+          soru: "Aşağıda $[-2, 4]$ aralığında tanımlı doğrusal $f$ fonksiyonunun grafiği verilmiştir; grafiğin uç noktalarının koordinatları şekilde yazılıdır. a) Grafikten yararlanarak $f$ fonksiyonunun kuralını bulunuz. b) Fonksiyonun görüntü kümesini ve pozitif olduğu aralığı yazınız. c) $f(a) = -1$ ise $f(a - 2)$ değerini bulunuz.",
+          sekil: {
+            aciklama: "Koordinat düzleminde (−2, 4) noktasından (4, −2) noktasına inen doğru parçası; iki uç da dolu nokta",
+            boyut: [280, 280],
+            eksen: { x: [-3.4, 5.4], y: [-3.4, 5.4] },
+            noktalar: { A: [-2, 4], B: [4, -2] },
+            dogrular: [{ p: ["A", "B"], vurgu: true }],
+            isaretli: ["A", "B"],
+            etiketMetni: { A: "(−2, 4)", B: "(4, −2)" },
+            etiketYonu: { A: 45, B: 225 },
+          },
+          cozum: [
+            "a) Grafiğin uç noktaları $(-2, 4)$ ve $(4, -2)$'dir. Eğim: $\\dfrac{-2 - 4}{4 - (-2)} = \\dfrac{-6}{6} = -1$.",
+            "a) $f(x) = -x + b$ yaz ve $(-2, 4)$ noktasını yerine koy: $4 = -(-2) + b \\Rightarrow 4 = 2 + b \\Rightarrow b = 2$. Kural: $f(x) = -x + 2$.",
+            "a) Kontrol: $f(4) = -4 + 2 = -2$; öteki uç da kuralı sağlar.",
+            "b) Eğim negatif olduğundan $f$ azalandır; kapalı aralıkta en büyük ve en küçük değerini uç noktalarda alır: $f(-2) = 4$ ve $f(4) = -2$. Görüntü kümesi $[-2, 4]$.",
+            "b) Görüntü kümesi burada tanım kümesiyle aynı aralık çıktı, çünkü uç noktalardan birinin apsisi ötekinin ordinatıdır: $(-2, 4)$ ve $(4, -2)$.",
+            "b) Sıfırı: $-x + 2 = 0 \\Rightarrow x = 2$. $f$ azalan olduğundan $x < 2$ için pozitiftir. Tanım kümesi $-2$'den başlar; $x = 2$ için değer $0$ olduğundan $2$ hariçtir. Pozitif olduğu aralık $[-2, 2)$.",
+            "c) $f(a) = -1 \\Rightarrow -a + 2 = -1 \\Rightarrow a = 3$. $3$ tanım kümesindedir.",
+            "c) $a - 2 = 1$ de tanım kümesindedir: $f(a - 2) = f(1) = -1 + 2 = 1$.",
+          ],
+          cevap: "a) $f(x) = -x + 2$ · b) Görüntü kümesi $[-2, 4]$; pozitif olduğu aralık $[-2, 2)$ · c) $f(a - 2) = 1$",
+          puanlama: "Kural (5), görüntü (3), pozitiflik (3), $a$ değeri (2), sonuç (2).",
+        },
+        {
+          puan: 15,
+          konu: "Mutlak değer fonksiyonları",
+          cikti: "MAT.9.2.2",
+          soru: "Gerçek sayılarda tanımlı $m(x) = |x - 1| - 3$ fonksiyonu veriliyor. a) $m$ fonksiyonunun grafiğini aşağıdaki koordinat sisteminde çiziniz. Minimum noktasını ve görüntü kümesini yazınız. b) Fonksiyonun azalan ve artan olduğu aralıkları belirleyiniz. c) $m(x) < 0$ eşitsizliğinin çözüm kümesini bulunuz.",
+          izgara: { x: [-4, 6], y: [-4, 4] },
+          cozum: [
+            "a) Mutlak değerin içini sıfır yap: $x - 1 = 0 \\Rightarrow x = 1$ ve $m(1) = 0 - 3 = -3$. Grafiğin kırıldığı nokta $(1, -3)$'tür.",
+            "a) Parçalı gösterim: $x < 1$ için $m(x) = -(x - 1) - 3 = -x - 2$; $x \\ge 1$ için $m(x) = x - 1 - 3 = x - 4$. Grafik, $(1, -3)$ noktasında birleşen iki doğrunun parçalarından oluşur.",
+            "a) Her parça için bir nokta daha bul: $m(-4) = |-5| - 3 = 2$ ve $m(6) = |5| - 3 = 2$. $(-4, 2)$ ile $(1, -3)$ noktalarını, sonra $(1, -3)$ ile $(6, 2)$ noktalarını birleştir: V biçimindeki grafik çıkar.",
+            "a) Kontrol için eksenleri kestiği noktalar: $|x - 1| = 3$ ise $x - 1 = 3$ veya $x - 1 = -3$, yani $x = 4$ veya $x = -2$; ayrıca $m(0) = |-1| - 3 = -2$. Grafik $(-2, 0)$, $(4, 0)$ ve $(0, -2)$ noktalarından geçer.",
+            "a) $|x - 1| \\ge 0$ olduğundan $m(x) \\ge -3$'tür ve $m(1) = -3$. Minimum noktası $(1, -3)$, görüntü kümesi $[-3, \\infty)$.",
+            "b) Grafik minimum noktasına kadar alçalır, sonra yükselir: $(-\\infty, 1]$ için azalan, $[1, \\infty)$ için artan.",
+            "c) $m(x) < 0 \\Rightarrow |x - 1| - 3 < 0 \\Rightarrow |x - 1| < 3$. $|x - 1|$, sayı doğrusunda $x$ ile $1$ arasındaki uzaklıktır; $1$'e uzaklığı $3$'ten küçük olan sayılar $1 - 3 = -2$ ile $1 + 3 = 4$ arasındadır.",
+            "c) Uçlar hariçtir: $m(-2) = 0$ ve $m(4) = 0$; $0 < 0$ yanlıştır. Çözüm kümesi $(-2, 4)$. Grafikte de aynısı görülür: grafiğin $x$ ekseninin altında kalan kısmı iki sıfırın arasındadır.",
+          ],
+          cozumSekli: {
+            aciklama: "m(x) = |x − 1| − 3 grafiği: minimum noktası (1, −3); x eksenini (−2, 0) ve (4, 0), y eksenini (0, −2) noktasında kesen V",
+            boyut: [320, 270],
+            eksen: { x: [-4.6, 6.6], y: [-4.6, 4.6] },
+            noktalar: { T: [1, -3], P: [-2, 0], Q: [4, 0], R: [0, -2] },
+            egriler: [{ f: (x) => Math.abs(x - 1) - 3, x: [-4, 6], vurgu: true }],
+            isaretli: ["T", "P", "Q", "R"],
+            etiketMetni: { T: "(1, −3)", P: "(−2, 0)", Q: "(4, 0)", R: "(0, −2)" },
+            etiketYonu: { T: 270, P: 45, Q: 135, R: 215 },
+          },
+          cevap: "a) Minimum noktası $(1, -3)$; görüntü kümesi $[-3, \\infty)$ · b) $(-\\infty, 1]$ için azalan, $[1, \\infty)$ için artan · c) $(-2, 4)$",
+          puanlama: "Grafik (4), minimum noktası (2), görüntü (2), değişim aralıkları (4), eşitsizlik (3).",
+        },
+        {
+          puan: 15,
+          konu: "Doğrusal fonksiyon problemleri",
+          cikti: "MAT.9.2.3",
+          soru: "Bir mum yakıldıktan sonra boyu sabit hızla kısalmaktadır. Tabloda farklı zamanlarda ölçülen boyları verilmiştir. $$\\begin{array}{l|ccc} \\text{Geçen süre (saat)} & 1 & 3 & 5 \\\\ \\hline \\text{Mumun boyu (cm)} & 17 & 13 & 9 \\end{array}$$ a) Mumun bir saatte kaç santimetre kısaldığını ve ilk boyunu bulunuz. b) $t$ saat sonra mumun boyunu veren fonksiyonun kuralını yazınız. c) Mumun boyu 4 cm olduğunda söndürüldüğüne göre kaç saat yandığını bulunuz. Bu süreç için fonksiyonun tanım kümesini yazınız.",
+          cozum: [
+            "a) Tablodan iki sütun al: 1. saatte boy 17 cm, 3. saatte 13 cm'dir. $3 - 1 = 2$ saatte boy $17 - 13 = 4$ cm kısalmıştır; mum bir saatte $\\dfrac{4}{2} = 2$ cm kısalır.",
+            "a) Kontrol: 3. saatten 5. saate de $13 - 9 = 4$ cm kısalmıştır.",
+            "a) İlk boy, 1. saatteki boydan bir saatlik kısalma kadar fazladır: $17 + 2 = 19$ cm.",
+            "b) Başlangıç değeri $19$, saatlik değişim $-2$'dir: $B(t) = 19 - 2t$.",
+            "c) $19 - 2t = 4 \\Rightarrow 2t = 15 \\Rightarrow t = \\dfrac{15}{2} = 7{,}5$. Mum $7{,}5$ saat yanmıştır.",
+            "c) $t$ en az $0$, en çok $\\dfrac{15}{2}$ olabilir: tanım kümesi $\\left[0, \\dfrac{15}{2}\\right]$.",
+          ],
+          cevap: "a) Saatte 2 cm; ilk boyu 19 cm · b) $B(t) = 19 - 2t$ · c) $7{,}5$ saat; tanım kümesi $\\left[0, \\dfrac{15}{2}\\right]$",
+          puanlama: "Değişim (3), ilk boy (3), kural (3), süre (3), tanım kümesi (3).",
+        },
+        {
+          puan: 10,
+          konu: "Denklem ve eşitsizlik problemleri",
+          cikti: "MAT.9.2.3",
+          soru: "Bir okul kulübü rozet yaptıracaktır. A firması 180 TL hazırlık ücreti ve rozet başına 6 TL, B firması ise hazırlık ücreti almadan rozet başına 10 TL istemektedir. a) Kaç rozet için iki firmanın toplam ücretleri eşit olur? b) Kulübün bütçesi 500 TL'dir. A firmasının hem daha ucuz olduğu hem de bütçeyi aşmadığı rozet sayılarını eşitsizlik kurarak belirleyiniz.",
+          cozum: [
+            "Rozet sayısı $n$ olsun. A firmasının ücreti $180 + 6n$ TL, B firmasının ücreti $10n$ TL'dir.",
+            "a) $180 + 6n = 10n \\Rightarrow 180 = 4n \\Rightarrow n = 45$. Kontrol: $180 + 6 \\cdot 45 = 450$ ve $10 \\cdot 45 = 450$.",
+            "b) A daha ucuz olsun: $180 + 6n < 10n \\Rightarrow 180 < 4n \\Rightarrow n > 45$.",
+            "b) Bütçe aşılmasın: $180 + 6n \\le 500 \\Rightarrow 6n \\le 320 \\Rightarrow n \\le \\dfrac{320}{6} = \\dfrac{160}{3}$. Burada $53 < \\dfrac{160}{3} < 54$'tür.",
+            "b) Rozet sayısı tam sayıdır. $n > 45$ ve $n \\le \\dfrac{160}{3}$ koşullarını birlikte sağlayan tam sayılar $46, 47, \\dots, 53$'tür.",
+            "b) Kontrol: 53 rozet için A'nın ücreti $180 + 6 \\cdot 53 = 498 \\le 500$; 54 rozet için $180 + 6 \\cdot 54 = 504 > 500$.",
+          ],
+          cevap: "a) 45 rozet · b) 46'dan 53'e kadar olan tam sayılar: 46, 47, 48, 49, 50, 51, 52, 53",
+          puanlama: "Eşitlik ve sonuç (3), ucuzluk koşulu (3), bütçe koşulu (2), ortak tam sayı çözümü (2).",
+        },
+      ],
+    },
+    {
+      no: 4,
+      etiket: "Modelleme ve Problemler",
+      not: "Grafiklerde eksenleri ve önemli noktaları belirtiniz. Özgün çalışmadır. Resmî MEB sınavı değildir.",
+      sure: 40,
+      sorular: [
+        {
+          puan: 10,
+          konu: "Köklü ifadeler",
+          cikti: "MAT.9.1.1",
+          soru: "Kare biçimindeki iki panonun alanları $72\\ \\text{cm}^2$ ve $32\\ \\text{cm}^2$ olarak ölçülüyor. Panolar, alt kenarları aynı yatay doğru üzerinde olacak biçimde aralarında boşluk bırakılmadan yan yana yerleştiriliyor. a) Panoların kenar uzunluklarını en sade köklü biçimde yazınız. b) Toplam genişliğin 14 cm'den büyük olup olmadığını hesap makinesi kullanmadan gerekçelendiriniz.",
+          cozum: [
+            "a) Karenin alanı kenar uzunluğunun karesidir; kenar uzunluğu alanın kareköküdür: $\\sqrt{72}$ cm ve $\\sqrt{32}$ cm.",
+            "a) Kök içlerini tam kare çarpanla yaz: $\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}$ ve $\\sqrt{32} = \\sqrt{16 \\cdot 2} = 4\\sqrt{2}$.",
+            "b) Panolar boşluksuz yan yana durduğundan toplam genişlik kenar uzunluklarının toplamıdır: $6\\sqrt{2} + 4\\sqrt{2} = 10\\sqrt{2}$ cm.",
+            "b) Katsayıyı kök içine taşı: $10\\sqrt{2} = \\sqrt{100 \\cdot 2} = \\sqrt{200}$. $14$'ü de kök olarak yaz: $14 = \\sqrt{196}$.",
+            "b) $10\\sqrt{2}$ ve $14$ pozitiftir; pozitif iki sayıdan karesi büyük olan daha büyüktür. $(10\\sqrt{2})^2 = 200$ ve $14^2 = 196$; $200 > 196$ olduğundan $10\\sqrt{2} > 14$.",
+          ],
+          cevap: "a) $6\\sqrt{2}$ cm ve $4\\sqrt{2}$ cm · b) Toplam genişlik $10\\sqrt{2}$ cm'dir ve 14 cm'den büyüktür, çünkü $200 > 196$",
+          puanlama: "İki kenar (4), toplam genişlik (2), gerekçeli karşılaştırma (4).",
+        },
+        {
+          puan: 10,
+          konu: "Gerçek sayılar ve aralıklar",
+          cikti: "MAT.9.1.2",
+          soru: "Bir serada sıcaklık $16\\,^\\circ\\text{C}$'nin altına düşmediğinde ve $24\\,^\\circ\\text{C}$'yi aşmadığında A bitkisi için uygundur. B bitkisi için sıcaklığın $19\\,^\\circ\\text{C}$'den yüksek ve $27\\,^\\circ\\text{C}$'den düşük olması gerekir. a) İki bitki için uygun sıcaklık aralıklarını ayrı ayrı yazınız. b) Her iki bitki için de uygun olan sıcaklıkları aralık biçiminde gösteriniz. c) Yalnız A bitkisine uygun sıcaklık aralığını belirleyiniz. $19\\,^\\circ\\text{C}$'nin bu aralıkta olup olmadığını açıklayınız.",
+          cozum: [
+            "a) Sıcaklığı $x$ ile göster (birim $^\\circ\\text{C}$). A bitkisi: sıcaklık $16$'nın altına düşmüyor ve $24$'ü aşmıyor, yani $16 \\le x \\le 24$. İki uç da dâhildir: $A = [16, 24]$.",
+            "a) B bitkisi: sıcaklık $19$'dan yüksek ve $27$'den düşük, yani $19 < x < 27$. İki uç da hariçtir: $B = (19, 27)$.",
+            "b) İki bitkiye de uygun sıcaklıklar kesişimdir. İki aralık $19$ ile $24$ arasında örtüşür. $19$, $B$'de yoktur: hariç. $24$ ikisinde de vardır: dâhil. $A \\cap B = (19, 24]$.",
+            "c) Yalnız A bitkisine uygun sıcaklıklar, $A$'da olup $B$'de olmayanlardır: $A \\setminus B$. $A$'nın $16$ ile $19$ arasındaki kısmı kalır.",
+            "c) $16$: $A$'da var, $B$'de yok; dâhil. $19$: $A$'da var ($16 \\le 19 \\le 24$); $B$'de yok, çünkü B bitkisi için sıcaklık $19$'dan yüksek olmalıdır; dâhil. $A \\setminus B = [16, 19]$.",
+            "c) Yani $19\\,^\\circ\\text{C}$ bu aralıktadır: bu sıcaklık A bitkisine uygundur, B bitkisine uygun değildir.",
+          ],
+          cevap: "a) $A = [16, 24]$, $B = (19, 27)$ · b) $(19, 24]$ · c) $[16, 19]$; $19\\,^\\circ\\text{C}$ bu aralıktadır",
+          puanlama: "İki aralık (4), kesişim (2), fark (2), sınır değer yorumu (2).",
+        },
+        {
+          puan: 10,
+          konu: "Sayı kümeleri",
+          cikti: "MAT.9.1.3",
+          soru: "Bir öğrenci, “İki tam sayının bölümü her zaman tam sayıdır.” iddiasında bulunuyor. Bölenin sıfır olmadığı biliniyor. a) İddiayı bir karşıt örnekle çürütünüz. b) Bölünen ve bölen rasyonel sayı olduğunda bölümün neden daima rasyonel olduğunu kesir gösteriminden yararlanarak açıklayınız.",
+          cozum: [
+            "a) $3$ ve $2$ tam sayıdır, bölen sıfır değildir; ama $3 : 2 = \\dfrac{3}{2}$ tam sayı değildir. Bu karşıt örnek iddiayı çürütür.",
+            "b) Rasyonel sayı, payı ve paydası tam sayı olan, paydası sıfır olmayan bir kesirle yazılabilen sayıdır. Bölünen $\\dfrac{a}{b}$, bölen $\\dfrac{c}{d}$ olsun: $a, b, c, d$ tam sayıdır, $b \\ne 0$ ve $d \\ne 0$.",
+            "b) Bölen sıfır olmadığından $c \\ne 0$'dır.",
+            "b) Bir kesre bölmek, o kesrin ters çevrilmişiyle çarpmaktır: $$\\dfrac{a}{b} : \\dfrac{c}{d} = \\dfrac{a}{b} \\cdot \\dfrac{d}{c} = \\dfrac{a \\cdot d}{b \\cdot c}$$",
+            "b) İki tam sayının çarpımı tam sayı olduğundan $a \\cdot d$ ve $b \\cdot c$ tam sayıdır. $b \\ne 0$ ve $c \\ne 0$ olduğundan $b \\cdot c \\ne 0$. Bölüm, paydası sıfır olmayan ve payı ile paydası tam sayı olan bir kesirdir; yani rasyoneldir.",
+            "Not: $\\mathbb{Q}$ kümesinin bölme işlemine göre kapalı sayılmamasının nedeni sıfıra bölmenin tanımsız olmasıdır. Bu soruda bölen sıfır olamadığından o durum dışarıda kalır ve bölüm rasyonel çıkar.",
+          ],
+          cevap: "a) Örneğin $3 : 2 = \\dfrac{3}{2}$ tam sayı değildir · b) $\\dfrac{a}{b} : \\dfrac{c}{d} = \\dfrac{a \\cdot d}{b \\cdot c}$; pay ve payda tam sayı, payda sıfırdan farklı olduğundan bölüm rasyoneldir",
+          puanlama: "Karşıt örnek (3), koşullar (2), bölme işlemi (3), gerekçe (2).",
+        },
+        {
+          puan: 15,
+          konu: "Doğrusal fonksiyonlar",
+          cikti: "MAT.9.2.1",
+          soru: "Bir dalgıç su yüzeyinin 6 m altından sabit hızla yükseliyor. İki dakika sonra yüzeyin 2 m altındadır. Su yüzeyi 0 m, yüzeyin altındaki konumlar negatif kabul ediliyor. a) Dalgıcın konumunu zamana bağlı olarak veren doğrusal fonksiyonun kuralını bulunuz. b) Yüzeye ulaşana kadar geçen süreyi bulunuz ve bu sürece ait grafiği aşağıdaki koordinat sisteminde çiziniz. c) Başlangıç ve bitiş anları dâhil olmak üzere tanım ve görüntü kümelerini yazınız.",
+          izgara: { x: [0, 5], y: [-7, 1], adlar: ["t (dk)", "Konum (m)"] },
+          cozum: [
+            "a) Zamanı $t$ (dakika), konumu $h(t)$ (metre) ile göster. Başlangıçta $h(0) = -6$, iki dakika sonra $h(2) = -2$'dir.",
+            "a) Dakikadaki değişim (eğim): $\\dfrac{-2 - (-6)}{2 - 0} = \\dfrac{4}{2} = 2$. Başlangıç değeri $-6$ olduğundan $h(t) = 2t - 6$.",
+            "b) Yüzeyde konum $0$'dır: $2t - 6 = 0 \\Rightarrow t = 3$. Dalgıç 3 dakikada yüzeye ulaşır.",
+            "b) Grafik için iki uç nokta: $(0, -6)$ ve $(3, 0)$. Süreç $t = 0$ ile $t = 3$ arasında olduğundan grafik bu iki noktayı birleştiren doğru parçasıdır; iki uç da dolu noktadır.",
+            "c) Tanım kümesi: $0 \\le t \\le 3$, yani $[0, 3]$.",
+            "c) Eğim pozitif olduğundan $h$ artandır; en küçük değeri $h(0) = -6$, en büyük değeri $h(3) = 0$'dır. Görüntü kümesi $[-6, 0]$.",
+          ],
+          cozumSekli: {
+            aciklama: "Zaman–konum grafiği: (0, −6) noktasından (3, 0) noktasına yükselen doğru parçası; iki uç da dolu nokta",
+            boyut: [250, 300],
+            eksen: { x: [-0.8, 5.4], y: [-7.4, 1.4], adlar: ["t (dk)", "Konum (m)"] },
+            noktalar: { A: [0, -6], B: [3, 0] },
+            dogrular: [{ p: ["A", "B"], vurgu: true }],
+            isaretli: ["A", "B"],
+            etiketMetni: { A: "(0, −6)", B: "(3, 0)" },
+            etiketYonu: { A: 350, B: 45 },
+          },
+          cevap: "a) $h(t) = 2t - 6$ · b) 3 dakika; grafik $(0, -6)$ ile $(3, 0)$ noktalarını birleştiren doğru parçasıdır · c) Tanım kümesi $[0, 3]$, görüntü kümesi $[-6, 0]$",
+          puanlama: "Hız (3), kural (2), süre (2), grafik (4), tanım kümesi (2), görüntü kümesi (2).",
+        },
+        {
+          puan: 15,
+          konu: "Doğrusal fonksiyon problemleri",
+          cikti: "MAT.9.2.3",
+          soru: "Grafik, bir deponun boşaltılması sırasında geçen süre ile depoda kalan su miktarı arasındaki doğrusal ilişkiyi göstermektedir. Düşey eksende birim yüz litredir. a) Dakikada kaç litre su boşaltıldığını bulunuz. b) $t$ dakika sonra depoda kalan su miktarını litre cinsinden veren kuralı yazınız. c) Depoda en fazla 225 litre su kaldığı zaman aralığını depo boşalana kadar belirleyiniz.",
+          sekil: {
+            aciklama: "Zaman (dakika) ile depoda kalan su miktarı (yüz litre) grafiği: düşey ekseni 6'da, yatay ekseni 8'de kesen, alçalan doğru parçası",
+            boyut: [300, 240],
+            eksen: { x: [-0.8, 11], y: [-0.8, 7.2], adlar: ["t (dk)", "Su miktarı (yüz litre)"] },
+            noktalar: { A: [0, 6], B: [8, 0] },
+            dogrular: [{ p: ["A", "B"], vurgu: true }],
+            isaretli: ["A", "B"],
+            etiketMetni: { A: "6", B: "8" },
+            etiketYonu: { A: 180, B: 270 },
+          },
+          cozum: [
+            "a) Grafik düşey ekseni $6$'da keser: başlangıçta depoda $6 \\cdot 100 = 600$ litre su vardır. Yatay ekseni $8$'de keser: depo 8 dakikada boşalır.",
+            "a) 8 dakikada 600 litre boşaldığına göre dakikada $\\dfrac{600}{8} = 75$ litre su boşaltılır.",
+            "b) Başlangıç değeri $600$, dakikadaki değişim $-75$'tir: $S(t) = 600 - 75t$, $0 \\le t \\le 8$.",
+            "b) Kontrol: $S(8) = 600 - 75 \\cdot 8 = 0$.",
+            "c) $600 - 75t \\le 225 \\Rightarrow -75t \\le -375$.",
+            "c) İki tarafı $-75$'e böl; negatif sayıya bölündüğü için eşitsizlik yön değiştirir: $t \\ge 5$.",
+            "c) Depo $t = 8$'de boşaldığından $5 \\le t \\le 8$ olur. Zaman aralığı $[5, 8]$'dir. Kontrol: $S(5) = 600 - 375 = 225$.",
+          ],
+          cevap: "a) Dakikada 75 litre · b) $S(t) = 600 - 75t$ ($0 \\le t \\le 8$) · c) $[5, 8]$: 5. dakikadan 8. dakikaya kadar",
+          puanlama: "Hız ve birim (4), kural (4), eşitsizlik (3), çözüm (2), zaman sınırları (2).",
+        },
+        {
+          puan: 15,
+          konu: "Mutlak değer fonksiyonları",
+          cikti: "MAT.9.2.2",
+          soru: "Düz bir yolun başlangıcı 0. kilometre, bitişi 8. kilometredir. Yolun 3. kilometresinde bir sağlık noktası vardır. a) $x$ konumunun sağlık noktasına uzaklığını veren $d$ fonksiyonunu mutlak değerle ifade edip grafiğini aşağıdaki koordinat sisteminde çiziniz. b) Uzaklığın en büyük değerini ve bu değerin alındığı konumu bulunuz. c) Sağlık noktasına uzaklığı en çok 2 km olan konumları aralık biçiminde yazınız.",
+          izgara: { x: [0, 8], y: [0, 6], adlar: ["x (km)", "d(x) (km)"] },
+          cozum: [
+            "a) Sayı doğrusunda $x$ ile $3$ arasındaki uzaklık $|x - 3|$'tür. Yol 0. kilometreden 8. kilometreye kadar olduğundan $d(x) = |x - 3|$, tanım kümesi $[0, 8]$.",
+            "a) Mutlak değerin içini sıfır yap: $x = 3$ ve $d(3) = 0$. Grafiğin kırıldığı nokta $(3, 0)$'dır. Parçalı gösterim: $0 \\le x < 3$ için $d(x) = -(x - 3) = 3 - x$; $3 \\le x \\le 8$ için $d(x) = x - 3$.",
+            "a) Uçlardaki değerler: $d(0) = |-3| = 3$ ve $d(8) = |5| = 5$. $(0, 3)$ ile $(3, 0)$ noktalarını, sonra $(3, 0)$ ile $(8, 5)$ noktalarını doğru parçalarıyla birleştir. Grafik bu iki uçta biter.",
+            "b) $d$, $[0, 3]$ için azalan, $[3, 8]$ için artandır; en büyük değer uçlardan birindedir. $d(0) = 3$ ve $d(8) = 5$ olduğundan en büyük uzaklık 5 km'dir ve 8. kilometrede alınır.",
+            "c) Koşul: $|x - 3| \\le 2$. $3$'e uzaklığı en çok $2$ olan sayılar $3 - 2 = 1$ ile $3 + 2 = 5$ arasındadır. İşaret $\\le$ olduğundan uçlar dâhildir: $|1 - 3| = 2$ ve $|5 - 3| = 2$.",
+            "c) Aralık $[1, 5]$'tir; tamamı yolun üzerindedir, çünkü $0 \\le 1$ ve $5 \\le 8$.",
+          ],
+          cozumSekli: {
+            aciklama: "d(x) = |x − 3| grafiği, 0 ile 8 arasında: (0, 3), (3, 0) ve (8, 5) noktalarını birleştiren V",
+            boyut: [320, 250],
+            eksen: { x: [-0.8, 9.2], y: [-0.8, 6.6], adlar: ["x (km)", "d(x) (km)"] },
+            noktalar: { A: [0, 3], B: [3, 0], C: [8, 5] },
+            egriler: [{ f: (x) => Math.abs(x - 3), x: [0, 8], vurgu: true }],
+            isaretli: ["A", "B", "C"],
+            etiketMetni: { A: "(0, 3)", B: "(3, 0)", C: "(8, 5)" },
+            etiketYonu: { A: 45, B: 270, C: 90 },
+          },
+          cevap: "a) $d(x) = |x - 3|$, $0 \\le x \\le 8$; grafik $(0, 3)$, $(3, 0)$ ve $(8, 5)$ noktalarını birleştirir · b) En büyük uzaklık 5 km, 8. kilometrede · c) $[1, 5]$",
+          puanlama: "Kural (3), grafik (4), maksimum ve konum (4), aralık ve gerekçe (4).",
+        },
+        {
+          puan: 15,
+          konu: "Doğrusal fonksiyon problemleri",
+          cikti: "MAT.9.2.3",
+          soru: "İki atölyenin aynı tür defter için aldığı ücretler aşağıda verilmiştir. Her atölye bir kez sabit hazırlık ücreti ve her defter için sabit bir birim ücret almaktadır. $$\\begin{array}{l|ccc} \\text{Defter sayısı} & 10 & 20 & 30 \\\\ \\hline \\text{A atölyesi (TL)} & 260 & 420 & 580 \\\\ \\text{B atölyesi (TL)} & 340 & 460 & 580 \\end{array}$$ a) Her atölyenin $n$ defter için istediği toplam ücreti veren kuralı bulunuz. b) Bir öğrenci “30 defterde fiyatlar eşitse daha fazla defter aldığımızda da eşit olur.” diyor. Öğrencinin iddiasını tüm $n > 30$ değerleri için inceleyiniz.",
+          cozum: [
+            "a) A atölyesi: defter sayısı 10'dan 20'ye çıkınca ücret $420 - 260 = 160$ TL artıyor. Birim ücret $\\dfrac{160}{10} = 16$ TL'dir.",
+            "a) 10 defterin birim ücretleri $10 \\cdot 16 = 160$ TL tutar; sabit ücret $260 - 160 = 100$ TL'dir. Kural: $A(n) = 100 + 16n$.",
+            "a) B atölyesi: aynı aralıkta ücret $460 - 340 = 120$ TL artıyor. Birim ücret $\\dfrac{120}{10} = 12$ TL, sabit ücret $340 - 10 \\cdot 12 = 220$ TL'dir. Kural: $B(n) = 220 + 12n$.",
+            "a) Üçüncü sütunla kontrol: $A(30) = 100 + 480 = 580$ ve $B(30) = 220 + 360 = 580$.",
+            "b) İki ücretin farkına bak: $A(n) - B(n) = (100 + 16n) - (220 + 12n) = 4n - 120 = 4(n - 30)$.",
+            "b) $n > 30$ ise $n - 30 > 0$, dolayısıyla $4(n - 30) > 0$'dır: 30'dan fazla her defter sayısında A atölyesi daha pahalı, B atölyesi daha ucuzdur. Örneğin $A(40) = 740$ ve $B(40) = 700$.",
+            "b) Fark yalnızca $n = 30$ için sıfırdır; öğrencinin iddiası yanlıştır.",
+          ],
+          cevap: "a) $A(n) = 100 + 16n$, $B(n) = 220 + 12n$ · b) $A(n) - B(n) = 4(n - 30)$; $n > 30$ için fark pozitiftir, B atölyesi daha ucuzdur; iddia yanlıştır",
+          puanlama: "Birim ücretler (4), sabit ücretler (4), kurallar (2), farkın işareti (3), yorum (2).",
+        },
+        {
+          puan: 10,
+          konu: "Eşitsizlik problemleri",
+          cikti: "MAT.9.2.3",
+          soru: "Bir okul gezisi için otobüsün toplam ücreti 3600 TL'dir. Geziye katılan her öğrenci 180 TL ödeyecektir. Her öğrenci için ayrıca 45 TL müze bileti alınacaktır. Otobüste öğrenciler için 32 koltuk ayrılmıştır. a) Toplanan paranın otobüs ve müze giderlerini karşılaması için gereken en az öğrenci sayısını eşitsizlik kurarak bulunuz. b) Kapasiteyi de dikkate alarak olası öğrenci sayılarını yazınız. Bulduğunuz en küçük sayının neden yeterli olduğunu ve bir eksiğinin neden yetmediğini gösteriniz.",
+          cozum: [
+            "a) Öğrenci sayısı $n$ olsun. Toplanan para $180n$ TL'dir; giderler otobüs için 3600 TL, müze biletleri için $45n$ TL'dir.",
+            "a) $180n \\ge 3600 + 45n \\Rightarrow 135n \\ge 3600 \\Rightarrow n \\ge \\dfrac{3600}{135} = \\dfrac{80}{3}$.",
+            "a) $26 < \\dfrac{80}{3} < 27$ ve öğrenci sayısı tam sayı olduğundan en az 27 öğrenci gerekir.",
+            "b) Öğrenciler için 32 koltuk vardır: $n \\le 32$. Olası sayılar 27, 28, 29, 30, 31 ve 32'dir.",
+            "b) 27 öğrenci: müze biletinden sonra öğrenci başına $180 - 45 = 135$ TL kalır. $27 \\cdot 135 = 3645$ TL, 3600 TL'lik otobüs ücretini karşılar.",
+            "b) 26 öğrenci: $26 \\cdot 135 = 3510$ TL kalır; $3510 < 3600$ olduğundan otobüs ücretine yetmez.",
+          ],
+          cevap: "a) En az 27 öğrenci · b) 27, 28, 29, 30, 31, 32; 27 öğrenciyle biletlerden sonra 3645 TL kalır ve yeter, 26 öğrenciyle 3510 TL kalır ve yetmez",
+          puanlama: "Eşitsizlik (3), alt sınır (2), olası sayılar (2), iki değerin kontrolü (3).",
         },
       ],
     },
