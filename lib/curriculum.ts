@@ -185,7 +185,7 @@ export const TOPICS: Topic[] = [
 
   // ── 9. Sınıf · Nicelikler ve Değişimler ──
   { slug: "dogrusal-fonksiyonlar-9", title: "Doğrusal Fonksiyonlar", track: "9", unit: "nicelikler-degisimler-9", seoTitle: "Doğrusal Fonksiyon Nedir? Eğim, Grafik ve Örnekler (9. Sınıf)", seoDescription: "Doğrusal fonksiyon nedir? f(x) = ax + b'de eğim ve y kesişimi, doğrusal olan ve olmayan kurallar, y = 3 doğrusu, doğru orantı. 9. sınıf için 34 çözümlü soru.", summary: "Doğrusal fonksiyon, eğim ve grafiğinin nitel özellikleri.", minutes: 17, difficulty: "Orta", questionCount: 34, status: "published", keywords: ["eğim", "doğrusal"] },
-  { slug: "mutlak-deger-fonksiyonlari-9", title: "Mutlak Değer Fonksiyonları", track: "9", unit: "nicelikler-degisimler-9", summary: "Mutlak değer fonksiyonu, grafiği ve temel özellikleri.", minutes: 7, difficulty: "Orta", questionCount: 22, status: "published", keywords: ["mutlak değer"] },
+  { slug: "mutlak-deger-fonksiyonlari-9", title: "Mutlak Değer Fonksiyonları", track: "9", unit: "nicelikler-degisimler-9", summary: "Mutlak değer fonksiyonu, grafiği ve temel özellikleri.", minutes: 9, difficulty: "Orta", questionCount: 28, status: "published", keywords: ["mutlak değer"] },
   { slug: "birinci-derece-problemler-9", title: "Birinci Dereceden Denklem ve Eşitsizlik Problemleri", track: "9", unit: "nicelikler-degisimler-9", summary: "Doğrusal fonksiyonlarla ifade edilen denklem ve eşitsizlik problemleri.", minutes: 8, difficulty: "Orta", questionCount: 22, status: "published" },
 
   // ── 9. Sınıf · Algoritma ve Bilişim ──
