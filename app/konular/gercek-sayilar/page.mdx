@@ -5,7 +5,7 @@ export const metadata = topicMetadata("gercek-sayilar");
 
 <Konu slug="gercek-sayilar" />
 
-<p className="lead">*Sayılar* temasını, gerçek sayıların üzerinde işlem yaparken uyduğu **kurallarla** ve sayı doğrusunun parçaları olan **aralıklarla** tamamlıyoruz. Bu derste gerçek sayılarda işlem özelliklerini (değişme, birleşme, dağılma), işlem önceliğini; **açık/kapalı aralık** gösterimini ve **aralıklarla işlemleri** (birleşim, kesişim) öğreneceğiz. Aralıklar, eşitsizliklerin çözüm kümelerini ve fonksiyonların tanım kümelerini yazarken sürekli kullanacağın dildir. Bol örnek ve "Sıra Sende" alıştırmalarıyla pekiştireceğiz.</p>
+<p className="lead">*Sayılar* temasını, gerçek sayıların üzerinde işlem yaparken uyduğu **kurallarla** ve sayı doğrusunun parçaları olan **aralıklarla** tamamlıyoruz. Bu derste gerçek sayılarda işlem özelliklerini (değişme, birleşme, dağılma), sayı kümelerinin **kapalılığını**, işlem önceliğini; **açık/kapalı aralık** gösterimini, aralığın **küme gösterimini**, **aralıklarla işlemleri** (birleşim, kesişim, fark, tümleyen) ve aralıkların **mutlak değerle gösterimini** öğreneceğiz. Aralıklar, eşitsizliklerin çözüm kümelerini ve fonksiyonların tanım kümelerini yazarken sürekli kullanacağın dildir. Bol örnek ve "Sıra Sende" alıştırmalarıyla pekiştireceğiz.</p>
 
 ## 1. Gerçek Sayılarda İşlem Özellikleri
 
@@ -31,6 +31,40 @@ $17\cdot 25 + 17\cdot 75$ işlemini, dağılma özelliğini kullanarak pratik bi
 2. Parantezi hesapla: $17\cdot 100=1700$.
 
 <Cevap>$1700$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+### Kapalılık
+
+Bir kümedeki herhangi iki eleman bir işleme girdiğinde sonuç yine o kümenin elemanı oluyorsa küme **o işleme göre kapalıdır**. Kapalı olmadığını göstermek için kurala uymayan tek bir örnek yeter; buna **karşıt örnek** denir.
+
+| İşlem | Bu işleme göre kapalı olan kümeler |
+| --- | --- |
+| Toplama | $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ |
+| Çıkarma | $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ |
+| Çarpma | $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ |
+| Bölme | Dördü de kapalı değildir |
+
+Bu kümelerin elemanlarını [Kümeler ve Sayı Kümeleri](/konular/kumelerde-temel-kavramlar) dersinden hatırla.
+
+<Ornek>
+
+<Soru>
+
+$\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$ ve $\mathbb{R}$ kümelerinden hangileri çıkarma işlemine göre, hangileri bölme işlemine göre kapalıdır? Kapalı olmayanlar için birer karşıt örnek veriniz.
+
+</Soru>
+
+<Cozum>
+
+1. Çıkarma, $\mathbb{N}$: $5$ ve $9$ doğal sayıdır ama $5-9=-4$ doğal sayı değildir. $\mathbb{N}$ çıkarmaya göre kapalı değildir.
+2. Çıkarma, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$: iki tam sayının farkı tam sayı, iki rasyonel sayının farkı rasyonel sayı, iki gerçek sayının farkı gerçek sayıdır. Üçü de çıkarmaya göre kapalıdır.
+3. Bölme, $\mathbb{N}$ ve $\mathbb{Z}$: $3$ ve $8$ hem doğal sayı hem tam sayıdır; $3:8=\dfrac{3}{8}$ ise ne doğal sayıdır ne tam sayı. İkisi de bölmeye göre kapalı değildir.
+4. Bölme, $\mathbb{Q}$ ve $\mathbb{R}$: $6$ ve $0$ bu iki kümenin de elemanıdır; $6:0$ tanımsızdır, yani sonuç bu kümelerin bir elemanı olmaz. İkisi de bölmeye göre kapalı değildir.
+
+<Cevap>Çıkarmaya göre $\mathbb{Z}$, $\mathbb{Q}$ ve $\mathbb{R}$ kapalıdır, $\mathbb{N}$ kapalı değildir. Bölmeye göre dördü de kapalı değildir.</Cevap>
 
 </Cozum>
 
@@ -105,6 +139,44 @@ $-2\le x<5$ koşulunu aralık olarak yazınız ve aralığın türünü belirtin
 
 </Ornek>
 
+### Bir Aralığın Dört Gösterimi
+
+Aynı aralığı dört biçimde yazabilirsin: **cebirsel temsil** (eşitsizlik), **sayı doğrusu**, **aralık gösterimi** ve **küme gösterimi**. Küme gösteriminde koşul dik çizginin sağına yazılır ve $x$'in gerçek sayı olduğu belirtilir. $a<b$ olmak üzere:
+
+| Cebirsel temsil | Sayı doğrusu | Aralık | Küme gösterimi |
+| --- | --- | --- | --- |
+| $a<x<b$ | $a$ boş, $b$ boş nokta; arası taralı | $(a,b)$ | $\{x \mid a<x<b,\ x\in\mathbb{R}\}$ |
+| $a\le x<b$ | $a$ dolu, $b$ boş nokta; arası taralı | $[a,b)$ | $\{x \mid a\le x<b,\ x\in\mathbb{R}\}$ |
+| $a<x\le b$ | $a$ boş, $b$ dolu nokta; arası taralı | $(a,b]$ | $\{x \mid a<x\le b,\ x\in\mathbb{R}\}$ |
+| $a\le x\le b$ | $a$ dolu, $b$ dolu nokta; arası taralı | $[a,b]$ | $\{x \mid a\le x\le b,\ x\in\mathbb{R}\}$ |
+| $x<a$ | $a$ boş nokta; solu taralı | $(-\infty,a)$ | $\{x \mid x<a,\ x\in\mathbb{R}\}$ |
+| $x\ge b$ | $b$ dolu nokta; sağı taralı | $[b,\infty)$ | $\{x \mid x\ge b,\ x\in\mathbb{R}\}$ |
+
+Birinden ötekine geçerken baktığın şey uçlardır: $<$ ve $>$ boş nokta ve normal parantez, $\le$ ve $\ge$ dolu nokta ve köşeli parantez demektir. Küme gösteriminde eşitsizliği olduğu gibi yazarsın.
+
+<Ornek>
+
+<Soru>
+
+a) Bir sayı doğrusunda $-7$ noktası boş, $2$ noktası dolu işaretlenmiş ve ikisinin arası taranmıştır. Bu aralığı cebirsel temsil, aralık gösterimi ve küme gösterimiyle yazınız.
+
+b) $B=\{x \mid x\ge 11,\ x\in\mathbb{R}\}$ kümesini cebirsel temsil ve aralık gösterimiyle yazınız; sayı doğrusunda nasıl gösterileceğini söyleyiniz.
+
+</Soru>
+
+<Cozum>
+
+1. a) $-7$ boş nokta: uç hariç, işaret $<$. $2$ dolu nokta: uç dâhil, işaret $\le$. Cebirsel temsil: $-7<x\le 2$.
+2. a) Hariç uca normal, dâhil uca köşeli parantez: $(-7,\ 2]$. Küme gösterimi: $\{x \mid -7<x\le 2,\ x\in\mathbb{R}\}$.
+3. b) Dik çizginin sağındaki koşul cebirsel temsildir: $x\ge 11$.
+4. b) $11$ dâhil olduğundan köşeli parantez; sayılar sağa doğru sınırsız olduğundan öteki uç $\infty$: $[11,\ \infty)$. Sayı doğrusunda $11$ dolu nokta olur ve sağı taranır.
+
+<Cevap>a) $-7<x\le 2$; $(-7,\ 2]$; $\{x \mid -7<x\le 2,\ x\in\mathbb{R}\}$. b) $x\ge 11$; $[11,\ \infty)$; $11$ dolu nokta, sağı taralı.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
 ## 4. Aralıklarla İşlemler
 
 Aralıklar birer küme olduğundan **kesişim** ($\cap$) ve **birleşim** ($\cup$) alınabilir. En güvenli yol, iki aralığı **sayı doğrusunda** çizip ortak/toplam bölgeyi okumaktır.
@@ -144,6 +216,141 @@ $A=[1,\ 6]$ ve $B=(4,\ 9]$ için $A\cap B$ ve $A\cup B$ kümelerini bulunuz.
 <Altyazi>Şekil 2 — $A=[1,6]$ ve $B=(4,9]$ aynı sayı doğrusuna çizilir. **Örtüşen** bölge kesişimdir: $A\cap B=(4,\ 6]$. $4$ noktası $B$'de hariç olduğundan kesişimde de hariçtir (boş nokta).</Altyazi>
 
 </Figur>
+
+### Fark ve Tümleyen
+
+Aralıklarda iki işlem daha yapılır:
+
+- **Fark** $A\setminus B$: $A$'da olup $B$'de olmayan sayıların kümesi. "$A$ fark $B$" diye okunur.
+- **Tümleyen** $A'$: evrensel kümede olup $A$'da olmayan sayıların kümesi.
+
+Aralıklarla işlem yaparken **evrensel küme gerçek sayılar kümesidir**, yani $\mathbb{R}$. Bu yüzden $A'$, $A$'da olmayan bütün gerçek sayılardır.
+
+İkisinde de uç noktaya tek tek bak: uç, sonuç kümesinin tanımına uyuyor mu?
+
+<Ornek>
+
+<Soru>
+
+$A=[-8,\ 3]$ ve $B=(-1,\ 11)$ için $A\setminus B$ ve $B\setminus A$ kümelerini bulunuz.
+
+</Soru>
+
+<Ipucu>
+
+İki aralığı aynı sayı doğrusuna çiz. $A\setminus B$ için $A$'nın, $B$ ile örtüşen kısmını sil; geriye kalan farktır.
+
+</Ipucu>
+
+<Cozum>
+
+1. İki aralık $-1$ ile $3$ arasında örtüşür.
+2. $A\setminus B$: $A$'nın $-8$ ile $-1$ arasındaki kısmı kalır. $-8$, $A$'da var, $B$'de yok: dâhil. $-1$, $A$'da var; $B$'de ise yok, çünkü $B$'nin bu ucu açık: $-1$ de dâhil. Sonuç: $[-8,\ -1]$.
+3. $B\setminus A$: $B$'nin $3$ ile $11$ arasındaki kısmı kalır. $3$, $B$'de var ama $A$'da da var: hariç. $11$, $B$'de yok: hariç. Sonuç: $(3,\ 11)$.
+
+<Cevap>$A\setminus B=[-8,\ -1]$, $\;B\setminus A=(3,\ 11)$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Evrensel küme $\mathbb{R}$ olmak üzere $A=[-6,\ 15)$ aralığının tümleyenini bulunuz; cebirsel temsilini de yazınız.
+
+</Soru>
+
+<Cozum>
+
+1. $A$'nın cebirsel temsili $-6\le x<15$'tir. $A'$, bu koşulu sağlamayan gerçek sayılardır: $-6$'nın solundakiler ile $15$ ve sağındakiler.
+2. Sol parça: $-6$, $A$'da var; öyleyse $A'$'de yok. Parça $x<-6$, yani $(-\infty,\ -6)$.
+3. Sağ parça: $15$, $A$'da yok; öyleyse $A'$'de var. Parça $x\ge 15$, yani $[15,\ \infty)$.
+4. İki parça birleşimle yazılır: $A'=(-\infty,\ -6)\cup[15,\ \infty)$.
+
+<Cevap>$A'=(-\infty,\ -6)\cup[15,\ \infty)$; cebirsel temsili $x<-6$ veya $x\ge 15$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## 5. Aralıkların Mutlak Değer Gösterimi
+
+$|x-c|$, sayı doğrusunda $x$ ile $c$ arasındaki uzaklıktır. Bir aralığın tam ortasındaki sayıyı alırsan aralıktaki sayılar o sayıya en çok aralığın yarı uzunluğu kadar uzaktadır. Uçları sonlu olan açık ve kapalı aralıklar bu yüzden tek bir mutlak değerli eşitsizlikle yazılır. Mutlak değeri [Mutlak Değer Fonksiyonları](/konular/mutlak-deger-fonksiyonlari-9) dersinde bulursun.
+
+**Aralıktan eşitsizliğe.** $a<b$ olmak üzere orta nokta $c$ ve yarı uzunluk $d$ şöyle bulunur:
+
+$$c=\dfrac{a+b}{2},\qquad d=\dfrac{|a-b|}{2}$$
+
+- $(a,b)$ aralığı: $|x-c|<d$
+- $[a,b]$ aralığı: $|x-c|\le d$
+
+**Eşitsizlikten aralığa.** $d>0$ olmak üzere $c$'den $d$ birim sola ve sağa git; uçlar $c-d$ ve $c+d$ olur:
+
+- $|x-c|<d$ ise aralık $(c-d,\ c+d)$
+- $|x-c|\le d$ ise aralık $[c-d,\ c+d]$
+- $|x-c|>d$ ise $(-\infty,\ c-d)\cup(c+d,\ \infty)$
+- $|x-c|\ge d$ ise $(-\infty,\ c-d]\cup[c+d,\ \infty)$
+
+İlk ikisi $c$'ye yakın olan sayıları, son ikisi $c$'den uzak olan sayıları verir.
+
+<Ornek>
+
+<Soru>
+
+a) $[-9,\ 5]$ aralığını mutlak değerli eşitsizlik olarak yazınız.
+
+b) $(6,\ 18)$ aralığını mutlak değerli eşitsizlik olarak yazınız.
+
+</Soru>
+
+<Cozum>
+
+1. a) Orta nokta: $c=\dfrac{-9+5}{2}=\dfrac{-4}{2}=-2$.
+2. a) Yarı uzunluk: $d=\dfrac{|{-9}-5|}{2}=\dfrac{14}{2}=7$.
+3. a) Aralık kapalı olduğundan işaret $\le$: $|x-(-2)|\le 7$, yani $|x+2|\le 7$.
+4. b) Orta nokta: $c=\dfrac{6+18}{2}=12$. Yarı uzunluk: $d=\dfrac{|6-18|}{2}=\dfrac{12}{2}=6$.
+5. b) Aralık açık olduğundan işaret $<$: $|x-12|<6$.
+6. Kontrol: $-2-7=-9$ ve $-2+7=5$; $12-6=6$ ve $12+6=18$.
+
+<Cevap>a) $|x+2|\le 7$. b) $|x-12|<6$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+a) $|x-8|\le 3$ eşitsizliğini sağlayan gerçek sayıları aralık olarak yazınız.
+
+b) $|x+3|>10$ eşitsizliğini sağlayan gerçek sayıları aralık olarak yazınız.
+
+</Soru>
+
+<Ipucu>
+
+$|x+3|$ ifadesini $|x-(-3)|$ diye oku: uzaklığın ölçüldüğü sayı $-3$'tür.
+
+</Ipucu>
+
+<Cozum>
+
+1. a) $c=8$, $d=3$. Uçlar: $8-3=5$ ve $8+3=11$.
+2. a) İşaret $\le$ olduğundan uçlar dâhildir; örneğin $|5-8|=3$ ve $3\le 3$ doğrudur. Aralık: $[5,\ 11]$.
+3. b) $|x+3|=|x-(-3)|$ olduğundan $c=-3$, $d=10$. Uçlar: $-3-10=-13$ ve $-3+10=7$.
+4. b) İşaret $>$: $-3$'e uzaklığı $10$'dan büyük olan sayılar $-13$'ün solunda ve $7$'nin sağındadır. Uçlar hariçtir; örneğin $|{-13}+3|=10$ ve $10>10$ yanlıştır.
+5. b) Sonuç: $(-\infty,\ -13)\cup(7,\ \infty)$.
+
+<Cevap>a) $[5,\ 11]$. b) $(-\infty,\ -13)\cup(7,\ \infty)$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Aralıklarla ilgili öteki soru kalıplarını [gerçek sayılar soru tipleri](/soru-tipleri/gercek-sayilar) sayfasında bulabilirsin.
 
 ## Çözümlü Örnekler
 
@@ -424,6 +631,102 @@ $A=[1,\ 6)$, $\;B=(3,\ 9]$ ve $C=[2,\ 4]$ için $A\cap B\cap C$ aralığını bu
 3. Sonuç: $(3,\ 4]$ (bu aralık aynı anda üç koşulu da sağlar).
 
 <Cevap>$A\cap B\cap C=(3,\ 4]$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## Yazılıya Hazırlık: Açık Uçlu Sorular
+
+> Bu sorular birkaç basamaklıdır. Her basamağı gerekçesiyle yaz; sonra çözümü açıp karşılaştır.
+
+Yazılının kapsamını, örnek soruları ve denemeleri [9. sınıf matematik 2. yazılı](/yazili-sinavlar/9-sinif-matematik-2-yazili) sayfasında bulursun.
+
+<Ornek>
+
+<Soru>
+
+Evrensel küme $\mathbb{R}$ olmak üzere $A=[-10,\ 2)$ ve $B=[-3,\ 9]$ aralıkları veriliyor. Aşağıdaki kümeleri aralık gösterimiyle yazınız; her uç noktanın neden dâhil ya da hariç olduğunu belirtiniz.
+
+a) $A\cap B$
+
+b) $A\cup B$
+
+c) $A\setminus B$
+
+d) $B'$
+
+</Soru>
+
+<Cozum>
+
+1. a) İki aralık $-3$ ile $2$ arasında örtüşür. $-3$ ikisinde de var: dâhil. $2$, $A$'da yok: hariç. $A\cap B=[-3,\ 2)$.
+2. b) En soldaki uç $-10$, en sağdaki uç $9$'dur ve arada boşluk yoktur. $-10$, $A$'da var: dâhil. $9$, $B$'de var: dâhil. $A\cup B=[-10,\ 9]$.
+3. c) $A$'nın $B$ ile örtüşmeyen kısmı $-10$ ile $-3$ arasıdır. $-10$, $A$'da var, $B$'de yok: dâhil. $-3$, $B$'de var: hariç. $A\setminus B=[-10,\ -3)$.
+4. d) $B'$, $B$'de olmayan gerçek sayılardır. $-3$ ve $9$, $B$'de var; öyleyse ikisi de $B'$'de yok. $B'=(-\infty,\ -3)\cup(9,\ \infty)$.
+
+<Cevap>a) $[-3,\ 2)$. b) $[-10,\ 9]$. c) $[-10,\ -3)$. d) $(-\infty,\ -3)\cup(9,\ \infty)$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Sayı doğrusunda $6$ sayısına uzaklığı en çok $10$ birim olan gerçek sayıların kümesi $K$ olsun.
+
+a) $K$ kümesini mutlak değerli eşitsizlik olarak yazınız.
+
+b) $K$ kümesini aralık gösterimi, cebirsel temsil ve küme gösterimiyle yazınız.
+
+c) $6$ sayısına uzaklığı $10$ birimden fazla olan gerçek sayıları mutlak değerli eşitsizlik ve aralık olarak yazınız.
+
+d) c maddesindeki küme ile $K$ arasında nasıl bir ilişki vardır?
+
+</Soru>
+
+<Cozum>
+
+1. a) $x$ ile $6$ arasındaki uzaklık $|x-6|$'dır. "En çok $10$" demek $\le 10$ demektir: $|x-6|\le 10$.
+2. b) Uçlar: $6-10=-4$ ve $6+10=16$. İşaret $\le$ olduğundan uçlar dâhildir: $[-4,\ 16]$. Cebirsel temsil: $-4\le x\le 16$. Küme gösterimi: $\{x \mid -4\le x\le 16,\ x\in\mathbb{R}\}$.
+3. c) "Fazla" demek $>$ demektir: $|x-6|>10$. Bu sayılar $-4$'ün solunda ve $16$'nın sağındadır. $-4$ ve $16$'nın $6$'ya uzaklığı tam $10$'dur, $10$'dan fazla değildir: ikisi de hariç. Aralık: $(-\infty,\ -4)\cup(16,\ \infty)$.
+4. d) Bir gerçek sayının $6$'ya uzaklığı ya en çok $10$'dur ya da $10$'dan fazladır. c maddesindeki küme, $K$'de olmayan gerçek sayılardan oluşur: $K$'nin tümleyenidir.
+
+<Cevap>a) $|x-6|\le 10$. b) $[-4,\ 16]$; $-4\le x\le 16$; $\{x \mid -4\le x\le 16,\ x\in\mathbb{R}\}$. c) $|x-6|>10$; $(-\infty,\ -4)\cup(16,\ \infty)$. d) c maddesindeki küme $K'$'dir.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$A=\{-1,\ 0,\ 1\}$ kümesi veriliyor. $A$ kümesinin aşağıdaki işlemlere göre kapalı olup olmadığını gerekçesiyle yazınız.
+
+a) Toplama
+
+b) Çıkarma
+
+c) Çarpma
+
+</Soru>
+
+<Ipucu>
+
+Kapalı değil demek için tek bir karşıt örnek yeter. Kapalı demek için bu kümedeki bütün eleman çiftlerine bak.
+
+</Ipucu>
+
+<Cozum>
+
+1. a) $1$ ve $1$, $A$'nın elemanıdır; $1+1=2$ ise $A$'da yoktur. $A$ toplamaya göre kapalı değildir.
+2. b) $1$ ve $-1$, $A$'nın elemanıdır; $1-(-1)=2$ ise $A$'da yoktur. $A$ çıkarmaya göre kapalı değildir.
+3. c) Çarpanlardan biri $0$ ise çarpım $0$'dır. Kalan çarpımlar: $1\cdot 1=1$, $(-1)\cdot(-1)=1$, $1\cdot(-1)=-1$ ve $(-1)\cdot 1=-1$. Bütün sonuçlar $-1$, $0$ ya da $1$'dir, yani $A$'nın elemanıdır. $A$ çarpmaya göre kapalıdır.
+
+<Cevap>a) Kapalı değildir ($1+1=2$). b) Kapalı değildir ($1-(-1)=2$). c) Kapalıdır.</Cevap>
 
 </Cozum>
 
