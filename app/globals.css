@@ -992,6 +992,17 @@ section[id]{scroll-margin-top:90px}
 .dk-metin{flex:1}
 .dk-puan{flex:none;font-size:.82rem;color:#555;white-space:nowrap}
 .dk-bosluk{height:18px}
+/* a figure with a question, the blank grid to draw on, or the graph in the answer key */
+.dk-sekil{margin:10px 0 4px 26px;break-inside:avoid}
+.dk-parca{display:block;margin-top:2px}
+.dk-metin{min-width:0}
+.dk .katex-display{overflow-x:auto;overflow-y:hidden}
+.dk-sorular>li,.dk-cozumler>li{display:flow-root}
+@media(min-width:760px){.dk-sekil{float:right;margin:8px 0 8px 22px}}
+.dk-sekil svg{display:block;max-width:100%;height:auto}
+.dk-cikti{font-family:var(--mono);font-size:.78rem;font-weight:400;color:#555}
+.dk-puanlama{margin:4px 0 0;font-size:.92rem;color:#444}
+.deneme-etiket{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--coral-deep);margin:-4px 0 10px}
 .dk-toggle{position:absolute;opacity:0;pointer-events:none}
 .dk-toggle-label{cursor:pointer;display:inline-flex}
 .dk-key{display:none}
@@ -1019,6 +1030,11 @@ section[id]{scroll-margin-top:90px}
   .deneme .dk-title{font-size:14pt}
   .deneme .dk-key{display:block !important;break-before:page}
   .deneme .dk-cozumler ol li,.deneme .dk-cevap{font-size:10.5pt}
+  .deneme .dk-puanlama{font-size:9.5pt}
+  .deneme .dk-sekil{float:right;margin:2mm 0 2mm 8mm}
+  .deneme .dk-sekil svg{max-width:78mm;max-height:70mm;width:auto}
+  .deneme .dk-cozumler .dk-sekil svg{max-width:62mm;max-height:52mm}
+  .deneme .dk-bosluk{clear:none}
 }
 .yazili-deneme-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .yazili-deneme-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--paper-2)}

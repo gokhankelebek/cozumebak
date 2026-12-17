@@ -2,6 +2,27 @@ import Link from "next/link";
 import { getYazili, SEASON, SINAVLAR } from "@/lib/yazili";
 import { getDeneme, getDenemeler, denemePdfPath } from "@/lib/yazili-denemeler";
 import MathText from "@/components/quiz/MathText";
+import SoruSekli from "@/components/quiz/SoruSekli";
+import DenemeIzgara from "@/components/DenemeIzgara";
+
+// Splits a question into its stem and its parts ("a) …", "b) …") so each part
+// starts on its own line. The data keeps the parts inline; a split is only
+// made in front of "a) ", "b) " … in order, and never inside $…$.
+function parcalar(soru: string): string[] {
+  const out: string[] = [];
+  let rest = soru;
+  for (const harf of "abcde") {
+    const i = rest.search(new RegExp(`(^|\\s)${harf}\\) `));
+    if (i < 0) break;
+    const head = rest.slice(0, i);
+    if ((head.match(/\$/g)?.length ?? 0) % 2 === 1) return [soru]; // marker inside maths: leave as is
+    out.push(head);
+    rest = rest.slice(i).trimStart();
+  }
+  if (out.length < 2) return [soru]; // no parts, or a lone "a)"
+  out.push(rest);
+  return out.filter((t, j) => j > 0 || t.trim().length > 0);
+}
 
 // One printable practice exam: a real exam-paper layout (name line, points per
 // question, space to write) followed by the worked answer key. The same markup
@@ -14,7 +35,7 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
   const sinav = SINAVLAR[y.sinav ?? 1];
   const toplam = d.sorular.reduce((s, q) => s + q.puan, 0);
   const digerleri = getDenemeler(slug).filter((o) => o.no !== no);
-  const baslik = `${y.gradeLabel} Matematik ${sinav.term} · Deneme ${no}`;
+  const baslik = `${y.gradeLabel} Matematik ${sinav.term} · Deneme ${no}${d.etiket ? ` · ${d.etiket}` : ""}`;
 
   return (
     <main className="konu container yazili deneme">
@@ -31,6 +52,7 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
       <header className="konu-head no-print">
         <p className="eyebrow">{SEASON.year} · Yazdırılabilir deneme</p>
         <h1>{y.gradeLabel} Matematik {sinav.term} Deneme Sınavı {no}</h1>
+        {d.etiket && <p className="deneme-etiket">{d.etiket}</p>}
         <p className="lead">
           {d.sorular.length} açık uçlu soru, {toplam} puan, önerilen süre {d.sure} dakika. Kâğıdı
           yazdırıp gerçek sınav gibi çöz; adım adım çözümlü cevap anahtarı PDF&apos;in son
@@ -45,7 +67,7 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
           </Link>
           {digerleri.map((o) => (
             <Link key={o.no} className="btn btn-ghost" href={`/yazili-sinavlar/${slug}/deneme-${o.no}`}>
-              Deneme {o.no}
+              Deneme {o.no}{o.etiket ? ` · ${o.etiket}` : ""}
             </Link>
           ))}
         </div>
@@ -68,18 +90,37 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
             Sorular açık uçludur. Çözüm adımlarını yazınız; yalnızca sonucu yazılan sorulara tam
             puan verilmez.
           </p>
+          {d.not && <p className="dk-not">{d.not}</p>}
         </div>
 
         <ol className="dk-sorular">
           {d.sorular.map((q, i) => (
             <li key={i}>
-              <p className="dk-soru">
+              <div className="dk-soru">
                 <span className="dk-no">{i + 1}.</span>
                 <span className="dk-metin">
-                  <MathText text={q.soru} />
+                  {parcalar(q.soru).map((t, j) =>
+                    j === 0 ? (
+                      <MathText key={j} text={t} />
+                    ) : (
+                      <span key={j} className="dk-parca">
+                        <MathText text={t} />
+                      </span>
+                    ),
+                  )}
                 </span>
                 <span className="dk-puan">({q.puan} puan)</span>
-              </p>
+              </div>
+              {q.sekil && (
+                <figure className="dk-sekil">
+                  <SoruSekli sekil={q.sekil} />
+                </figure>
+              )}
+              {q.izgara && (
+                <figure className="dk-sekil">
+                  <DenemeIzgara x={q.izgara.x} y={q.izgara.y} adlar={q.izgara.adlar} />
+                </figure>
+              )}
               <div className="dk-bosluk" aria-hidden="true" />
             </li>
           ))}
@@ -100,7 +141,8 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
           {d.sorular.map((q, i) => (
             <li key={i}>
               <p className="dk-coz-head">
-                <span className="dk-no">{i + 1}.</span> {q.konu} <span className="dk-puan">({q.puan} puan)</span>
+                <span className="dk-no">{i + 1}.</span> {q.konu}
+                {q.cikti && <span className="dk-cikti"> · {q.cikti}</span>} <span className="dk-puan">({q.puan} puan)</span>
               </p>
               <ol>
                 {q.cozum.map((c, j) => (
@@ -109,9 +151,19 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
                   </li>
                 ))}
               </ol>
+              {q.cozumSekli && (
+                <figure className="dk-sekil">
+                  <SoruSekli sekil={q.cozumSekli} />
+                </figure>
+              )}
               <p className="dk-cevap">
                 <strong>Cevap:</strong> <MathText text={q.cevap} />
               </p>
+              {q.puanlama && (
+                <p className="dk-puanlama">
+                  <strong>Puanlama:</strong> <MathText text={q.puanlama} />
+                </p>
+              )}
             </li>
           ))}
         </ol>
