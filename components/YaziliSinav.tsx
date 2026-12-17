@@ -51,6 +51,32 @@ export default function YaziliSinav({ slug }: { slug: string }) {
 
       <p className="lead">{y.lead}</p>
 
+      {denemeler.length > 0 && (
+        <section aria-label="Denemelere hızlı erişim" className="yazili-hizli">
+          <p className="yh-title">
+            {denemeler.length} ücretsiz deneme · her biri {denemeler[0].sorular.length} açık uçlu soru, {denemeler[0].sure} dakika
+          </p>
+          <ul className="yazili-deneme-list">
+            {denemeler.map((d) => (
+              <li key={d.no}>
+                <span className="yd-ad">Deneme {d.no}</span>
+                <span className="yd-links">
+                  <Link className="btn btn-primary" href={`/yazili-sinavlar/${slug}/deneme-${d.no}`}>
+                    Sayfada aç
+                  </Link>
+                  <a className="btn btn-ghost" href={denemePdfPath(slug, d.no)} download>
+                    PDF indir
+                  </a>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="yh-note">
+            Çözümebak&apos;ın hazırladığı özgün çalışma sorularıdır; resmî MEB soruları değildir.
+          </p>
+        </section>
+      )}
+
       <section aria-label="Sınav takvimi" className="yazili-takvim">
         <h2>Sınav ne zaman?</h2>
         <p>{y.takvimNotu}</p>

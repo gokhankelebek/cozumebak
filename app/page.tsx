@@ -2,6 +2,7 @@ import Link from "next/link";
 import Math from "@/components/Math";
 import SearchBox from "@/components/SearchBox";
 import PostCard from "@/components/PostCard";
+import YaziliDuyuru from "@/components/YaziliDuyuru";
 import { TRACKS, unitsByTrack, trackStats } from "@/lib/curriculum";
 import { publishedPosts } from "@/lib/blog";
 
@@ -20,6 +21,9 @@ export default function Home() {
   return (
     <main>
       <section className="hero container">
+        <div className="sinav-duyuru-home reveal-up d1">
+          <YaziliDuyuru />
+        </div>
         <p className="eyebrow reveal-up d1">MEB Müfredatı · TYT · AYT</p>
         <h1 className="hero-title reveal-up d2">
           Konuyu öğren.

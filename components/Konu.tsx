@@ -3,6 +3,8 @@ import { getTopic, getUnit, trackMeta, breadcrumb } from "@/lib/curriculum";
 import { getQuizCount } from "@/lib/sorular";
 import { weightChip, isMaarifLeaving, MAARIF_NOTE } from "@/lib/examInsights";
 import JsonLd from "@/components/JsonLd";
+import YaziliDuyuru from "@/components/YaziliDuyuru";
+import { ortakSinavKonusu } from "@/lib/yazili";
 import { breadcrumbLd, learningResourceLd } from "@/lib/jsonLd";
 
 // Manifest-driven lesson header. The author writes only <Konu slug="..."/> at
@@ -64,6 +66,7 @@ export default function Konu({ slug }: { slug: string }) {
         )}
         {maarifLeaving && <p className="maarif-note">{MAARIF_NOTE}</p>}
       </header>
+      {ortakSinavKonusu(slug) && <YaziliDuyuru />}
     </>
   );
 }
