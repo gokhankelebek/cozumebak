@@ -516,24 +516,42 @@ export function yaziliBaslik(y: YaziliGrade): string {
     : `${y.gradeLabel} Matematik ${term} Konuları`;
 }
 
-// ── Ülke geneli ortak sınav duyurusu ─────────────────────────────────────────
-// A dated callout (components/YaziliDuyuru.tsx) shown under the title of the
-// lessons in this exam's kapsam and on the homepage. It hides itself on the
-// first build after the exam day; delete this block and its call sites then.
-export const ORTAK_SINAV = {
-  slug: "9-sinif-matematik-2-yazili",
-  gun: "6 Ocak",
+// ── Yazılı duyuruları ────────────────────────────────────────────────────────
+// Dated callouts (components/YaziliDuyuru.tsx) shown under the title of the
+// lessons and soru tipleri pages in an exam's kapsam; the 9. sınıf one is also
+// on the homepage. Each hides itself on the first build after `biter`; delete
+// the entry (and, when the list is empty, the call sites) then.
+export interface SinavDuyurusu {
+  /** The yazılı page the callout points at. */
+  slug: string;
+  baslik: string;
   /** First moment the callout is out of date (Türkiye time). */
-  biter: "2027-01-07T00:00:00+03:00",
-};
-
-export function ortakSinavAktif(now: Date = new Date()): boolean {
-  return now.getTime() < new Date(ORTAK_SINAV.biter).getTime();
+  biter: string;
 }
 
-/** Is this lesson in the ortak sınav's kapsam (and the callout still current)? */
-export function ortakSinavKonusu(topicSlug: string): boolean {
-  if (!ortakSinavAktif()) return false;
-  const y = getYazili(ORTAK_SINAV.slug);
-  return !!y && y.kapsam.some((k) => k.topic === topicSlug);
+export const SINAV_DUYURULARI: SinavDuyurusu[] = [
+  // Ülke geneli ortak sınav, 6 Ocak 2027.
+  { slug: "9-sinif-matematik-2-yazili", baslik: "6 Ocak matematik ortak yazılısına hazır mısın?", biter: "2027-01-07T00:00:00+03:00" },
+  // Okul düzeyinde ortak sınav: tarihini okul belirler (aralık sonu – ocak ilk yarısı), so no date in the text.
+  { slug: "10-sinif-matematik-2-yazili", baslik: "10. sınıf matematik 2. yazılısına hazır mısın?", biter: "2027-01-18T00:00:00+03:00" },
+];
+
+/** The callout shown on the homepage. */
+export const ANASAYFA_DUYURUSU = SINAV_DUYURULARI[0];
+
+export function duyuruAktif(d: SinavDuyurusu, now: Date = new Date()): boolean {
+  return now.getTime() < new Date(d.biter).getTime();
+}
+
+/**
+ * The current callout for a lesson (or its soru tipleri page), if any: the
+ * lesson must be in that exam's kapsam and belong to the exam's own grade, so
+ * a TYT lesson listed as background in a grade's kapsam gets none.
+ */
+export function sinavDuyurusu(topicSlug: string, topicTrack: string): SinavDuyurusu | undefined {
+  return SINAV_DUYURULARI.find((d) => {
+    if (!duyuruAktif(d)) return false;
+    const y = getYazili(d.slug);
+    return !!y && y.track === topicTrack && y.kapsam.some((k) => k.topic === topicSlug);
+  });
 }

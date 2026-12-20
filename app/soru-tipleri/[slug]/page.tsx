@@ -9,6 +9,8 @@ import SoruTipleri from "@/components/SoruTipleri";
 import JsonLd from "@/components/JsonLd";
 import { soruTipleriFaqLd } from "@/lib/jsonLd";
 import { SITE_URL } from "@/lib/seo";
+import YaziliDuyuru from "@/components/YaziliDuyuru";
+import { sinavDuyurusu } from "@/lib/yazili";
 
 // Static params: every topic that has a knowledge base gets a page.
 export function generateStaticParams() {
@@ -40,6 +42,7 @@ export default async function SoruTipleriPage({
   const unit = getUnit(topic.unit);
   const eyebrow = unit ? `${tm.label} · ${unit.title}` : tm.label;
   const examChip = weightChip(topic.unit);
+  const duyuru = sinavDuyurusu(slug, topic.track);
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -81,6 +84,7 @@ export default async function SoruTipleriPage({
           <Link href={`/konular/${slug}`}>Konu anlatımı →</Link>
         </div>
       </header>
+      {duyuru && <YaziliDuyuru duyuru={duyuru} />}
 
       <SoruTipleri slug={slug} />
     </main>
