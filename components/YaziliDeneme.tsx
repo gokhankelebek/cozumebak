@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getYazili, SEASON, SINAVLAR } from "@/lib/yazili";
-import { getDeneme, getDenemeler, denemePdfPath } from "@/lib/yazili-denemeler";
+import { getDeneme, getDenemeler, denemePdfPath, denemeOgrenciPdfPath } from "@/lib/yazili-denemeler";
 import MathText from "@/components/quiz/MathText";
 import SoruMetni from "@/components/SoruMetni";
 import SoruSekli from "@/components/quiz/SoruSekli";
@@ -20,7 +20,9 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
   const baslik = `${y.gradeLabel} Matematik ${sinav.term} · Deneme ${no}${d.etiket ? ` · ${d.etiket}` : ""}`;
 
   return (
-    <main className="konu container yazili deneme">
+    // #ogrenci: printed without the answer key (the student PDF). #cozumler: opens
+    // the answer key (the QR code on that PDF). Both are CSS :target rules.
+    <main className="konu container yazili deneme" id="ogrenci">
       <nav className="crumb no-print">
         <Link href="/">Anasayfa</Link>
         {" › "}
@@ -37,12 +39,16 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
         {d.etiket && <p className="deneme-etiket">{d.etiket}</p>}
         <p className="lead">
           {d.sorular.length} açık uçlu soru, {toplam} puan, önerilen süre {d.sure} dakika. Kâğıdı
-          yazdırıp gerçek sınav gibi çöz; adım adım çözümlü cevap anahtarı PDF&apos;in son
-          sayfalarında. Öğretmenler sınıfta serbestçe çoğaltıp kullanabilir.
+          yazdırıp gerçek sınav gibi çöz. Çözümlü PDF&apos;in son sayfalarında adım adım cevap
+          anahtarı var; öğrenci PDF&apos;inde anahtar yok, çözümlere giden bir QR kod var.
+          Öğretmenler sınıfta serbestçe çoğaltıp kullanabilir.
         </p>
         <div className="deneme-actions">
           <a className="btn btn-primary" href={denemePdfPath(slug, no)} download>
-            PDF indir
+            Çözümlü PDF
+          </a>
+          <a className="btn btn-ghost" href={denemeOgrenciPdfPath(slug, no)} download>
+            Öğrenci PDF (anahtarsız)
           </a>
           <Link className="btn btn-ghost" href={`/yazili-sinavlar/${slug}`}>
             Konular ve örnek sorular
@@ -99,8 +105,20 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
             </li>
           ))}
         </ol>
+        <div className="dk-qr">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/yazili/qr/${slug}-deneme-${no}.svg`} alt="Çözümler için QR kod" width={96} height={96} />
+          <p>
+            <strong>Adım adım çözümler</strong>
+            <br />
+            Sınavı bitirince kodu telefonunla okut ya da şu adresi aç:
+            <br />
+            cozumebak.com/yazili-sinavlar/{slug}/deneme-{no}
+          </p>
+        </div>
       </article>
 
+      <span id="cozumler" />
       <input type="checkbox" id="dk-key-toggle" className="dk-toggle no-print" />
       <label htmlFor="dk-key-toggle" className="btn btn-ghost dk-toggle-label no-print">
         Cevap anahtarını göster / gizle

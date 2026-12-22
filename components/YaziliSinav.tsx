@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getYazili, digerYazili, yaziliBaslik, SEASON, SINAVLAR } from "@/lib/yazili";
 import { getOrnekSorular } from "@/lib/yazili-ornek";
-import { getDenemeler, denemePdfPath } from "@/lib/yazili-denemeler";
+import { getDenemeler, denemePdfPath, denemeOgrenciPdfPath } from "@/lib/yazili-denemeler";
 import { getSenaryolar, senaryoToplamlari } from "@/lib/yazili-senaryo";
 import { getTopic } from "@/lib/curriculum";
 import { getSoruTipleri } from "@/lib/soru-tipleri";
@@ -76,6 +76,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
             ))}
           </ul>
           <p className="yh-note">
+            Öğretmenler için <a href="#deneme-sinavlari">cevap anahtarsız öğrenci PDF&apos;leri</a> aşağıda.{" "}
             Çözümebak&apos;ın hazırladığı özgün çalışma sorularıdır; resmî MEB soruları değildir.
           </p>
         </section>
@@ -236,8 +237,9 @@ export default function YaziliSinav({ slug }: { slug: string }) {
           <h2>Yazdırılabilir deneme sınavları (PDF)</h2>
           <p className="yazili-kapsam-note">
             Gerçek yazılı kâğıdı düzeninde, {denemeler[0].sorular.length} açık uçlu soruluk denemeler.
-            Her PDF&apos;in sonunda adım adım çözümlü cevap anahtarı var. Ücretsizdir; öğretmenler
-            sınıfta çoğaltıp kullanabilir.
+            Çözümlü PDF&apos;in sonunda adım adım cevap anahtarı var. Öğrenci PDF&apos;inde anahtar
+            yok; son sayfadaki QR kod çözümlere götürür. Ücretsizdir; öğretmenler sınıfta
+            çoğaltıp kullanabilir.
           </p>
           <ul className="yazili-deneme-list">
             {denemeler.map((d) => (
@@ -250,7 +252,10 @@ export default function YaziliSinav({ slug }: { slug: string }) {
                 </span>
                 <span className="yd-links">
                   <a className="btn btn-primary" href={denemePdfPath(slug, d.no)} download>
-                    PDF indir
+                    Çözümlü PDF
+                  </a>
+                  <a className="btn btn-ghost" href={denemeOgrenciPdfPath(slug, d.no)} download>
+                    Öğrenci PDF
                   </a>
                   <Link className="btn btn-ghost" href={`/yazili-sinavlar/${slug}/deneme-${d.no}`}>
                     Sayfada aç

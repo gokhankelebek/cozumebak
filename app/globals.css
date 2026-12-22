@@ -1007,6 +1007,12 @@ section[id]{scroll-margin-top:90px}
 .dk-toggle-label{cursor:pointer;display:inline-flex}
 .dk-key{display:none}
 .dk-toggle:checked~.dk-key{display:block}
+/* arriving from the QR code (#cozumler) the key starts open and the button closes it */
+#cozumler{scroll-margin-top:90px}
+#cozumler:target~.dk-key{display:block}
+#cozumler:target~.dk-toggle:checked~.dk-key{display:none}
+.dk-qr{display:none}
+.yh-note a{color:var(--coral-deep);text-decoration:underline}
 .dk-cozumler>li{margin:0 0 16px;break-inside:avoid}
 .dk-coz-head{margin:0 0 4px;font-weight:600}
 .dk-cozumler ol{margin:0;padding-left:22px}
@@ -1032,6 +1038,12 @@ section[id]{scroll-margin-top:90px}
   .deneme .dk-meta{font-size:9.5pt}
   .deneme .dk-title{font-size:14pt}
   .deneme .dk-key{display:block !important;break-before:page}
+  /* student copy: no key, a QR code to the solutions after the last question */
+  #ogrenci:target .dk-key{display:none !important}
+  #ogrenci:target .dk-qr{display:flex;align-items:center;gap:4mm;border-top:1px solid #999;padding-top:1.5mm;margin-top:1mm;break-inside:avoid}
+  #ogrenci:target .dk-bosluk{height:27mm}
+  .dk-qr img{width:21mm;height:21mm}
+  .dk-qr p{margin:0;font-size:9pt;line-height:1.4;color:#222}
   .deneme .dk-cozumler ol li,.deneme .dk-cevap{font-size:10.5pt}
   .deneme .dk-puanlama{font-size:9.5pt}
   .deneme .dk-sekil{float:right;margin:2mm 0 2mm 8mm}
