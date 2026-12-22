@@ -1377,3 +1377,8 @@ export function getDeneme(slug: string, no: number): Deneme | undefined {
 export function denemePdfPath(slug: string, no: number): string {
   return `/yazili/${slug}-deneme-${no}.pdf`;
 }
+
+/** The same paper without the answer key, with a QR code to the solutions page. */
+export function denemeOgrenciPdfPath(slug: string, no: number): string {
+  return `/yazili/${slug}-deneme-${no}-ogrenci.pdf`;
+}
