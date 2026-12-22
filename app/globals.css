@@ -285,6 +285,12 @@ table.rules tbody tr:nth-child(even),.konu table tbody tr:nth-child(even){backgr
 .hint-panel .inner p{margin:0}
 .solve-panel .inner{background:var(--solve-tint);border:1px solid rgba(15,138,95,.3);border-left:4px solid var(--solve);border-radius:12px;padding:6px 24px 20px}
 
+/* işaret tablosu (components/DogrusalIsaretTablosu.tsx) */
+.isaret-tablosu{display:grid;grid-template-columns:auto auto 1fr auto 1fr auto;max-width:420px;margin:14px 0 20px;background:var(--paper-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;color:var(--ink)}
+.isaret-tablosu>span{display:flex;align-items:center;justify-content:center;padding:8px 5px;min-width:0}
+.isaret-tablosu>.it-ad{padding:8px 10px;border-right:1.5px solid var(--ink)}
+.isaret-tablosu>.it-alt{border-top:1.5px solid var(--ink)}
+.isaret-tablosu>.it-isaret{grid-column:span 2}
 /* a plain markdown numbered list inside a solution becomes numbered steps */
 /* --step0 is set by the mdx ol override when a list resumes after a table or figure (start="N") */
 .solve-panel .inner ol{counter-reset:step var(--step0,0);list-style:none;padding:0;margin:14px 0 0}
