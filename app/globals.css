@@ -1012,7 +1012,10 @@ section[id]{scroll-margin-top:90px}
 .dk-cozumler ol{margin:0;padding-left:22px}
 .dk-cozumler ol li{margin:0 0 4px;line-height:1.75;font-size:.98rem}
 .dk-cevap{margin:6px 0 0;font-size:.98rem}
-@media(max-width:560px){.dk{padding:18px 16px}.dk-fields{grid-template-columns:1fr 1fr}.dk-soru{flex-wrap:wrap}}
+@media(max-width:560px){.dk{padding:18px 16px}.dk-fields{grid-template-columns:1fr 1fr}.dk-soru{flex-wrap:wrap}
+  /* the question takes the full line and its points go below, so a data table is not squeezed */
+  .dk-metin{flex:1 1 calc(100% - 34px)}.dk-puan{margin-left:26px}.dk-coz-head .dk-puan{margin-left:0}
+  .dk .katex-display{padding:12px 8px;margin:12px 0;font-size:.7em}}
 
 @page{size:A4;margin:15mm 15mm 17mm;@bottom-center{content:"cozumebak.com  ·  sayfa " counter(page) " / " counter(pages);font-family:"Hanken Grotesk",sans-serif;font-size:8pt;color:#666}}
 @media print{
