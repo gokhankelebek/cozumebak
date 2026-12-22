@@ -218,6 +218,19 @@ export const ORNEK_SORULAR: Record<string, OrnekSoru[]> = {
       cevap: "$a = 2$ veya $a = 7$",
     },
     {
+      konu: "Fonksiyon olma şartları",
+      soru: "$f$ ilişkisinin tanım kümesi $[-2, 3]$, değer kümesi $[0, 25]$ ve kuralı $y = 5x + 7$'dir. $g$ ilişkisinin tanım kümesi $[-5, 6]$, değer kümesi $\\mathbb{R}$'dir; grafiği, uç noktaları dahil iki doğru parçasından oluşur: biri $(-5, -2)$ ile $(1, 4)$ noktalarını, diğeri $(1, 2)$ ile $(6, -3)$ noktalarını birleştirir. a) $f$ bir fonksiyon mudur? Gerekçesiyle açıklayınız. b) $g$ bir fonksiyon mudur? Gerekçesiyle açıklayınız. c) $g$'nin grafiğinden yalnızca $(1, 2)$ noktası çıkarılırsa elde edilen $h$ ilişkisi, aynı tanım ve değer kümeleriyle bir fonksiyon olur mu? Olursa görüntü kümesini bulunuz.",
+      cozum: [
+        "Önce şartı yaz: tanım kümesindeki her elemanın değer kümesinde bir ve yalnız bir karşılığı olmalıdır. Karşılığı olmayan ya da birden fazla karşılığı olan tek bir eleman bile bu şartı bozar.",
+        "a) Kural her $x$ için tek bir $y$ verir; ama bu $y$ değer kümesinde de olmalıdır. Tanım kümesinin sol ucunu dene: $x = -2$ için $y = 5 \\cdot (-2) + 7 = -3$.",
+        "$-3 \\notin [0, 25]$ olduğundan tanım kümesindeki $x = -2$ elemanının değer kümesinde karşılığı yoktur. $f$ fonksiyon değildir.",
+        "b) İki doğru parçasının da $x = 1$'de bir ucu vardır: $(1, 4)$ ve $(1, 2)$ noktalarının ikisi de grafiktedir. Tanım kümesindeki $x = 1$ elemanı hem $4$ hem $2$ ile, yani birden fazla elemanla eşleşir. $g$ fonksiyon değildir.",
+        "c) $(1, 2)$ çıkarılınca $x = 1$'in tek karşılığı $4$ olur. Birinci parça $[-5, 1]$ aralığındaki, ikinci parça $(1, 6]$ aralığındaki her $x$ için tek bir $y$ verir. Bu iki aralığın ortak elemanı yoktur ve birleşimleri tanım kümesi $[-5, 6]$'dır. Her elemanın $\\mathbb{R}$'de bir ve yalnız bir karşılığı olduğundan $h$ bir fonksiyondur.",
+        "Görüntü kümesi için $y$ değerlerine bak: birinci parçada $y$, $[-2, 4]$ aralığındaki; ikinci parçada $(1, 2)$ noktası olmadığı için $[-3, 2)$ aralığındaki bütün değerleri alır. Görüntü kümesi bu ikisinin birleşimidir: $[-2, 4] \\cup [-3, 2) = [-3, 4]$.",
+      ],
+      cevap: "a) Fonksiyon değildir; $x = -2$'nin değer kümesinde karşılığı yoktur · b) Fonksiyon değildir; $x = 1$'in iki karşılığı vardır · c) Fonksiyondur; görüntü kümesi $[-3, 4]$",
+    },
+    {
       konu: "Karesel fonksiyonlar",
       soru: "$f(x) = x^2 - 6x + 5$ fonksiyonunun a) tepe noktasını, b) $x$ eksenini kestiği noktaları, c) en küçük değerini bulunuz.",
       cozum: [

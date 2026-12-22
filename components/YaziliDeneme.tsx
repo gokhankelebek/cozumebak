@@ -2,27 +2,9 @@ import Link from "next/link";
 import { getYazili, SEASON, SINAVLAR } from "@/lib/yazili";
 import { getDeneme, getDenemeler, denemePdfPath } from "@/lib/yazili-denemeler";
 import MathText from "@/components/quiz/MathText";
+import SoruMetni from "@/components/SoruMetni";
 import SoruSekli from "@/components/quiz/SoruSekli";
 import DenemeIzgara from "@/components/DenemeIzgara";
-
-// Splits a question into its stem and its parts ("a) …", "b) …") so each part
-// starts on its own line. The data keeps the parts inline; a split is only
-// made in front of "a) ", "b) " … in order, and never inside $…$.
-function parcalar(soru: string): string[] {
-  const out: string[] = [];
-  let rest = soru;
-  for (const harf of "abcde") {
-    const i = rest.search(new RegExp(`(^|\\s)${harf}\\) `));
-    if (i < 0) break;
-    const head = rest.slice(0, i);
-    if ((head.match(/\$/g)?.length ?? 0) % 2 === 1) return [soru]; // marker inside maths: leave as is
-    out.push(head);
-    rest = rest.slice(i).trimStart();
-  }
-  if (out.length < 2) return [soru]; // no parts, or a lone "a)"
-  out.push(rest);
-  return out.filter((t, j) => j > 0 || t.trim().length > 0);
-}
 
 // One printable practice exam: a real exam-paper layout (name line, points per
 // question, space to write) followed by the worked answer key. The same markup
@@ -99,15 +81,7 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
               <div className="dk-soru">
                 <span className="dk-no">{i + 1}.</span>
                 <span className="dk-metin">
-                  {parcalar(q.soru).map((t, j) =>
-                    j === 0 ? (
-                      <MathText key={j} text={t} />
-                    ) : (
-                      <span key={j} className="dk-parca">
-                        <MathText text={t} />
-                      </span>
-                    ),
-                  )}
+                  <SoruMetni text={q.soru} />
                 </span>
                 <span className="dk-puan">({q.puan} puan)</span>
               </div>
