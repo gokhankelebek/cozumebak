@@ -7,6 +7,7 @@ import { getTopic } from "@/lib/curriculum";
 import { getSoruTipleri } from "@/lib/soru-tipleri";
 import JsonLd from "@/components/JsonLd";
 import MathText from "@/components/quiz/MathText";
+import SoruMetni from "@/components/SoruMetni";
 import { yaziliBreadcrumbLd, yaziliLd, yaziliFaqLd } from "@/lib/jsonLd";
 
 // Manifest-driven first-term exam-prep page for one grade. All content comes
@@ -212,7 +213,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
                 <h3>
                   Soru {i + 1} <span className="yo-konu">{o.konu}</span>
                 </h3>
-                <p className="yo-soru"><MathText text={o.soru} /></p>
+                <div className="yo-soru"><SoruMetni text={o.soru} /></div>
                 <details>
                   <summary>Çözümü göster</summary>
                   <ol className="yo-cozum">
