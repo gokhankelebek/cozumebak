@@ -1941,6 +1941,29 @@ export const DERS_SEKILLERI = {
     bosNoktalar: ["P"],
     gizli: ["P", "L"],
   },
+  // f(x) = 80 − 2x and g(x) = 15 + 3x on [0, 25]. The engine uses one scale for
+  // both axes, so heights are drawn at a quarter (80 → 20); labels show real values.
+  IkiDogruKesim: {
+    aciklama: "Zaman (dakika) ile şarj yüzdesi grafiği: 80'den inen f doğru parçası ile 15'ten çıkan g doğru parçası A(13, 54) noktasında kesişiyor; yatay eksende 13 (hariç) ile 25 (dahil) arası kalın",
+    boyut: [320, 280],
+    eksen: { x: [-3, 31], y: [-3, 26], adlar: ["x (dk)", "Şarj (%)"] },
+    noktalar: { A: [13, 13.5], K: [13, 0], S: [25, 0], Y: [0, 13.5], F0: [0, 20], G0: [0, 3.75], F1: [25, 7.5], G1: [25, 22.5] },
+    egriler: [
+      { f: (x) => (80 - 2 * x) / 4, x: [0, 25], vurgu: true, metin: "f", metinX: 5, metinYonu: 60 },
+      { f: (x) => (15 + 3 * x) / 4, x: [0, 25], metin: "g", metinX: 21, metinYonu: 135 },
+    ],
+    dogrular: [
+      { p: ["A", "K"], kesik: true },
+      { p: ["A", "Y"], kesik: true },
+      { p: ["G1", "S"], kesik: true },
+      { p: ["K", "S"], vurgu: true },
+    ],
+    isaretli: ["A", "F0", "G0", "F1", "G1", "S"],
+    bosNoktalar: ["K"],
+    etiketMetni: { K: "13", S: "25", Y: "54", F0: "80", G0: "15" },
+    etiketYonu: { A: 90, K: 270, S: 270, Y: 180, F0: 180, G0: 180 },
+    gizli: ["F1", "G1"],
+  },
   DiziSayiDogrusu: {
     aciklama: "Sayı doğrusunda 2, 5, 8, 11, 14 aritmetik dizisinin terimleri; ardışık terimler arası fark 3",
     boyut: [330, 120],

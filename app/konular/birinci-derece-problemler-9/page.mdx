@@ -1,11 +1,11 @@
 import { topicMetadata } from "@/lib/seo";
-import { EsitsizlikCozum } from "@/components/figures/EsitsizlikCozumFig";
+import { EsitsizlikCozum, IkiDogruKesim } from "@/components/figures/EsitsizlikCozumFig";
 
 export const metadata = topicMetadata("birinci-derece-problemler-9");
 
 <Konu slug="birinci-derece-problemler-9" />
 
-<p className="lead">*Nicelikler ve Değişimler* temasını, öğrendiğimiz doğrusal ilişkileri **gerçek hayat problemlerine** uygulayarak tamamlıyoruz. Bu derste bir durumu **bilinmeyenle modellemeyi**, kurduğumuz **birinci dereceden denklemi** çözmeyi ve "en az / en çok / yeterli" gibi ifadeler içeren durumları **eşitsizlikle** çözmeyi öğreneceğiz. Buradaki beceri — sözel ifadeyi matematiğe çevirmek — sınavların ve günlük hayatın en çok işe yarayan parçasıdır. Bol örnek ve "Sıra Sende" alıştırmalarıyla pekiştireceğiz.</p>
+<p className="lead">*Nicelikler ve Değişimler* temasını, öğrendiğimiz doğrusal ilişkileri **gerçek hayat problemlerine** uygulayarak tamamlıyoruz. Bu derste bir durumu **bilinmeyenle modellemeyi**, kurduğumuz **birinci dereceden denklemi** çözmeyi, "en az / en çok / yeterli" gibi ifadeler içeren durumları **eşitsizlikle** çözmeyi, **iki doğrusal fonksiyonu** cebirle ve grafikle karşılaştırmayı, **işaret tablosu** kurmayı ve uzaklık ya da hata payı içeren problemleri **mutlak değerli denklem ve eşitsizlikle** çözmeyi öğreneceğiz. Hepsinde ilk iş aynı: sözel ifadeyi matematiğe çevirmek. Bol örnek ve "Sıra Sende" alıştırmalarıyla pekiştireceğiz.</p>
 
 ## 1. Problemi Denklemle Modelleme
 
@@ -69,7 +69,7 @@ Sabit açılış ücreti $b$, km başına ücret eğim $a$'dır. Sonra $f(x)=69$
 
 ## 3. Eşitsizlikle Modelleme
 
-"En az", "en çok", "yeterli", "geçmek için" gibi ifadeler bir **eşitsizliğe** işaret eder. Eşitsizlikte de denklem gibi çözülür; tek fark: **negatif sayı ile çarpıp bölerken eşitsizlik yönü ters döner**.
+"En az", "en çok", "yeterli", "geçmek için" gibi ifadeler bir **eşitsizliğe** işaret eder. Eşitsizlik de denklem gibi çözülür; tek fark: **negatif sayı ile çarpıp bölerken eşitsizlik yönü ters döner**.
 
 | İfade | Sembol |
 |---|---|
@@ -126,6 +126,172 @@ $3-2x>7$ eşitsizliğini çözünüz.
 <Altyazi>Şekil 1 — $x<-2$ eşitsizliğinin çözüm kümesi. Uç nokta $-2$ **boş** (dahil değil, kesin küçüktür) işaretlenir; ok yönü $-2$'den küçük tüm sayıları kapsar.</Altyazi>
 
 </Figur>
+
+## 4. İki Doğrusal Fonksiyonu Karşılaştırma
+
+Bazı problemlerde iki nicelik birlikte değişir ve şu iki şey sorulur: ne zaman **eşitler**, ne zaman biri ötekinden **az**? Her nicelik için bir doğrusal fonksiyon yaz: $a\neq c$ olmak üzere $f(x)=ax+b$ ve $g(x)=cx+d$.
+
+- $f(x)=g(x)$ → **birinci dereceden bir bilinmeyenli denklem**.
+- $f(x)<g(x)$, $f(x)\le g(x)$, $f(x)>g(x)$, $f(x)\ge g(x)$ → **birinci dereceden bir bilinmeyenli eşitsizlik**.
+
+Aynı soruların grafikte de karşılığı vardır:
+
+- Denklemin çözümü, iki grafiğin **kesim noktasının** apsisidir. Kesim noktasının ordinatı, iki fonksiyonun o andaki ortak değeridir.
+- $f(x)<g(x)$ eşitsizliğinin çözümü, $f$'nin grafiğinin $g$'nin grafiğinden **aşağıda** kaldığı $x$ değerleridir.
+
+<Ornek>
+
+<Soru>
+
+Bir telefonun şarjı $\%80$'dir ve video izlenirken dakikada $2$ yüzde puanı azalıyor. Aynı anda prize takılan bir tabletin şarjı $\%15$'tir ve dakikada $3$ puan artıyor. İki cihaz $25$ dakika boyunca izleniyor.
+
+a) $x$ dakika sonraki şarj yüzdelerini veren fonksiyonları yazınız.
+
+b) Şarjlar kaçıncı dakikada eşit olur?
+
+c) Telefonun şarjının tabletinkinden az olduğu zaman aralığını bulunuz.
+
+</Soru>
+
+<Cozum>
+
+1. a) Telefon: başlangıç $80$, dakikadaki değişim $-2$; $f(x)=80-2x$. Tablet: başlangıç $15$, dakikadaki değişim $3$; $g(x)=15+3x$. İkisinin de tanım kümesi $[0,\ 25]$.
+2. b) Eşitle: $80-2x=15+3x\Rightarrow 65=5x\Rightarrow x=13$.
+3. b) Kontrol: $f(13)=80-26=54$ ve $g(13)=15+39=54$.
+4. c) Eşitsizliği kur: $80-2x<15+3x\Rightarrow -5x<-65$.
+5. c) $-5$ ile böl, yön ters döner: $x>13$. Süre en çok $25$ dakika olduğundan aralık $(13,\ 25]$.
+
+<Cevap>a) $f(x)=80-2x$, $g(x)=15+3x$. b) $13$. dakikada; ikisi de $\%54$. c) $(13,\ 25]$ (dakika).</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Şimdi aynı cevabı grafikten oku.
+
+<Figur>
+
+<IkiDogruKesim />
+
+<Altyazi>Şekil 2 — $f(x)=80-2x$ (telefon) ve $g(x)=15+3x$ (tablet). Grafikler $A(13,\ 54)$ noktasında kesişir. Yatay eksende kalın çizilen $(13,\ 25]$ aralığında $f$'nin grafiği $g$'ninkinden aşağıdadır.</Altyazi>
+
+</Figur>
+
+$A$'nın apsisi $13$, b maddesindeki denklemin çözümüdür; ordinatı $54$, ortak şarj yüzdesidir. $A$'nın solunda telefonun grafiği yukarıda, sağında aşağıdadır. $13$'te iki değer eşit olduğu için $<$ sağlanmaz, bu yüzden o uç boş noktadır.
+
+İki tarife ya da iki birikim karşılaştıran örnekler [denklem ve eşitsizlik problemleri soru tipleri](/soru-tipleri/birinci-derece-problemler-9) sayfasındadır.
+
+## 5. İşaret Tablosu: $f(x)<0$ ve $f(x)>0$
+
+$g(x)=0$ alırsan $g$'nin grafiği $x$ ekseninin kendisi olur. O zaman $f(x)=g(x)$ denklemi $f(x)=0$, $f(x)<g(x)$ eşitsizliği $f(x)<0$ biçimine gelir. Sorulan şey de değişir: $f$ nerede sıfır, nerede negatif, nerede pozitif?
+
+$a\neq 0$ olmak üzere $f(x)=ax+b$ fonksiyonunun **sıfırı** $x=-\dfrac{b}{a}$'dır ([Doğrusal Fonksiyonlar](/konular/dogrusal-fonksiyonlar-9) dersi). İşaret yalnızca bu noktada değişir. **İşaret tablosu** bunu tek bakışta gösterir.
+
+$a>0$ ise $f$ artandır; işaret negatiften pozitife geçer:
+
+<DogrusalIsaretTablosu sifir="-\dfrac{b}{a}" isaret="-+" />
+
+$a<0$ ise $f$ azalandır; işaret pozitiften negatife geçer:
+
+<DogrusalIsaretTablosu sifir="-\dfrac{b}{a}" isaret="+-" />
+
+<Ornek>
+
+<Soru>
+
+$f:\mathbb{R}\to\mathbb{R}$, $f(x)=-7x+56$ fonksiyonunun işaret tablosunu yapınız. $f(x)<0$ ve $f(x)\ge 0$ eşitsizliklerinin çözüm aralıklarını yazınız.
+
+</Soru>
+
+<Cozum>
+
+1. Sıfırı bul: $-7x+56=0\Rightarrow 7x=56\Rightarrow x=8$.
+2. $a=-7<0$ olduğundan $f$ azalandır: $8$'in solunda pozitif, sağında negatiftir. İşaret tablosu: <DogrusalIsaretTablosu sifir="8" isaret="+-" />
+3. $f(x)<0$ için tablonun $-$ olan kısmını al: $(8,\ \infty)$. Sıfır dahil değildir.
+4. $f(x)\ge 0$ için $+$ olan kısmı ve sıfırı al: $(-\infty,\ 8]$.
+5. Kontrol: $f(9)=-63+56=-7<0$ ve $f(0)=56>0$.
+
+<Cevap>$f(x)<0$ için $(8,\ \infty)$; $f(x)\ge 0$ için $(-\infty,\ 8]$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## 6. Mutlak Değerli Denklem ve Eşitsizlik Problemleri
+
+"Hata payı en çok $2$", "istasyona uzaklığı $35$ km'den az" gibi ifadelerde farkın yönü önemli değildir; büyüklüğü önemlidir. Bu yüzden model **mutlak değerle** kurulur. $f$ bir doğrusal fonksiyon ve $k>0$ olsun. $|f(x)|$, $f(x)$ sayısının $0$'a uzaklığıdır:
+
+| İfade | Nasıl açılır? |
+|---|---|
+| $\lvert f(x)\rvert=k$ | $f(x)=k$ veya $f(x)=-k$ |
+| $\lvert f(x)\rvert<k$ | $-k<f(x)<k$ |
+| $\lvert f(x)\rvert>k$ | $f(x)<-k$ veya $f(x)>k$ |
+
+$\le$ ve $\ge$ işaretlerinde uçlar da çözüme girer. $k<0$ ise $|f(x)|=k$ ve $|f(x)|<k$ ifadelerinin çözümü yoktur, çünkü mutlak değer negatif olmaz. $k=0$ ise $|f(x)|=0$ yalnızca $f(x)=0$ iken sağlanır.
+
+Denklem kısmının ayrıntısı [Mutlak Değer Fonksiyonları](/konular/mutlak-deger-fonksiyonlari-9) dersinde, $|x-c|\le d$ biçiminin aralık karşılığı [Gerçek Sayılarda İşlemler ve Aralıklar](/konular/gercek-sayilar) dersindedir.
+
+<Ornek>
+
+<Soru>
+
+Bir gitar telinin frekansı $110$ Hz olmalıdır. Akort uygulaması, ölçülen frekans ile $110$ Hz arasındaki fark en çok $2$ Hz ise "akortlu" yazıyor. Ölçülen frekans $x$ Hz olsun.
+
+a) Farkı veren fonksiyonu yazınız.
+
+b) Uygulamanın "akortlu" yazdığı en küçük ve en büyük frekansı bulunuz.
+
+c) "Akortlu" ve "akortsuz" frekans aralıklarını yazınız.
+
+</Soru>
+
+<Cozum>
+
+1. a) Ölçülen değer $110$'dan küçük de olabilir büyük de; fark $d(x)=|x-110|$ olur.
+2. b) Uçlarda fark tam $2$'dir: $|x-110|=2$. $x-110=2\Rightarrow x=112$; $x-110=-2\Rightarrow x=108$.
+3. c) Akortlu: $|x-110|\le 2\Rightarrow -2\le x-110\le 2\Rightarrow 108\le x\le 112$, yani $[108,\ 112]$.
+4. c) Akortsuz: $|x-110|>2$. $x-110<-2\Rightarrow x<108$ veya $x-110>2\Rightarrow x>112$. Frekans pozitif olduğundan $(0,\ 108)\cup(112,\ \infty)$.
+
+<Cevap>a) $d(x)=|x-110|$. b) En küçük $108$ Hz, en büyük $112$ Hz. c) Akortlu: $[108,\ 112]$; akortsuz: $(0,\ 108)\cup(112,\ \infty)$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Bir tren düz bir hatta saatte $70$ km sabit hızla gidiyor. Yolculuğun başında istasyon $210$ km ileridedir; tren istasyondan durmadan geçiyor ve yolculuk toplam $5$ saat sürüyor. Tren, istasyona uzaklığı en çok $35$ km iken istasyonla telsiz bağlantısı kurabiliyor.
+
+a) Yola çıktıktan $x$ saat sonra trenin istasyona uzaklığını veren fonksiyonu yazınız.
+
+b) Uzaklık hangi anlarda tam $35$ km'dir?
+
+c) Bağlantının kurulabildiği ve kurulamadığı zaman aralıklarını bulunuz.
+
+</Soru>
+
+<Ipucu>
+
+Tren istasyondan önce de sonra da ona $35$ km uzakta olabilir. Gidilen yol ile $210$ arasındaki farkın mutlak değerini al.
+
+</Ipucu>
+
+<Cozum>
+
+1. a) $x$ saatte gidilen yol $70x$ km'dir. Uzaklık $u(x)=|70x-210|$, tanım kümesi $[0,\ 5]$.
+2. b) $|70x-210|=35$ denklemini iki duruma ayır. $70x-210=35\Rightarrow 70x=245\Rightarrow x=\dfrac{7}{2}$.
+3. b) $70x-210=-35\Rightarrow 70x=175\Rightarrow x=\dfrac{5}{2}$. İki değer de tanım kümesindedir.
+4. c) Bağlantı var: $|70x-210|\le 35\Rightarrow -35\le 70x-210\le 35$.
+5. c) Her tarafa $210$ ekle, $70$ ile böl: $175\le 70x\le 245\Rightarrow \dfrac{5}{2}\le x\le \dfrac{7}{2}$.
+6. c) Bağlantı yok: yolculuğun geri kalanı, yani $\left[0,\ \dfrac{5}{2}\right)\cup\left(\dfrac{7}{2},\ 5\right]$.
+
+<Cevap>a) $u(x)=|70x-210|$. b) $2{,}5$ ve $3{,}5$ saat sonra. c) Var: $\left[\dfrac{5}{2},\ \dfrac{7}{2}\right]$ (saat); yok: $\left[0,\ \dfrac{5}{2}\right)\cup\left(\dfrac{7}{2},\ 5\right]$ (saat).</Cevap>
+
+</Cozum>
+
+</Ornek>
 
 ## Çözümlü Örnekler
 
@@ -389,11 +555,79 @@ Ortadaki sayıya $x$ dersen sayılar $x-1,\ x,\ x+1$ olur; toplamları sade çı
 
 </Ornek>
 
+## Yazılıya Hazırlık: Açık Uçlu Sorular
+
+> Bu sorular birkaç basamaklıdır. Her basamağı gerekçesiyle yaz; sonra çözümü açıp karşılaştır.
+
+Yazılının kapsamını, örnek soruları ve denemeleri [9. sınıf matematik 2. yazılı](/yazili-sinavlar/9-sinif-matematik-2-yazili) sayfasında bulursun.
+
+<Ornek>
+
+<Soru>
+
+Bir bilgisayara aynı anda iki dosya indirilmeye başlanıyor. A dosyası $750$ MB'tır ve saniyede $15$ MB iniyor. B dosyası $510$ MB'tır ve saniyede $9$ MB iniyor. $x$ saniye sonra A'dan kalan miktar $f(x)$, B'den kalan miktar $g(x)$ MB'tır.
+
+a) $f$ ve $g$ fonksiyonlarının kurallarını yazınız. A dosyası kaç saniyede iner?
+
+b) $h(x)=f(x)-g(x)$ fonksiyonunun kuralını ve sıfırını bulunuz. Bu sıfırın problemdeki anlamını yazınız.
+
+c) A dosyası inene kadar geçen süre için $h$'nin işaretini inceleyiniz. A'dan kalan miktarın B'den kalandan az olduğu zaman aralığını bulunuz.
+
+d) $f$ ve $g$'nin grafikleri aynı koordinat sisteminde çizilseydi hangi noktada kesişirdi?
+
+</Soru>
+
+<Cozum>
+
+1. a) Kalan miktar her saniye azalır: $f(x)=750-15x$ ve $g(x)=510-9x$. A dosyası iner: $750-15x=0\Rightarrow x=50$ saniye.
+2. b) $h(x)=(750-15x)-(510-9x)=750-15x-510+9x=240-6x$. Sıfırı: $240-6x=0\Rightarrow x=40$.
+3. b) $h(40)=0$ ise $f(40)=g(40)$'tır: $40$. saniyede iki dosyadan kalan miktarlar eşittir.
+4. c) $0\le x\le 50$ aralığına bakıyoruz. $h$'de $x$'in katsayısı $-6<0$ olduğundan $h$ azalandır: $0\le x<40$ için pozitif, $40<x\le 50$ için negatiftir.
+5. c) A'dan kalan daha az demek $f(x)<g(x)$, yani $h(x)<0$ demektir: $(40,\ 50]$.
+6. d) Kesim noktasının apsisi $40$'tır. Ordinatı: $f(40)=750-600=150$ ve $g(40)=510-360=150$. Nokta $(40,\ 150)$.
+
+<Cevap>a) $f(x)=750-15x$, $g(x)=510-9x$; $50$ saniyede. b) $h(x)=240-6x$, sıfırı $x=40$; $40$. saniyede kalan miktarlar eşittir. c) $[0,\ 40)$ için pozitif, $(40,\ 50]$ için negatif; istenen aralık $(40,\ 50]$ (saniye). d) $(40,\ 150)$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Zeynep bileklik yapıyor. Her boncuk ipte $8$ mm, kilit parçası $20$ mm yer kaplıyor; parçalar boşluksuz diziliyor. Hedeflediği uzunluk $180$ mm'dir. Uzunluğun hedeften farkı en çok $12$ mm olan bileklikleri kabul ediyor.
+
+a) $x$ boncuklu bir bilekliğin uzunluğunu ve bu uzunluğun hedeften farkını veren fonksiyonları yazınız.
+
+b) Kaç boncukla tam hedef uzunluğa ulaşır?
+
+c) Kabul edilen bilekliklerde kaç boncuk olabilir? Eşitsizlik kurarak bulunuz.
+
+d) $22$ boncuklu bir bileklik kabul edilir mi? Farkı hesaplayarak açıklayınız.
+
+</Soru>
+
+<Cozum>
+
+1. a) Uzunluk: $L(x)=8x+20$. Hedeften farkı: $d(x)=|8x+20-180|=|8x-160|$.
+2. b) Fark $0$ olmalı: $|8x-160|=0\Rightarrow 8x-160=0\Rightarrow x=20$.
+3. c) Koşul: $|8x-160|\le 12\Rightarrow -12\le 8x-160\le 12$.
+4. c) Her tarafa $160$ ekle: $148\le 8x\le 172$. $8$ ile böl: $18{,}5\le x\le 21{,}5$.
+5. c) Boncuk sayısı tam sayıdır: $19$, $20$ veya $21$.
+6. d) $d(22)=|176-160|=16$ ve $16>12$. Kabul edilmez.
+
+<Cevap>a) $L(x)=8x+20$, $d(x)=|8x-160|$. b) $20$ boncuk. c) $19$, $20$ veya $21$ boncuk. d) Kabul edilmez; fark $16$ mm'dir.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
 ## Sık Yapılan Hatalar
 
 - **Bilinmeyeni net seçmemek.** Çözüme başlamadan "$x$ nedir?" diye yaz; yanlış büyüklüğü $x$ almak tüm modeli bozar.
 - **Negatifle bölerken eşitsizlik yönünü çevirmemek.** $-2x>4$ ise $x<-2$ (yön döner), $x>-2$ değil.
-- **Sözel kalıbı yanlış çevirmek.** "$5$ eksiği" $x-5$, "$5$ten eksiği" $5-x$'tir; "en az" $\ge$, "en çok" $\le$.
+- **Sözel kalıbı yanlış çevirmek.** "$5$ eksiği" $x-5$, "$5$'in $x$ eksiği" $5-x$'tir; "en az" $\ge$, "en çok" $\le$.
 - **Toplam kısıtını kullanmayı unutmak.** İki parça bir toplamı paylaşıyorsa, biri $x$ ise diğeri $(\text{toplam}-x)$'tir.
 
 > **Not:** Problem çözümünde her zaman üç adımı izle: **bilinmeyeni seç → modeli kur → çöz ve yorumla.** Bulduğun sayıyı mutlaka problemin sorusuna geri bağla ("sayı", "km", "seans" gibi).

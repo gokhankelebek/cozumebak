@@ -8,6 +8,7 @@ import KonuNav from "@/components/KonuNav";
 import BlogPost from "@/components/BlogPost";
 import BlogPostFooter from "@/components/BlogPostFooter";
 import Math from "@/components/Math";
+import DogrusalIsaretTablosu from "@/components/DogrusalIsaretTablosu";
 import Sorular from "@/components/quiz/Sorular";
 
 // A numbered list that resumes after a table or figure arrives as <ol start="N">.
@@ -40,6 +41,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     Figur,
     Altyazi,
     Math,
+    DogrusalIsaretTablosu,
     Sorular,
     ol: Ol,
     ...components,
