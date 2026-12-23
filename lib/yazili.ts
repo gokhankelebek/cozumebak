@@ -140,7 +140,7 @@ export const YAZILILAR: YaziliGrade[] = [
       { topic: "kumelerde-temel-kavramlar", not: "Sayı kümeleri ($\\mathbb{N}$, $\\mathbb{Z}$, $\\mathbb{Q}$, $\\mathbb{R}$), küme işlemleri (birleşim, kesişim, fark, tümleyen) ve Venn şemasıyla eleman sayısı." },
       { topic: "gercek-sayilar", not: "Gerçek sayı kümeleri, sayı doğrusu, aralık gösterimi ve mutlak değerin temeli." },
       { topic: "uslu-ifadeler-9", not: "Üs kuralları, negatif ve sıfır üs, bilimsel gösterim ve üslü ifadelerde sadeleştirme." },
-      { topic: "koklu-ifadeler-9", not: "Kök kuralları, köklü ifadelerde işlem ve paydayı rasyonel yapma." },
+      { topic: "koklu-ifadeler-9", not: "Rasyonel üs, kök kuralları, dereceleri farklı köklerle işlem ve paydayı rasyonel yapma." },
     ],
     nasilSorulur: [
       "Küme sorularının çoğu, kelime problemine gömülü eleman sayısı sorusudur: iki–üç kümeli Venn şeması kurup $s(A \\cup B)$ formülünü uygulatır.",
@@ -321,7 +321,7 @@ YAZILILAR.push(
       "9. sınıf matematik 1. dönem 2. yazılısı ülke geneli ortak sınavdır ve 6 Ocak 2027 Çarşamba günü yapılır. Soruları MEB hazırlar; sınav açık uçludur ve çözüm adımları puanlanır. Sınav saatini ve salonunu okulun duyurur.",
     kapsam: [
       { topic: "uslu-ifadeler-9", not: "Üs kuralları, negatif ve sıfır üs, sadeleştirme. 1. yazılıdan geliyor; unutulmuş olabilir, bir tur tekrar et." },
-      { topic: "koklu-ifadeler-9", not: "Kök kuralları, köklü ifadelerde işlem ve paydayı rasyonel yapma." },
+      { topic: "koklu-ifadeler-9", not: "Rasyonel üs, kök kuralları, dereceleri farklı köklerle işlem ve paydayı rasyonel yapma." },
       { topic: "kumelerde-temel-kavramlar", not: "Sayı kümeleri ve küme sembolleriyle gösterim." },
       { topic: "gercek-sayilar", not: "Gerçek sayılarda işlem özellikleri ve kapalılık; aralıklar ve sayı doğrusunda gösterim; aralıklarda kesişim, birleşim, fark ve tümleyen; aralıkların mutlak değer gösterimi." },
       { topic: "dogrusal-fonksiyonlar-9", yeni: true, not: "$f(x) = x$ referans fonksiyonu, eğim, grafik çizme ve grafikten değer okuma." },
