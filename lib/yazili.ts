@@ -14,6 +14,11 @@
 // November window and announced at least a week ahead — NOT a ülke geneli ortak
 // sınav. The only ülke geneli matematik exams all year are 9. sınıf (6 Ocak
 // 2027, 1. dönem 2. yazılı) and 10. sınıf (9 Haziran 2027, 2. dönem 2. yazılı).
+//
+// 1. dönem 2. yazılı, 10. and 11. sınıf: still okul geneli, but held through
+// MEB's Ortak Yazılı Sınav Sistemi (OYSS) on a date MEB set, 12 Ocak 2027 Salı
+// (announcement of 22 Aralık 2026, meb.gov.tr haber 42933). 12. sınıf is not in
+// OYSS; its school still sets the date.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { Track } from "@/lib/curriculum";
@@ -43,7 +48,8 @@ export const SINAVLAR = {
   2: {
     term: "1. Dönem 2. Yazılı",
     kisa: "2. Yazılı",
-    // Okul düzeyindeki 2. yazılılar dönem bitmeden (22 Ocak 2027) tamamlanır.
+    // Tarihini okulun belirlediği 2. yazılı (12. sınıf): dönem bitmeden (22 Ocak
+    // 2027) tamamlanır. 9, 10 ve 11. sınıfın tarihi MEB'den; kendi girdilerinde.
     windowLabel: "Aralık sonu – ocak ilk yarısı",
     mazeret:
       "Sınavı kaçırırsan mazeret sınavı dönem bitmeden (22 Ocak 2027) yapılır; tarihini okulun duyurur.",
@@ -91,6 +97,8 @@ export interface YaziliGrade {
   sinav?: 1 | 2;
   /** Overrides the exam window chip (e.g. a fixed nationwide date). */
   windowLabel?: string;
+  /** Bu sınavın mazeret notu, SINAVLAR'daki genel nottan farklıysa. */
+  mazeret?: string;
   /** Overrides the note under the scope heading. */
   kapsamNotu?: string;
   grade: "9" | "10" | "11" | "12";
@@ -350,13 +358,16 @@ YAZILILAR.push(
   {
     slug: "10-sinif-matematik-2-yazili",
     sinav: 2,
+    windowLabel: "12 Ocak 2027 Salı · okul geneli",
+    mazeret:
+      "Geçerli bir mazeretin olduğu için sınava giremezsen mazeret sınavına girersin. Mazeret sınavları 11–19 Ocak 2027 arasındadır; gününü okulun planlar.",
     grade: "10",
     track: "10",
     gradeLabel: "10. Sınıf",
     tema: "Üçgenler + İstatistik + Sayılar + Karesel Fonksiyon",
     lead: "10. sınıfın ikinci yazılısı dönemin en geniş kapsamlı sınavı. Birinci yazılının üçgen konuları yerinde duruyor; üstüne istatistiğin devamı, sayılar teması (asal çarpanlar, EBOB–EKOK, bölünebilme) ve fonksiyonların başı (karesel fonksiyon) geliyor.",
     takvimNotu:
-      "10. sınıf matematik 1. dönem 2. yazılısı okul düzeyinde ortak sınavdır; tarihini okul belirler ve önceden duyurur. Genellikle aralık sonu ile ocak ayının ilk yarısındadır. MEB'in tablolarına göre bu sınavda 5 senaryo var ve soru sayısı senaryoya göre 7 ile 11 arasında değişiyor.",
+      "10. sınıf matematik 1. dönem 2. yazılısı 12 Ocak 2027 Salı günü yapılır ve 40 dakika sürer. Okul geneli ortak sınavdır, ama tarihini MEB belirledi. O gün tek sınavın varsa 2. ders saatinde, iki sınavın varsa 2. ve 4. ders saatlerinde yapılır; okulun başka bir saat de seçebilir, bu yüzden saati okulundan öğren. Akşam liseleri, mesleki eğitim merkezleri ve bazı programlar bu takvimin dışındadır. MEB'in tablolarına göre bu sınavda 5 senaryo var ve soru sayısı senaryoya göre 7 ile 11 arasında değişiyor.",
     kapsam: [
       { topic: "dik-ucgen-trigonometri-10", not: "Dik üçgende trigonometrik oranlar ve özdeşlikler. 1. yazılıdan geliyor." },
       { topic: "ucgende-yardimci-elemanlar-10", not: "Kenarortay, açıortay ve yükseklik bağıntıları." },
@@ -385,11 +396,12 @@ YAZILILAR.push(
     plan: [
       { aralik: "1. hafta", is: "1. yazılı kâğıdındaki üçgen hatalarını kapat; sinüs–kosinüs teoremi ve alandan 20 soru çöz." },
       { aralik: "2. hafta", is: "Sayılar temasını bitir: asal çarpanlar, EBOB–EKOK problemleri ve bölünebilme kuralları. Kuralları tek sayfaya çıkar." },
-      { aralik: "Son hafta", is: "Karesel fonksiyonu ve istatistiği çalış, ardından bütün temalardan karışık açık uçlu sorular çöz." },
+      { aralik: "Son hafta (5–11 Ocak)", is: "Karesel fonksiyonu ve istatistiği çalış, ardından bütün temalardan karışık açık uçlu sorular çöz." },
     ],
     sss: [
+      { soru: "10. sınıf matematik 2. yazılı ne zaman?", cevap: "12 Ocak 2027 Salı günü. Sınav 40 dakikadır; hangi ders saatinde olduğunu okulundan öğren. Akşam liselerinde, mesleki eğitim merkezlerinde ve bazı programlarda bu takvim uygulanmaz. Doğal afet gibi zorunlu bir sebeple sınav o gün yapılamazsa yeni tarihi il millî eğitim müdürlüğü belirler." },
       { soru: "10. sınıf matematik 2. yazılı hangi konulardan?", cevap: "Dönemin tamamından: üçgenler (trigonometrik oranlar, yardımcı elemanlar, alan, sinüs–kosinüs teoremleri), istatistik, sayılar (asal çarpanlar, EBOB–EKOK, bölünebilme) ve fonksiyonların başı (fonksiyon olma şartları, karesel fonksiyon). Kesin kapsam okulun seçtiği senaryoya göre değişir." },
-      { soru: "10. sınıf 2. yazılı ülke geneli mi?", cevap: "Hayır. 10. sınıfın ülke geneli ortak matematik sınavı 9 Haziran 2027'de, ikinci dönemin ikinci yazılısında yapılır. Birinci dönemin ikinci yazılısı okul düzeyindedir." },
+      { soru: "10. sınıf 2. yazılı ülke geneli mi?", cevap: "Hayır, okul geneli ortak sınavdır. Tarihi MEB belirlediği için sınav günü ortaktır (12 Ocak 2027), ama her okul kendi kâğıdını oluşturur: matematik zümresi senaryoyu seçer ve iki soruyu kendisi yazar, kalan sorular MEB'in soru havuzundan gelir. 10. sınıfın ülke geneli ortak matematik sınavı 9 Haziran 2027'de, ikinci dönemin ikinci yazılısında yapılır." },
       { soru: "Kaç soru sorulacak?", cevap: "MEB'in konu–soru dağılım tablolarına göre senaryoya bağlı olarak 7 ile 11 arasında açık uçlu soru. Hangi senaryonun kullanılacağını okulunun matematik zümresi belirler." },
       { soru: "Üçgen konuları yine çıkar mı?", cevap: "Evet. İkinci yazılının tablosunda üçgen kazanımları da yer alıyor; yalnızca soru ağırlığı senaryoya göre değişiyor." },
     ],
@@ -399,13 +411,16 @@ YAZILILAR.push(
   {
     slug: "11-sinif-matematik-2-yazili",
     sinav: 2,
+    windowLabel: "12 Ocak 2027 Salı · okul geneli",
+    mazeret:
+      "Geçerli bir mazeretin olduğu için sınava giremezsen mazeret sınavına girersin. Mazeret sınavları 11–19 Ocak 2027 arasındadır; gününü okulun planlar.",
     grade: "11",
     track: "11",
     gradeLabel: "11. Sınıf",
     tema: "İstatistik + Dörtgenler ve Çokgenler + Trigonometriye Giriş",
     lead: "11. sınıfın ikinci yazılısında geometri bloğu tamamlanıyor: özel dörtgenler ve çokgenler bütün senaryolarda var. Birinci yazılının istatistik konuları da yerinde. Bazı senaryolarda ise yılın üçüncü teması, trigonometrik fonksiyonlar, ilk kez sınava giriyor.",
     takvimNotu:
-      "11. sınıf matematik 1. dönem 2. yazılısı okul düzeyinde ortak sınavdır; tarihini okul belirler ve önceden duyurur. Genellikle aralık sonu ile ocak ayının ilk yarısındadır. MEB'in tablolarına göre bu sınavda 7 senaryo var ve soru sayısı 6 ile 10 arasında değişiyor.",
+      "11. sınıf matematik 1. dönem 2. yazılısı 12 Ocak 2027 Salı günü yapılır ve 40 dakika sürer. Okul geneli ortak sınavdır, ama tarihini MEB belirledi. O gün tek sınavın varsa 2. ders saatinde, iki sınavın varsa 2. ve 4. ders saatlerinde yapılır; okulun başka bir saat de seçebilir, bu yüzden saati okulundan öğren. Akşam liseleri, mesleki eğitim merkezleri ve bazı programlar bu takvimin dışındadır. MEB'in tablolarına göre bu sınavda 7 senaryo var ve soru sayısı 6 ile 10 arasında değişiyor.",
     kapsam: [
       { label: "İki nicel değişken ve serpme diyagramı", soon: true, not: "Serpme diyagramını okuma, ilişkinin yönünü ve gücünü belirleme. 1. yazılıdan geliyor." },
       { label: "Korelasyon katsayısı", soon: true, not: "r'nin işareti ve büyüklüğü; korelasyonun nedensellik olmadığını ayırt etme." },
@@ -428,13 +443,14 @@ YAZILILAR.push(
     plan: [
       { aralik: "1. hafta", is: "1. yazılı kâğıdına dön: serpme diyagramı ve korelasyon yorumlarını tekrar et, dörtgen özelliklerini tek şemada topla." },
       { aralik: "2. hafta", is: "Özel dörtgenlerde alan ve köşegen soruları, ardından çokgen formülleri. Her formülden 10 soru çöz." },
-      { aralik: "Son hafta", is: "Öğretmenine senaryoyu sor. Trigonometri varsa birim çember ve işaretleri çalış; yoksa bu haftayı karışık geometri sorularına ver." },
+      { aralik: "Son hafta (5–11 Ocak)", is: "Öğretmenine senaryoyu sor. Trigonometri varsa birim çember ve işaretleri çalış; yoksa bu haftayı karışık geometri sorularına ver." },
     ],
     sss: [
+      { soru: "11. sınıf matematik 2. yazılı ne zaman?", cevap: "12 Ocak 2027 Salı günü. Sınav 40 dakikadır; hangi ders saatinde olduğunu okulundan öğren. Akşam liselerinde, mesleki eğitim merkezlerinde ve bazı programlarda bu takvim uygulanmaz. Doğal afet gibi zorunlu bir sebeple sınav o gün yapılamazsa yeni tarihi il millî eğitim müdürlüğü belirler." },
       { soru: "11. sınıf matematik 2. yazılı hangi konulardan?", cevap: "İstatistik (iki nicel değişken, serpme diyagramı, korelasyon), dörtgenler ve özel dörtgenler, çokgenler ve bazı senaryolarda trigonometrik referans fonksiyonlar. Kesin kapsam okulun seçtiği senaryoya göre değişir." },
-      { soru: "Trigonometri 2. yazılıda çıkar mı?", cevap: "Okuluna bağlı. MEB'in yedi senaryosundan dördünde trigonometrik referans fonksiyonlardan soru var. Okulun dönem sonuna kadar trigonometriye geldiyse çıkabilir; öğretmenine sor." },
+      { soru: "Trigonometri 2. yazılıda çıkar mı?", cevap: "Okuluna bağlı. MEB'in yedi senaryosundan dördünde trigonometrik referans fonksiyonlardan soru var. Okulun sınava kadar trigonometriye geldiyse çıkabilir; öğretmenine sor." },
       { soru: "Kaç soru sorulacak?", cevap: "Senaryoya göre 6 ile 10 arasında açık uçlu soru. Çokgenlerle ilgili kazanımlar bütün senaryolarda yer alıyor." },
-      { soru: "11. sınıfın ülke geneli ortak matematik sınavı var mı?", cevap: "Hayır. 2026-2027'de 11. sınıfın bütün matematik yazılıları okul düzeyindedir." },
+      { soru: "11. sınıfın ülke geneli ortak matematik sınavı var mı?", cevap: "Hayır. 2026-2027'de 11. sınıfın bütün matematik yazılıları okul geneli sınavdır. 2. yazılının tarihini MEB belirlediği için sınav günü ortaktır (12 Ocak 2027), ama her okul kendi kâğıdını oluşturur: matematik zümresi senaryoyu seçer ve iki soruyu kendisi yazar, kalan sorular MEB'in soru havuzundan gelir." },
     ],
     soruTipleri: ["dortgenler-tyt", "yonlu-acilar", "trigonometrik-fonksiyonlar"],
   },
@@ -518,8 +534,9 @@ export function yaziliBaslik(y: YaziliGrade): string {
 
 // ── Yazılı duyuruları ────────────────────────────────────────────────────────
 // Dated callouts (components/YaziliDuyuru.tsx) shown under the title of the
-// lessons and soru tipleri pages in an exam's kapsam; the 9. sınıf one is also
-// on the homepage. Each hides itself on the first build after `biter`; delete
+// lessons and soru tipleri pages in an exam's kapsam; the next exam day's are
+// also on the homepage (anasayfaDuyurulari). Lesson pages are static, so there
+// each hides itself on the first build after `biter`; the homepage does so within an hour. Delete
 // the entry (and, when the list is empty, the call sites) then.
 export interface SinavDuyurusu {
   /** The yazılı page the callout points at. */
@@ -532,15 +549,23 @@ export interface SinavDuyurusu {
 export const SINAV_DUYURULARI: SinavDuyurusu[] = [
   // Ülke geneli ortak sınav, 6 Ocak 2027.
   { slug: "9-sinif-matematik-2-yazili", baslik: "6 Ocak matematik ortak yazılısına hazır mısın?", biter: "2027-01-07T00:00:00+03:00" },
-  // Okul düzeyinde ortak sınav: tarihini okul belirler (aralık sonu – ocak ilk yarısı), so no date in the text.
-  { slug: "10-sinif-matematik-2-yazili", baslik: "10. sınıf matematik 2. yazılısına hazır mısın?", biter: "2027-01-18T00:00:00+03:00" },
+  // Okul geneli ortak sınavlar: tarihi MEB belirledi (Ortak Yazılı Sınav Sistemi, 22 Aralık 2026 duyurusu).
+  { slug: "10-sinif-matematik-2-yazili", baslik: "10. sınıf 12 Ocak matematik yazılısına hazır mısın?", biter: "2027-01-13T00:00:00+03:00" },
+  { slug: "11-sinif-matematik-2-yazili", baslik: "11. sınıf 12 Ocak matematik yazılısına hazır mısın?", biter: "2027-01-13T00:00:00+03:00" },
 ];
-
-/** The callout shown on the homepage. */
-export const ANASAYFA_DUYURUSU = SINAV_DUYURULARI[0];
 
 export function duyuruAktif(d: SinavDuyurusu, now: Date = new Date()): boolean {
   return now.getTime() < new Date(d.biter).getTime();
+}
+
+/**
+ * The homepage's callouts: every exam on the next exam day (one before 7 Ocak,
+ * then the two of 12 Ocak). Takes `now` at render time, so the homepage's
+ * hourly revalidate switches it without a deploy.
+ */
+export function anasayfaDuyurulari(now: Date = new Date()): SinavDuyurusu[] {
+  const aktif = SINAV_DUYURULARI.filter((d) => duyuruAktif(d, now));
+  return aktif.filter((d) => d.biter === aktif[0].biter);
 }
 
 /**
