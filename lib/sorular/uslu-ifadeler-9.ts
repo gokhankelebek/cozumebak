@@ -59,6 +59,24 @@ const quiz: TopicQuiz = {
       solution: ["$2^{-2}=\\dfrac{1}{2^{2}}=\\dfrac{1}{4}$.", "$\\left(\\dfrac{1}{3}\\right)^{-1}=\\dfrac{3}{1}=3$.", "$5^{0}=1$.", "Topla: $\\dfrac{1}{4}+3+1=\\dfrac{1}{4}+4=\\dfrac{17}{4}$."],
       answer: "$\\dfrac{17}{4}$",
     },
+    {
+      id: "uslu-ifadeler-9-07",
+      difficulty: "Orta",
+      prompt: "$(6\\cdot 10^{7})\\cdot(4{,}5\\cdot 10^{-12})$ işleminin sonucunun bilimsel gösterimi aşağıdakilerden hangisidir?",
+      options: ["$27\\cdot 10^{-5}$", "$2{,}7\\cdot 10^{-5}$", "$2{,}7\\cdot 10^{-6}$", "$2{,}7\\cdot 10^{-4}$", "$2{,}7\\cdot 10^{20}$"],
+      correct: 3,
+      solution: ["Katsayıları çarp: $6\\cdot 4{,}5=27$.", "$10$'un kuvvetlerinde üsleri topla: $10^{7}\\cdot 10^{-12}=10^{7+(-12)}=10^{-5}$.", "Çarpım $27\\cdot 10^{-5}$ olur. $27>10$ olduğundan bu yazım bilimsel gösterim değildir.", "Virgülü bir basamak sola kaydır, üssü $1$ artır: $27\\cdot 10^{-5}=2{,}7\\cdot 10^{-4}$."],
+      answer: "$2{,}7\\cdot 10^{-4}$",
+    },
+    {
+      id: "uslu-ifadeler-9-08",
+      difficulty: "Orta",
+      prompt: "$16^{4}\\cdot 25^{7}$ sayısı kaç basamaklıdır?",
+      options: ["$11$", "$14$", "$15$", "$16$", "$30$"],
+      correct: 2,
+      solution: ["Tabanları $2$ ve $5$ yap: $16^{4}=(2^{4})^{4}=2^{16}$ ve $25^{7}=(5^{2})^{7}=5^{14}$.", "$14$ tane $2$ ile $14$ tane $5$'i eşleştir: $2^{16}\\cdot 5^{14}=2^{2}\\cdot(2\\cdot 5)^{14}=4\\cdot 10^{14}$.", "$4$ bir basamaklıdır, sağında $14$ sıfır vardır: $1+14=15$."],
+      answer: "$15$",
+    },
   ],
 };
 

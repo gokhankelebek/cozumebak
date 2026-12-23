@@ -320,7 +320,7 @@ YAZILILAR.push(
     takvimNotu:
       "9. sınıf matematik 1. dönem 2. yazılısı ülke geneli ortak sınavdır ve 6 Ocak 2027 Çarşamba günü yapılır. Soruları MEB hazırlar; sınav açık uçludur ve çözüm adımları puanlanır. Sınav saatini ve salonunu okulun duyurur.",
     kapsam: [
-      { topic: "uslu-ifadeler-9", not: "Üs kuralları, negatif ve sıfır üs, sadeleştirme. 1. yazılıdan geliyor; unutulmuş olabilir, bir tur tekrar et." },
+      { topic: "uslu-ifadeler-9", not: "Üs kuralları, negatif ve sıfır üs, bilimsel gösterim, sadeleştirme. 1. yazılıdan geliyor; unutulmuş olabilir, bir tur tekrar et." },
       { topic: "koklu-ifadeler-9", not: "Rasyonel üs, kök kuralları, dereceleri farklı köklerle işlem ve paydayı rasyonel yapma." },
       { topic: "kumelerde-temel-kavramlar", not: "Sayı kümeleri ve küme sembolleriyle gösterim." },
       { topic: "gercek-sayilar", not: "Gerçek sayılarda işlem özellikleri ve kapalılık; aralıklar ve sayı doğrusunda gösterim; aralıklarda kesişim, birleşim, fark ve tümleyen; aralıkların mutlak değer gösterimi." },
