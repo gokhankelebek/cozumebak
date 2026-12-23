@@ -1,12 +1,26 @@
 import { topicMetadata } from "@/lib/seo";
 import { AlanTabanYukseklik } from "@/components/figures/BenzerlikFig";
 import { EskenarAlan } from "@/components/figures/EskenarAlanFig";
+import { AlanOrani } from "@/components/figures/AlanOraniFig";
 
 export const metadata = topicMetadata("ucgende-alan-10");
 
 <Konu slug="ucgende-alan-10" />
 
-<p className="lead">Bir üçgenin alanını bulmanın **birden çok yolu** vardır; hangisini kullanacağın elindeki bilgiye bağlıdır. Bu derste klasik **taban–yükseklik** formülünü, **iki kenar ve aralarındaki açıyla** alan ($\frac12 ab\sin C$) bulmayı ve **özel üçgenlerde** (eşkenar, dik) alan formüllerini öğreneceğiz. Alan; trigonometri ve analitik geometriyle de bağ kurar. Bol şekil, örnek ve "Sıra Sende" alıştırmalarıyla pekiştireceğiz.</p>
+<p className="lead">Bir üçgenin alanını bulmanın **birden çok yolu** vardır; hangisini kullanacağın elindeki bilgiye bağlıdır. Bu derste klasik **taban–yükseklik** formülünü, **iki kenar ve aralarındaki açıyla** alan ($\frac12 ab\sin C$) bulmayı, **özel üçgenlerde** (eşkenar, dik) alan formüllerini ve iki üçgenin **alan oranını** öğreneceğiz. Alan; trigonometri ve analitik geometriyle de bağ kurar. Bol şekil, örnek ve "Sıra Sende" alıştırmalarıyla pekiştireceğiz.</p>
+
+## Üçgende Alan Formülleri Tablosu
+
+Önce elindeki bilgiye bak, sonra formülü seç:
+
+| Elindeki bilgi | Alan |
+| --- | --- |
+| Bir kenar $a$ ve o kenara ait yükseklik $h$ (1. bölüm) | $\dfrac{a\cdot h}{2}$ |
+| İki kenar $a$, $b$ ve aralarındaki açı $C$ (2. bölüm) | $\dfrac{1}{2}\,a\,b\,\sin C$ |
+| Dik üçgenin dik kenarları $b$, $c$ (3. bölüm) | $\dfrac{b\cdot c}{2}$ |
+| Eşkenar üçgenin bir kenarı $a$ (3. bölüm) | $\dfrac{a^2\sqrt3}{4}$ |
+
+İki üçgenin alanını **karşılaştırıyorsan** 5. bölümdeki alan oranına geç.
 
 ## 1. Taban – Yükseklik Formülü
 
@@ -45,6 +59,8 @@ Tabanı $10$, yüksekliği $6$ olan üçgenin alanını bulunuz.
 İki kenar ($a,\ b$) ve aralarındaki açı ($C$) biliniyorsa:
 
 $$\text{Alan}=\dfrac{1}{2}\,a\,b\,\sin C$$
+
+**Neden sinüs, neden kosinüs değil?** $C$ dar açıyken $a$ kenarına inen yükseklik, hipotenüsü $b$ olan dik üçgende $C$'nin **karşısındaki** dik kenardır: $h=b\sin C$. Aklında "cos alan teoremi" diye kalan formül bu olabilir, ama içinde kosinüs yoktur; aynı verilerle alanı değil **üçüncü kenarı** arıyorsan [kosinüs teoremini](/konular/sinus-kosinus-teoremi-10) kullanırsın.
 
 <Ornek>
 
@@ -124,6 +140,95 @@ Alanı $24$ olan bir üçgenin tabanı $8$ ise bu tabana ait yükseklik kaçtır
 </Cozum>
 
 </Ornek>
+
+## 5. Alan Oranı
+
+İki üçgenin yüksekliği ya da tabanı eşitse, alanlarını ayrı ayrı bulmadan oranlayabilirsin. Aşağıda $A(ABD)$, $ABD$ üçgeninin alanı demektir.
+
+**Yükseklikler eşitse** alanlar oranı, tabanlar oranına eşittir. $D$ noktası $[BC]$ üzerindeyse $ABD$ ve $ADC$ üçgenlerinin $A$'dan inen yüksekliği ortaktır; oranda $h$ ve $2$ sadeleşir:
+
+$$\dfrac{A(ABD)}{A(ADC)}=\dfrac{|BD|\cdot h/2}{|DC|\cdot h/2}=\dfrac{|BD|}{|DC|}$$
+
+<Figur>
+
+<AlanOrani />
+
+<Altyazi>Şekil 3 — $ABD$ (boyalı) ve $ADC$ üçgenlerinin yüksekliği aynı $h$'dir. $|BD|=m$, $|DC|=n$ ise alanlar oranı $\dfrac{m}{n}$ olur.</Altyazi>
+
+</Figur>
+
+<Ornek>
+
+<Soru>
+
+$ABC$ üçgeninde $D$ noktası $[BC]$ üzerindedir. $|BD|=5$, $|DC|=8$ ve $A(ABC)=65$ ise $A(ADC)$ kaçtır?
+
+</Soru>
+
+<Cozum>
+
+1. Yükseklik ortak: $\dfrac{A(ABD)}{A(ADC)}=\dfrac{5}{8}$. Alanlar $5S$ ve $8S$ olsun.
+2. Toplam alan: $5S+8S=65\Rightarrow 13S=65\Rightarrow S=5$.
+3. $A(ADC)=8S=8\cdot 5=40$.
+
+<Cevap>$40$ birimkare.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+**Tabanlar eşitse** alanlar oranı, yükseklikler oranına eşittir. Taban ortaksa ve tepe noktaları tabana paralel bir doğru üzerindeyse yükseklikler de eşittir; o zaman alanlar **eşit** olur.
+
+<Ornek>
+
+<Soru>
+
+$KBC$ ve $LBC$ üçgenlerinin $[BC]$ tabanı ortaktır. $K$'nin $BC$'ye uzaklığı $6$, $L$'nin $BC$'ye uzaklığı $11$ ve $A(KBC)=42$ ise $A(LBC)$ kaçtır?
+
+</Soru>
+
+<Cozum>
+
+1. Taban ortak: $\dfrac{A(KBC)}{A(LBC)}=\dfrac{6}{11}$.
+2. $\dfrac{42}{A(LBC)}=\dfrac{6}{11}\Rightarrow 6\cdot A(LBC)=42\cdot 11=462$.
+3. $A(LBC)=\dfrac{462}{6}=77$.
+
+<Cevap>$77$ birimkare.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+**Kenarortay ve ağırlık merkezi.** [Kenarortay](/konular/ucgende-yardimci-elemanlar-10) tabanı iki eş parçaya böldüğü için alanı da **ikiye** böler. Üçünü de çizersen **altı** küçük üçgenin alanı aynı çıkar. $G$ ağırlık merkeziyse $GAB$, $GBC$ ve $GCA$ üçgenlerinin her birinin alanı, toplam alanın **üçte biridir**.
+
+<Ornek>
+
+<Soru>
+
+$ABC$ üçgeninde $D$, $[BC]$'nin orta noktası, $G$ ağırlık merkezidir. $A(ABC)=78$ ise $A(GBD)$ ve $A(GBC)$ kaçtır?
+
+</Soru>
+
+<Ipucu>
+
+$G$, $[AD]$ üzerindedir ve $|AG|=2\cdot|GD|$'dir. $ABD$ üçgenini $[BG]$ ile ikiye ayır.
+
+</Ipucu>
+
+<Cozum>
+
+1. $[AD]$ kenarortaydır: $A(ABD)=\dfrac{78}{2}=39$.
+2. $GBD$ ve $ABD$ üçgenlerinin $B$'den inen yüksekliği ortaktır, tabanları $[GD]$ ve $[AD]$'dir. $|GD|=\dfrac{|AD|}{3}$ olduğundan $A(GBD)=\dfrac{39}{3}=13$.
+3. $|BD|=|DC|$ olduğundan $A(GDC)=A(GBD)=13$.
+4. $A(GBC)=13+13=26$. Bu, $78$'in üçte biridir.
+
+<Cevap>$A(GBD)=13$, $A(GBC)=26$ birimkare.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+**Üçgenler benzerse** alanlar oranı, benzerlik oranının **karesidir**; örnekleri [Üçgende Benzerlik ve Alan](/konular/ucgende-benzerlik-alan) dersinde. Alan sorularının kalıpları ve çeldiricileri [soru tipleri sayfasında](/soru-tipleri/ucgende-alan-10).
 
 ## Çözümlü Örnekler
 
@@ -347,7 +452,7 @@ Eşkenar üçgende $\dfrac{a^2\sqrt3}{4}=16\sqrt3$ denklemini kurup $a^2$'yi çe
 
 <Soru>
 
-Bir üçgende $|AB|=8$, $|AC|=10$ ve $A$ açısı $30°$'dir. $A$ köşesinden $BC$ kenarına ait yükseklik için önce alanı bul; sonra $|BC|=12$ ise bu kenara ait yükseklik kaçtır?
+Bir üçgende $|AB|=14$, $|AC|=14\sqrt3$, $|BC|=14$ ve $A$ açısı $30°$'dir. Üçgenin alanını ve $BC$ kenarına ait yüksekliği bulunuz.
 
 </Soru>
 
@@ -359,11 +464,36 @@ Bir üçgende $|AB|=8$, $|AC|=10$ ve $A$ açısı $30°$'dir. $A$ köşesinden $
 
 <Cozum>
 
-1. Alan $=\dfrac12\cdot 8\cdot 10\cdot\sin 30°=\dfrac12\cdot 80\cdot\dfrac12=20$.
-2. Aynı alanı $BC$ tabanıyla yaz: $\dfrac{|BC|\cdot h}{2}=20\Rightarrow \dfrac{12h}{2}=20$.
-3. $6h=20\Rightarrow h=\dfrac{10}{3}$.
+1. Alan $=\dfrac12\cdot 14\cdot 14\sqrt3\cdot\sin 30°=\dfrac12\cdot 196\sqrt3\cdot\dfrac12=49\sqrt3$.
+2. Aynı alanı $BC$ tabanıyla yaz: $\dfrac{|BC|\cdot h}{2}=49\sqrt3\Rightarrow \dfrac{14h}{2}=49\sqrt3$.
+3. $7h=49\sqrt3\Rightarrow h=7\sqrt3$.
 
-<Cevap>Alan $20$ birimkare; $BC$'ye ait yükseklik $h=\dfrac{10}{3}$.</Cevap>
+<Cevap>Alan $49\sqrt3$ birimkare; $BC$'ye ait yükseklik $h=7\sqrt3$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$ABC$ üçgeninde $D$ noktası $[BC]$ üzerinde ve $|BD|=3\cdot|DC|$, $E$ noktası $[AD]$ üzerinde ve $|AE|=2\cdot|ED|$'dir. $A(ABC)=88$ ise $A(ABE)$ kaçtır?
+
+</Soru>
+
+<Ipucu>
+
+Aynı yükseklik kuralını iki kez kullan: önce $[BC]$ üzerinde $ABD$ için, sonra $[AD]$ üzerinde $ABE$ için.
+
+</Ipucu>
+
+<Cozum>
+
+1. $|BD|=3k$, $|DC|=k$ ise $|BC|=4k$: $A(ABD)=\dfrac{3}{4}\cdot 88=66$.
+2. $|AE|=2p$, $|ED|=p$ ise $|AD|=3p$. $ABE$ ve $ABD$ üçgenlerinin $B$'den inen yüksekliği ortaktır: $A(ABE)=\dfrac{2}{3}\cdot 66=44$.
+
+<Cevap>$44$ birimkare.</Cevap>
 
 </Cozum>
 
@@ -375,6 +505,7 @@ Bir üçgende $|AB|=8$, $|AC|=10$ ve $A$ açısı $30°$'dir. $A$ köşesinden $
 - **Yüksekliği yanlış tabana eşlemek.** Yükseklik, **seçtiğin tabana ait** olmalı; tabanı değiştirirsen yüksekliği de değiştir.
 - **$\frac12 ab\sin C$'de yanlış açıyı kullanmak.** $C$, $a$ ve $b$ kenarlarının **arasındaki** açı olmalı.
 - **Eşkenar formülünde kareyi unutmak.** Formül $\dfrac{a^2\sqrt3}{4}$'tür; $a$ değil $a^2$.
+- **Alan oranında gereksiz kare almak.** Yükseklik ortaksa oran $\dfrac{|BD|}{|DC|}$'dir; kare, **benzer** üçgenlerin kuralıdır.
 
 > **Not:** Elindeki bilgiye göre formül seç: **taban+yükseklik** → $\dfrac{t\cdot h}{2}$; **iki kenar + aralarındaki açı** → $\dfrac12 ab\sin C$; **eşkenar** → $\dfrac{a^2\sqrt3}{4}$.
 

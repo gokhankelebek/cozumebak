@@ -988,6 +988,23 @@ export const DERS_SEKILLERI = {
     gizli: ["H"],
   },
 
+  // ── AlanOraniFig ──────────────────────────────────────────────────────────
+  AlanOrani: {
+    aciklama: "ABC üçgeninde BC üzerindeki D noktası üçgeni ABD (boyalı) ve ADC üçgenlerine ayırıyor; BD = m, DC = n, A'dan inen h yüksekliği (kesik çizgi) ortak",
+    boyut: DERS,
+    noktalar: { A: [4, 3.6], B: [0, 0], C: [6.5, 0], D: [2, 0], H: [4, 0] },
+    cokgenler: [["A", "B", "C"]],
+    boyali: [["A", "B", "D"]],
+    dogrular: [{ p: ["A", "D"] }, { p: ["A", "H"], kesik: true }],
+    dikler: [["A", "H", "C"]],
+    kenarlar: [
+      { p: ["B", "D"], metin: "m" },
+      { p: ["D", "C"], metin: "n" },
+      { p: ["A", "H"], metin: "h", vurgu: true },
+    ],
+    gizli: ["H"],
+  },
+
   // ── YardimciElemanlarFig ──────────────────────────────────────────────────
   Kenarortay: {
     aciklama: "ABC üçgeninde A köşesinden BC'nin orta noktası D'ye çizilen kenarortay; BD ve DC eşit",
