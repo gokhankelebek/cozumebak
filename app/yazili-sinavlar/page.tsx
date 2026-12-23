@@ -12,7 +12,7 @@ const HUB_FAQ: FaqItem[] = [
   {
     question: "1. dönem 2. yazılı sınavları ne zaman?",
     answer:
-      "9. sınıfta matematik 2. yazılısı ülke geneli ortak sınavdır ve 6 Ocak 2027 Çarşamba günü yapılır. 10, 11 ve 12. sınıflarda tarihi okul belirler; genellikle aralık sonu ile ocak ayının ilk yarısındadır. Birinci dönem 22 Ocak 2027'de biter.",
+      "9. sınıfta matematik 2. yazılısı ülke geneli ortak sınavdır ve 6 Ocak 2027 Çarşamba günü yapılır. 10 ve 11. sınıflarda matematik 2. yazılısı 12 Ocak 2027 Salı günüdür; tarihi MEB belirledi, saatini okulundan öğren. 12. sınıfta tarihi okul belirler; genellikle aralık sonu ile ocak ayının ilk yarısındadır. Birinci dönem 22 Ocak 2027'de biter.",
   },
   {
     question: "2. yazılıda 1. yazılının konuları da çıkar mı?",
@@ -27,7 +27,7 @@ const HUB_FAQ: FaqItem[] = [
   {
     question: "Yazılı sınav ile ülke geneli ortak sınav aynı şey mi?",
     answer:
-      "Hayır. Okul düzeyinde ortak yazılılar her sınıfta ve her dönem yapılır. Ülke geneli ortak sınavlar ise MEB'in belirlediği az sayıda ders ve tarihle sınırlıdır; lise matematiğinde bu yıl yalnızca 9. sınıf (6 Ocak 2027) ve 10. sınıf (9 Haziran 2027) ülke geneli matematik sınavına girer. Kasımdaki 1. yazılılar okul düzeyindedir.",
+      "Hayır. Okul düzeyinde ortak yazılılar her sınıfta ve her dönem yapılır. Ülke geneli ortak sınavlar ise MEB'in belirlediği az sayıda ders ve tarihle sınırlıdır; lise matematiğinde bu yıl yalnızca 9. sınıf (6 Ocak 2027) ve 10. sınıf (9 Haziran 2027) ülke geneli matematik sınavına girer. 10 ve 11. sınıfın 12 Ocak 2027'deki 2. yazılısı ülke geneli değildir: tarihi MEB'den gelir, ama her okul kendi kâğıdını oluşturur. Kasımdaki 1. yazılılar okul düzeyindedir.",
   },
   {
     question: "1. yazılıda hangi sınıf hangi konulardan sorumlu?",
@@ -59,8 +59,8 @@ export default function YaziliHubPage() {
 
       <p className="lead">
         Ara tatil bitti, sırada dönemin ikinci yazılıları var. İkinci yazılıda
-        kapsam birikimli: 1. yazılının konuları da soruluyor, 9. sınıfta ise sınav
-        ülke geneli. Aşağıda her sınıf için iki yazılının da konu listesi, nasıl
+        kapsam birikimli: 1. yazılının konuları da soruluyor. 9. sınıfın sınavı
+        ülke geneli ve 6 Ocak'ta; 10 ve 11. sınıfınki 12 Ocak'ta. Aşağıda her sınıf için iki yazılının da konu listesi, nasıl
         sorulduğu, sık yapılan hatalar ve çalışma planı var.
       </p>
 
@@ -68,8 +68,17 @@ export default function YaziliHubPage() {
         <h2>Önce sistemi netleştirelim</h2>
         <p>
           Lise matematiğinde yazılıların çoğu <strong>okul düzeyinde ortak sınavdır</strong>:
-          tarihini ve biçimini okulun zümresi belirler, en az bir hafta önceden
-          duyurur. MEB'in <strong>ülke geneli ortak sınavları</strong> ise az
+          sınav kâğıdını her okul kendisi oluşturur. 1. yazılıların ve 12. sınıfın
+          2. yazılısının tarihini okul belirler, en az bir hafta önceden duyurur.
+          10 ve 11. sınıfın 1. dönem 2. yazılısında ise tarihi MEB belirledi: <strong>12 Ocak 2027 Salı</strong> (
+          <a
+            href="https://meb.gov.tr/2026-2027-egitim-ogretim-yili-1-donem-2-ortak-yazili-sinav-tarihleri-aciklandi/haber/42933/tr"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            MEB duyurusu
+          </a>
+          ). MEB'in <strong>ülke geneli ortak sınavları</strong> ise az
           sayıda ders ve tarihle sınırlıdır. Lise matematiğinde bu yıl iki tane var:
           9. sınıfın 1. dönem 2. yazılısı (<strong>6 Ocak 2027</strong>) ve 10. sınıfın
           2. dönem 2. yazılısı (9 Haziran 2027). Diğer bütün matematik yazılıları

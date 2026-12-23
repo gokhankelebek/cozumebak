@@ -263,7 +263,7 @@ export function postMetadata(slug: string): Metadata {
 export function yaziliHubMetadata(): Metadata {
   const title = "Yazılı Sınavlar — Matematik 1. ve 2. Yazılı Konuları";
   const description =
-    "9, 10, 11 ve 12. sınıf matematik 1. dönem 1. ve 2. yazılı konuları, sınav tarihleri ve çalışma planı. Her sınıf için Maarif Modeli'ne uygun kapsam, tuzaklar ve çözümlü kaynaklar.";
+    "9, 10, 11 ve 12. sınıf matematik 1. dönem 1. ve 2. yazılı konuları, sınav tarihleri (2. yazılı: 9. sınıf 6 Ocak, 10 ve 11. sınıf 12 Ocak 2027) ve çalışma planı. Her sınıf için Maarif Modeli'ne uygun kapsam, tuzaklar ve çözümlü kaynaklar.";
   const url = "/yazili-sinavlar";
   return {
     title,
@@ -300,8 +300,12 @@ export function yaziliMetadata(slug: string): Metadata {
   const no = y.sinav ?? 1;
   const title = yaziliBaslik(y);
   const ornekSayisi = getOrnekSorular(slug).length;
+  // Set only when MEB fixed the exam's date: "12 Ocak 2027 Salı · okul geneli" → the date.
+  const tarih = y.windowLabel?.split(" · ")[0];
   const description =
-    ornekSayisi > 0
+    ornekSayisi > 0 && tarih
+      ? `${y.gradeLabel} matematik 1. dönem ${no}. yazılı ne zaman? ${tarih}. Sınavın konuları, ${ornekSayisi} çözümlü açık uçlu örnek soru, sık yapılan hatalar ve çalışma planı.`
+      : ornekSayisi > 0
       ? `${y.gradeLabel} matematik 1. dönem ${no}. yazılı konuları, ${ornekSayisi} çözümlü açık uçlu örnek soru, sınav tarihi, sık yapılan hatalar ve çalışma planı. ${SEASON.year}.`
       : `${y.gradeLabel} matematik ${no}. yazılı konuları (${y.tema}), sınav tarihi, nasıl sorulur, sık yapılan hatalar ve ${sinav.planSure} çalışma planı. ${SEASON.year}${y.grade === "12" ? "" : " Maarif Modeli'ne uygun"}.`;
   // With "ve Soruları" the title no longer fits beside the site-name suffix.

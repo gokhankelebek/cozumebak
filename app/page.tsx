@@ -2,10 +2,12 @@ import Link from "next/link";
 import Math from "@/components/Math";
 import SearchBox from "@/components/SearchBox";
 import PostCard from "@/components/PostCard";
-import YaziliDuyuru from "@/components/YaziliDuyuru";
-import { ANASAYFA_DUYURUSU } from "@/lib/yazili";
+import { AnasayfaDuyuru } from "@/components/YaziliDuyuru";
 import { TRACKS, unitsByTrack, trackStats } from "@/lib/curriculum";
 import { publishedPosts } from "@/lib/blog";
+
+// The exam callout changes by date, so the page is re-rendered hourly.
+export const revalidate = 3600;
 
 const KONU = "/konular/turevin-tanimi";
 
@@ -23,7 +25,7 @@ export default function Home() {
     <main>
       <section className="hero container">
         <div className="sinav-duyuru-home reveal-up d1">
-          <YaziliDuyuru duyuru={ANASAYFA_DUYURUSU} />
+          <AnasayfaDuyuru />
         </div>
         <p className="eyebrow reveal-up d1">MEB Müfredatı · TYT · AYT</p>
         <h1 className="hero-title reveal-up d2">

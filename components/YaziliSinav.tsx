@@ -85,7 +85,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
       <section aria-label="Sınav takvimi" className="yazili-takvim">
         <h2>Sınav ne zaman?</h2>
         <p>{y.takvimNotu}</p>
-        <p className="yazili-mazeret">{sinav.mazeret}</p>
+        <p className="yazili-mazeret">{y.mazeret ?? sinav.mazeret}</p>
       </section>
 
       <section aria-label="Konu kapsamı">
@@ -205,8 +205,8 @@ export default function YaziliSinav({ slug }: { slug: string }) {
           <h2>{sinav.kisa} örnek soruları ve çözümleri</h2>
           <p className="yazili-kapsam-note">
             Aşağıdaki {ornekler.length} soru yazılıdaki gibi açık uçludur. Önce kendin
-            çöz ve adımlarını yaz, sonra çözümü açıp karşılaştır: yazılıda puan,
-            yalnızca sonuca değil adımlara da verilir.
+            çöz ve adımlarını yaz, sonra çözümü açıp karşılaştır: yazılıda yalnızca
+            sonuca değil, doğru adımlara da puan verilebilir.
           </p>
           <ol className="yazili-ornek-list">
             {ornekler.map((o, i) => (

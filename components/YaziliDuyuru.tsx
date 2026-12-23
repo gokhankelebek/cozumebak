@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { duyuruAktif, type SinavDuyurusu } from "@/lib/yazili";
+import { anasayfaDuyurulari, duyuruAktif, getYazili, type SinavDuyurusu } from "@/lib/yazili";
 import { getDenemeler, denemePdfPath } from "@/lib/yazili-denemeler";
 
 // Dated callout for a grade's upcoming yazılı: points a reader of a lesson, a
@@ -32,6 +32,40 @@ export default function YaziliDuyuru({ duyuru }: { duyuru: SinavDuyurusu }) {
         <Link className="sd-more" href={`/yazili-sinavlar/${slug}`}>
           Sınav rehberi →
         </Link>
+      </div>
+    </aside>
+  );
+}
+
+// Homepage version. One exam on the next exam day: the callout above. Several
+// grades on the same day (12 Ocak: 10 and 11): one callout with a button each.
+export function AnasayfaDuyuru() {
+  const duyurular = anasayfaDuyurulari();
+  if (duyurular.length === 0) return null;
+  if (duyurular.length === 1) return <YaziliDuyuru duyuru={duyurular[0]} />;
+
+  const siniflar = duyurular.map((d) => ({
+    slug: d.slug,
+    sinif: getYazili(d.slug)!.gradeLabel,
+    adet: getDenemeler(d.slug).length,
+  }));
+  // "12 Ocak 2027 Salı · okul geneli" → "12 Ocak"
+  const gun = getYazili(duyurular[0].slug)!.windowLabel!.split(" ").slice(0, 2).join(" ");
+
+  return (
+    <aside className="sinav-duyuru" aria-label="Yazılı denemeleri">
+      <div className="sd-text">
+        <p className="sd-title">{gun} matematik yazılısına hazır mısın?</p>
+        <p className="sd-sub">
+          {siniflar.map((s) => `${s.sinif}: ${s.adet} ücretsiz deneme`).join(" · ")} · adım adım çözümlü
+        </p>
+      </div>
+      <div className="sd-links">
+        {siniflar.map((s) => (
+          <Link key={s.slug} className="btn btn-primary" href={`/yazili-sinavlar/${s.slug}`}>
+            {s.sinif}
+          </Link>
+        ))}
       </div>
     </aside>
   );
