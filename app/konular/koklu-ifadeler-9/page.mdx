@@ -5,19 +5,29 @@ export const metadata = topicMetadata("koklu-ifadeler-9");
 
 <Konu slug="koklu-ifadeler-9" />
 
-<p className="lead">Köklü ifade, üs almanın **ters işlemidir**: $5^2=25$ olduğundan $\sqrt{25}=5$. Bu derste kök kavramını, **köklü ifadelerde çarpma-bölme**yi, **kök içine/dışına sayı taşıma**yı, benzer köklü ifadeleri **toplama-çıkarma**yı ve **paydayı rasyonel yapma**yı öğreneceğiz. Köklü ifadeler üslü ifadelerin doğal devamıdır ($\sqrt{a}=a^{1/2}$) ve Pisagor, analitik geometri gibi pek çok konuda karşına çıkar. Bol örnek ve "Sıra Sende" alıştırmalarıyla ilerleyeceğiz.</p>
+<p className="lead">Köklü ifade, üs almanın **ters işlemidir**: $5^2=25$ olduğundan $\sqrt{25}=5$. Bu derste kökün derecesini, **rasyonel üs** ile kök arasındaki geçişi, **köklü ifadelerde çarpma-bölme**yi, **kök içine/dışına sayı taşıma**yı, benzer köklü ifadeleri **toplama-çıkarma**yı, **kökün kökü**nü, **dereceleri farklı kökler**le işlem ve sıralamayı, **paydayı rasyonel yapma**yı ve bir kökün **yaklaşık değer**ini bulmayı öğreneceğiz. Köklü ifadeler üslü ifadelerin doğal devamıdır ($\sqrt{a}=a^{1/2}$) ve Pisagor, analitik geometri gibi pek çok konuda karşına çıkar. Bol örnek ve "Sıra Sende" alıştırmalarıyla ilerleyeceğiz.</p>
 
-## 1. Kök Kavramı
+## 1. Kök Kavramı ve Kökün Derecesi
 
-Negatif olmayan bir $a$ sayısı için $\sqrt{a}$, karesi $a$ olan **negatif olmayan** sayıdır:
+Negatif olmayan bir $a$ sayısı için $\sqrt{a}$, karesi $a$ olan **negatif olmayan** sayıdır. $a\ge 0$ ve $b\ge 0$ olmak üzere:
 
-$$\sqrt{a}=b \iff b^2=a \quad (a\ge 0,\ b\ge 0)$$
+$$\sqrt{a}=b \iff b^2=a$$
 
-Buna **karekök** denir. Genel olarak $\sqrt[n]{a}$, $n.$ kuvveti $a$ olan sayıdır ($n$. dereceden kök). Köklü ifade üslü biçimde de yazılır: $\sqrt{a}=a^{\frac{1}{2}}$, $\sqrt[n]{a}=a^{\frac{1}{n}}$.
+Buna **karekök** denir. Genel olarak $n\ge 2$ bir tam sayı olmak üzere $\sqrt[n]{a}$ ifadesinde $n$'ye **kökün derecesi** denir. Karekökte derece $2$'dir ve yazılmaz. Ders kitabın bu yazıma "köklü gösterim" der.
 
-Önemli: $\sqrt{a^2}=|a|$'dır. Örneğin $\sqrt{(-5)^2}=\sqrt{25}=5=|-5|$.
+$\sqrt[n]{a}$'nın anlamı, derecenin tek ya da çift olmasına bağlıdır:
 
-$\sqrt{2}$ gibi tam kare olmayan kökler tam sayı değildir ama yine de sayı doğrusu üzerinde gerçek bir noktaya karşılık gelir. Dik kenarları $1$ ve $1$ olan bir dik üçgenin hipotenüsü, Pisagor'dan $\sqrt{1^2+1^2}=\sqrt{2}$ uzunluğundadır; bu uzunluğu eksene yatırınca $\sqrt{2}\approx 1{,}41$ noktasını işaretleriz.
+| Soru | $n$ tek | $n$ çift |
+| --- | --- | --- |
+| Ne zaman gerçek sayıdır? | her $a$ için | $a\ge 0$ için |
+| $\sqrt[n]{a}$ hangi sayıdır? | $n.$ kuvveti $a$ olan sayı | $n.$ kuvveti $a$ olan **negatif olmayan** sayı |
+| $\sqrt[n]{a^n}$ neye eşittir? | $a$ | $\lvert a\rvert$ |
+
+Örneğin $2^6=64$ ve $(-2)^6=64$'tür, ama $\sqrt[6]{64}=2$'dir. $\sqrt[6]{-64}$ ise gerçek sayı değildir: hiçbir gerçek sayının altıncı kuvveti negatif olmaz.
+
+Karekökte de aynı kural geçerlidir: $\sqrt{(-5)^2}=\sqrt{25}=5=|-5|$.
+
+$\sqrt{2}$ gibi, kök içi tam kare olmayan kökler tam sayı değildir ama yine de sayı doğrusu üzerinde gerçek bir noktaya karşılık gelir. Dik kenarları $1$ ve $1$ olan bir dik üçgenin hipotenüsü, Pisagor'dan $\sqrt{1^2+1^2}=\sqrt{2}$ uzunluğundadır; bu uzunluğu eksene yatırınca $\sqrt{2}\approx 1{,}41$ noktasını işaretleriz.
 
 <Figur>
 
@@ -47,11 +57,86 @@ $\sqrt{49}$, $\sqrt[3]{8}$ ve $\sqrt{(-7)^2}$ değerlerini bulunuz.
 
 </Ornek>
 
-## 2. Çarpma ve Bölme
+<Ornek>
+
+<Soru>
+
+$\sqrt[3]{-125}+\sqrt[4]{(-10)^4}-\sqrt[5]{(-1)^5}$ işleminin sonucunu bulunuz.
+
+</Soru>
+
+<Cozum>
+
+1. Derece $3$, tek: $\sqrt[3]{-125}=-5$ çünkü $(-5)^3=-125$.
+2. Derece $4$, çift: $\sqrt[4]{(-10)^4}=|-10|=10$.
+3. Derece $5$, tek: $\sqrt[5]{(-1)^5}=-1$.
+4. Yerine yaz: $-5+10-(-1)=-5+10+1=6$.
+
+<Cevap>$6$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## 2. Rasyonel Üs: Üslüden Köklüye, Köklüden Üslüye
+
+Üssü rasyonel sayı olan bir ifade kök olarak yazılabilir. $x>0$, $m$ ve $n$ pozitif tam sayı, $n\ge 2$ olmak üzere:
+
+$$x^{\frac{m}{n}}=\sqrt[n]{x^m}$$
+
+Üssün **paydası kökün derecesi**, **payı kök içindeki üs** olur. $m=1$ için $\sqrt{x}=x^{\frac{1}{2}}$ ve $\sqrt[n]{x}=x^{\frac{1}{n}}$ elde edilir.
+
+Neden? Kuvvetin kuvvetinde üsler çarpılır: $\left(x^{\frac{m}{n}}\right)^n=x^m$. $n.$ kuvveti $x^m$ olan pozitif sayı ise $\sqrt[n]{x^m}$'dir.
+
+[Üslü ifadeler](/konular/uslu-ifadeler-9) dersindeki üs kuralları, $x>0$ iken rasyonel üslerde de geçerlidir. Bundan sonraki kök kuralları bu üs kurallarından gelir.
+
+> **Not:** Derece tekse ders kitabı bu yazımı negatif tabanla da kullanır: $(-27)^{\frac{1}{3}}=\sqrt[3]{-27}=-3$. Biz kuralı $x>0$ için kullanacağız.
+
+<Ornek>
+
+<Soru>
+
+a) $7^{\frac{3}{4}}$ ifadesini köklü biçimde yazınız.
+
+b) $\sqrt[5]{3^2}$ ifadesini üslü biçimde yazınız.
+
+c) $\sqrt[6]{125}$ ifadesini en sade köklü biçimde yazınız.
+
+</Soru>
+
+<Cozum>
+
+1. a) Payda $4$ derece, pay $3$ üs olur: $7^{\frac{3}{4}}=\sqrt[4]{7^3}=\sqrt[4]{343}$.
+2. b) Derece $5$ paydaya, üs $2$ paya gider: $\sqrt[5]{3^2}=3^{\frac{2}{5}}$.
+3. c) $125=5^3$ yaz ve üslü biçime geç: $\sqrt[6]{5^3}=5^{\frac{3}{6}}$.
+4. c) Üssü sadeleştir, köke dön: $5^{\frac{3}{6}}=5^{\frac{1}{2}}=\sqrt{5}$.
+
+<Cevap>a) $\sqrt[4]{343}$. b) $3^{\frac{2}{5}}$. c) $\sqrt{5}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## 3. Çarpma ve Bölme
 
 Aynı dereceden kökler tek bir kök altında çarpılıp bölünebilir:
 
-$$\sqrt{a}\cdot\sqrt{b}=\sqrt{a\cdot b} \qquad\qquad \dfrac{\sqrt{a}}{\sqrt{b}}=\sqrt{\dfrac{a}{b}}\quad (b>0)$$
+$$\sqrt[n]{a}\cdot\sqrt[n]{b}=\sqrt[n]{a\cdot b}$$
+
+$$\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}=\sqrt[n]{\dfrac{a}{b}}$$
+
+- $n$ **çift** ise $a\ge 0$ ve $b\ge 0$ olmalıdır; bölmede $b>0$.
+- $n$ **tek** ise $a$ ve $b$ negatif de olabilir; bölmede $b\neq 0$.
+
+Çarpma kuralı, $a>0$ ve $b>0$ için çarpımın kuvveti kuralından çıkar:
+
+$$\sqrt[n]{a}\cdot\sqrt[n]{b}=a^{\frac{1}{n}}\cdot b^{\frac{1}{n}}$$
+
+$$a^{\frac{1}{n}}\cdot b^{\frac{1}{n}}=(a\cdot b)^{\frac{1}{n}}=\sqrt[n]{a\cdot b}$$
+
+Küpkökte bir örnek: $\sqrt[3]{4}\cdot\sqrt[3]{16}=\sqrt[3]{64}=4$.
+
+Bölme kuralı ondalık sayılarda da işe yarar; sayıyı kesir olarak yaz: $\sqrt{0{,}49}=\sqrt{\dfrac{49}{100}}=\dfrac{7}{10}=0{,}7$.
 
 <Ornek>
 
@@ -72,13 +157,15 @@ $\sqrt{3}\cdot\sqrt{12}$ ve $\dfrac{\sqrt{50}}{\sqrt{2}}$ ifadelerini hesaplayı
 
 </Ornek>
 
-## 3. Kök İçine ve Dışına Sayı Taşıma
+## 4. Kök İçine ve Dışına Sayı Taşıma
 
 Kök içindeki bir çarpanın **tam kare** kısmı dışarı çıkarılabilir:
 
-$$\sqrt{a^2\cdot b}=a\sqrt{b}\quad (a\ge 0)$$
+$$\sqrt{a^2\cdot b}=a\sqrt{b}\quad (a\ge 0,\ b\ge 0)$$
 
-Tersine, dışarıdaki bir sayı kareyle çarpılarak içeri alınır: $a\sqrt{b}=\sqrt{a^2 b}$.
+Tersine, dışarıdaki negatif olmayan bir sayı karesi alınarak içeri girer: $a\ge 0$ ve $b\ge 0$ için $a\sqrt{b}=\sqrt{a^2 b}$. Dışarıdaki sayı negatifse **eksi işareti dışarıda kalır**: $-2\sqrt{11}=-\sqrt{44}$.
+
+Küpkökte **tam küp** çarpan aranır: $\sqrt[3]{a^3\cdot b}=a\sqrt[3]{b}$. Burada $a$ ve $b$ negatif de olabilir. Örneğin $\sqrt[3]{40}=\sqrt[3]{8\cdot 5}=2\sqrt[3]{5}$.
 
 <Ornek>
 
@@ -105,11 +192,13 @@ $72$'yi bir **tam kare** ile başka bir sayının çarpımı olarak ayır: $72=3
 
 </Ornek>
 
-## 4. Toplama ve Çıkarma
+## 5. Toplama ve Çıkarma
 
-Köklü ifadeler ancak **kök içleri aynıysa** (benzer köklüyse) toplanıp çıkarılır; katsayılar toplanır, kök aynı kalır:
+Köklü ifadeler ancak **dereceleri ve kök içleri aynıysa** (benzer köklüyse) tek terimde toplanıp çıkarılır; katsayılar toplanır ya da çıkarılır, kök aynı kalır. $p$ ve $q$ gerçek sayı olmak üzere:
 
-$$m\sqrt{c}\pm n\sqrt{c}=(m\pm n)\sqrt{c}$$
+$$p\sqrt[n]{c}\pm q\sqrt[n]{c}=(p\pm q)\sqrt[n]{c}$$
+
+$n$ çift ise $c\ge 0$ olmalıdır. $\sqrt{2}+\sqrt[3]{2}$ toplamında kök içleri aynı, dereceler farklıdır; bu iki terim birleşmez.
 
 Kök içleri farklıysa önce sadeleştirip benzer hale getirmeyi dene.
 
@@ -132,32 +221,210 @@ $\sqrt{8}+3\sqrt{2}$ işlemini yapınız.
 
 </Ornek>
 
-## 5. Paydayı Rasyonel Yapma
-
-Paydadaki kökten kurtulmak için pay ve paydayı uygun bir ifadeyle çarparız:
-
-$$\dfrac{1}{\sqrt{a}}=\dfrac{\sqrt{a}}{a} \qquad\qquad \dfrac{1}{\sqrt{a}+\sqrt{b}}=\dfrac{\sqrt{a}-\sqrt{b}}{a-b}$$
-
-İkinci durumda paydanın **eşleniği** ($\sqrt{a}-\sqrt{b}$) ile çarpılır.
-
 <Ornek>
 
 <Soru>
 
-$\dfrac{6}{\sqrt{3}}$ ifadesinin paydasını rasyonel yapınız.
+$\sqrt[3]{375}-\sqrt[3]{24}+\sqrt[3]{3}$ işlemini yapınız.
 
 </Soru>
 
 <Cozum>
 
-1. Pay ve paydayı $\sqrt{3}$ ile çarp: $\dfrac{6}{\sqrt{3}}\cdot\dfrac{\sqrt{3}}{\sqrt{3}}=\dfrac{6\sqrt{3}}{3}$.
-2. Sadeleştir: $\dfrac{6\sqrt{3}}{3}=2\sqrt{3}$.
+1. Tam küp çarpanları ayır: $375=125\cdot 3$ ve $24=8\cdot 3$.
+2. Dışarı çıkar: $\sqrt[3]{375}=5\sqrt[3]{3}$, $\;\sqrt[3]{24}=2\sqrt[3]{3}$.
+3. Dereceler ve kök içleri aynı: $(5-2+1)\sqrt[3]{3}=4\sqrt[3]{3}$.
 
-<Cevap>$2\sqrt{3}$.</Cevap>
+<Cevap>$4\sqrt[3]{3}$.</Cevap>
 
 </Cozum>
 
 </Ornek>
+
+## 6. Kökün Kökü
+
+Bir kökün içinde yalnızca başka bir kök varsa **dereceler çarpılır**. $m\ge 2$, $n\ge 2$ tam sayı ve $x\ge 0$ olmak üzere:
+
+$$\sqrt[m]{\sqrt[n]{x}}=\sqrt[mn]{x}$$
+
+$x>0$ için bu, kuvvetin kuvveti kuralıdır: $\left(x^{\frac{1}{n}}\right)^{\frac{1}{m}}=x^{\frac{1}{mn}}$.
+
+<Ornek>
+
+<Soru>
+
+a) $\sqrt[3]{\sqrt[5]{11}}$ ifadesini tek kökle yazınız.
+
+b) $\sqrt[4]{\sqrt{256}}$ ifadesinin değerini bulunuz.
+
+</Soru>
+
+<Cozum>
+
+1. a) Dereceleri çarp: $\sqrt[3]{\sqrt[5]{11}}=\sqrt[3\cdot 5]{11}=\sqrt[15]{11}$.
+2. b) Karekökün derecesi $2$'dir: $\sqrt[4]{\sqrt{256}}=\sqrt[4\cdot 2]{256}=\sqrt[8]{256}$.
+3. b) $256=2^8$ olduğundan $\sqrt[8]{2^8}=2$.
+4. b) Kontrol, içten dışa: $\sqrt{256}=16$ ve $\sqrt[4]{16}=2$.
+
+<Cevap>a) $\sqrt[15]{11}$. b) $2$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## 7. Dereceleri Farklı Kökler
+
+$\frac{m}{n}$ ile $\frac{mk}{nk}$ aynı sayıdır. Üs olarak yazarsan kökün derecesini değiştirmenin yolu çıkar. $x>0$ ve $k$ pozitif tam sayı olmak üzere:
+
+$$\sqrt[n]{x^m}=\sqrt[nk]{x^{mk}}$$
+
+- Soldan sağa: derece **genişletilir**. $\sqrt[4]{7}=\sqrt[4\cdot 3]{7^3}=\sqrt[12]{343}$.
+- Sağdan sola: derece **sadeleştirilir**. $\sqrt[10]{3^4}=\sqrt[5]{3^2}=\sqrt[5]{9}$.
+
+> **Dikkat:** Bunu negatif bir sayıya uygulama. $\sqrt[3]{-8}=-2$'dir, ama $\sqrt[6]{(-8)^2}=\sqrt[6]{64}=2$ çıkar. Önce eksiyi dışarı al: $\sqrt[3]{-8}=-\sqrt[3]{8}$.
+
+### Çarpma ve Bölme
+
+Çarpma ve bölme kuralı aynı dereceler içindir. Dereceler farklıysa önce onları **EKOK'larında eşitle**, sonra tek kök altında işlem yap.
+
+<Ornek>
+
+<Soru>
+
+a) $\sqrt{5}\cdot\sqrt[3]{2}$ ve b) $\dfrac{\sqrt{6}}{\sqrt[4]{12}}$ ifadelerini tek kökle yazınız.
+
+</Soru>
+
+<Cozum>
+
+1. a) $\text{EKOK}(2,3)=6$. Genişlet: $\sqrt{5}=\sqrt[6]{5^3}=\sqrt[6]{125}$, $\;\sqrt[3]{2}=\sqrt[6]{2^2}=\sqrt[6]{4}$.
+2. a) Çarp: $\sqrt[6]{125}\cdot\sqrt[6]{4}=\sqrt[6]{500}$.
+3. b) $\text{EKOK}(2,4)=4$. Yalnız pay değişir: $\sqrt{6}=\sqrt[4]{6^2}=\sqrt[4]{36}$.
+4. b) Böl: $\dfrac{\sqrt[4]{36}}{\sqrt[4]{12}}=\sqrt[4]{\dfrac{36}{12}}=\sqrt[4]{3}$.
+
+<Cevap>a) $\sqrt[6]{500}$. b) $\sqrt[4]{3}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+### Sıralama
+
+Dereceler eşitse kök içi büyük olan kök daha büyüktür: $0\le p<q$ ise $\sqrt[n]{p}<\sqrt[n]{q}$. Dereceler farklıyken kök içlerine bakarak karar verme; önce dereceleri eşitle.
+
+<Ornek>
+
+<Soru>
+
+$a=\sqrt{3}$, $b=\sqrt[3]{5}$ ve $c=\sqrt[4]{8}$ sayılarını küçükten büyüğe sıralayınız.
+
+</Soru>
+
+<Cozum>
+
+1. $\text{EKOK}(2,3,4)=12$. Üç kökü de $12.$ dereceden yaz.
+2. $a=\sqrt[12]{3^6}=\sqrt[12]{729}$.
+3. $b=\sqrt[12]{5^4}=\sqrt[12]{625}$.
+4. $c=\sqrt[12]{8^3}=\sqrt[12]{512}$.
+5. Kök içlerini karşılaştır: $512<625<729$.
+
+<Cevap>$c<b<a$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+**Eksi işareti sırayı ters çevirir.** $0<p<q$ ise $-q<-p$'dir. Yukarıdaki sayıların önüne eksi koyarsan sıra $-\sqrt{3}<-\sqrt[3]{5}<-\sqrt[4]{8}$ olur.
+
+## 8. Paydayı Rasyonel Yapma
+
+Paydadaki kökten kurtulmak için pay ve paydayı uygun bir ifadeyle çarparız. $a>0$ için:
+
+$$\dfrac{1}{\sqrt{a}}=\dfrac{\sqrt{a}}{a}$$
+
+$a>0$, $b>0$ ve $a\neq b$ için:
+
+$$\dfrac{1}{\sqrt{a}+\sqrt{b}}=\dfrac{\sqrt{a}-\sqrt{b}}{a-b}$$
+
+İkinci durumda paydanın **eşleniği** ($\sqrt{a}-\sqrt{b}$) ile çarpılır. Kökler böyle kaybolur: $(\sqrt{a}+\sqrt{b})(\sqrt{a}-\sqrt{b})=a-b$. $a\neq b$ koşulu, $a-b$ sıfır olmasın diyedir.
+
+<Ornek>
+
+<Soru>
+
+$\dfrac{22}{3\sqrt{11}}$ ifadesinin paydasını rasyonel yapınız.
+
+</Soru>
+
+<Cozum>
+
+1. Pay ve paydayı $\sqrt{11}$ ile çarp: $\dfrac{22}{3\sqrt{11}}\cdot\dfrac{\sqrt{11}}{\sqrt{11}}=\dfrac{22\sqrt{11}}{3\cdot 11}=\dfrac{22\sqrt{11}}{33}$.
+2. $11$ ile sadeleştir: $\dfrac{22\sqrt{11}}{33}=\dfrac{2\sqrt{11}}{3}$.
+
+<Cevap>$\dfrac{2\sqrt{11}}{3}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Paydaları köklü iki kesri toplarken önce her paydayı ayrı ayrı rasyonel yap.
+
+<Ornek>
+
+<Soru>
+
+$\dfrac{3}{\sqrt{10}+\sqrt{7}}+\dfrac{14}{\sqrt{7}}$ işlemini yapınız.
+
+</Soru>
+
+<Cozum>
+
+1. İlk kesri eşlenikle çarp: $\dfrac{3(\sqrt{10}-\sqrt{7})}{10-7}=\dfrac{3(\sqrt{10}-\sqrt{7})}{3}=\sqrt{10}-\sqrt{7}$.
+2. İkinci kesri $\sqrt{7}$ ile çarp: $\dfrac{14\sqrt{7}}{7}=2\sqrt{7}$.
+3. Topla: $\sqrt{10}-\sqrt{7}+2\sqrt{7}=\sqrt{10}+\sqrt{7}$.
+
+<Cevap>$\sqrt{10}+\sqrt{7}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## 9. Yaklaşık Değer ve Problemler
+
+Tam kare olmayan bir doğal sayının karekökü irrasyoneldir; ondalık yazımı bitmez ve devretmez. Hesapta **yaklaşık değerini** kullanırız. Bunu kareler alarak bulabilirsin. $\sqrt{7}$'yi onda birler basamağına yuvarlayalım:
+
+1. Tam sayılar: $2^2=4<7<9=3^2$ olduğundan $2<\sqrt{7}<3$.
+2. Onda birler: $2{,}6^2=6{,}76<7<7{,}29=2{,}7^2$ olduğundan $2{,}6<\sqrt{7}<2{,}7$.
+3. Orta nokta: $2{,}65^2=7{,}0225>7$ olduğundan $\sqrt{7}<2{,}65$. Demek ki $\sqrt{7}\approx 2{,}6$.
+
+İkinci adım, $\sqrt{7}$'nin $(2{,}6;\ 2{,}7)$ açık aralığında olduğunu söyler ([Gerçek Sayılarda İşlemler ve Aralıklar](/konular/gercek-sayilar)).
+
+Kök içinin hangi kareye yakın olduğuna bakma: $2{,}3$ sayısı $4$'ten çok $1$'e yakındır, ama $1{,}5^2=2{,}25<2{,}3$ olduğundan $\sqrt{2{,}3}$ sayısı $2$'ye daha yakındır. **Orta noktanın karesini al**, öyle karar ver.
+
+**Problemde kullanalım.** Kare biçimli bir yapbozun alanı $4375$ cm²'dir. Kenarı $\sqrt{4375}=\sqrt{625\cdot 7}=25\sqrt{7}$ cm olur.
+
+- $\sqrt{7}\approx 2{,}6$ alırsan kenar yaklaşık $25\cdot 2{,}6=65$ cm çıkar.
+- $\sqrt{7}\approx 2{,}65$ alırsan yaklaşık $25\cdot 2{,}65=66{,}25$ cm çıkar.
+
+Yapboz, kenarı $65$ cm olan kare tepsiye sığmaz, çünkü $65^2=4225<4375$. Kenarı $67$ cm olana sığar, çünkü $67^2=4489>4375$. Yaklaşık değerle bulduğun sonuç bir **hata payı** taşır; "yeter mi, sığar mı?" sorusunda kararını kareleri karşılaştırarak ver.
+
+## 10. Kurallar Tablosu
+
+$n\ge 2$ tam sayı, $m$ ve $k$ pozitif tam sayıdır. Koşul, formülün altındadır.
+
+| Kural | Formül ve koşul |
+| --- | --- |
+| Kuvvetin kökü | $\sqrt[n]{a^n}=a$ <br /> $n$ tek |
+| Kuvvetin kökü | $\sqrt[n]{a^n}=\lvert a\rvert$ <br /> $n$ çift |
+| Rasyonel üs | $x^{\frac{m}{n}}=\sqrt[n]{x^m}$ <br /> $x>0$ |
+| Çarpma | $\sqrt[n]{a}\cdot\sqrt[n]{b}=\sqrt[n]{ab}$ <br /> $n$ çiftse $a,b\ge 0$ |
+| Bölme | $\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}=\sqrt[n]{\dfrac{a}{b}}$ <br /> $b\neq 0$; $n$ çiftse $a\ge 0$, $b>0$ |
+| Dışarı çıkarma | $\sqrt[n]{a^n b}=a\sqrt[n]{b}$ <br /> $n$ çiftse $a,b\ge 0$ |
+| Toplama, çıkarma | $p\sqrt[n]{c}\pm q\sqrt[n]{c}$ <br /> $=(p\pm q)\sqrt[n]{c}$ <br /> $n$ çiftse $c\ge 0$ |
+| Kökün kökü | $\sqrt[m]{\sqrt[n]{x}}=\sqrt[mn]{x}$ <br /> $m\ge 2$, $x\ge 0$ |
+| Derece değiştirme | $\sqrt[n]{x^m}=\sqrt[nk]{x^{mk}}$ <br /> $x>0$ |
+| Tek terimli payda | $\dfrac{1}{\sqrt{a}}=\dfrac{\sqrt{a}}{a}$ <br /> $a>0$ |
+| Eşlenik | $\dfrac{1}{\sqrt{a}\pm\sqrt{b}}=\dfrac{\sqrt{a}\mp\sqrt{b}}{a-b}$ <br /> $a,b>0$ ve $a\neq b$ |
 
 ## Çözümlü Örnekler
 
@@ -244,6 +511,8 @@ $\sqrt{3}=a$ ise $\sqrt{27}$ ifadesini $a$ cinsinden yazınız.
 
 </Ornek>
 
+Karekökle ilgili tiplerin yöntemini ve çeldiricilerini [köklü ifadeler soru tipleri](/soru-tipleri/koklu-ifadeler-9) sayfasında bulursun.
+
 ## Alıştırmalar — Sıra Sende
 
 > Önce kendin çözmeyi dene; sonra çözümü açıp karşılaştır.
@@ -290,15 +559,15 @@ $2\sqrt{3}+\sqrt{12}-\sqrt{27}$ işlemini yap.
 
 <Soru>
 
-$\dfrac{\sqrt{18}}{\sqrt{2}}$ ifadesini hesapla.
+$\dfrac{\sqrt{147}}{\sqrt{3}}$ ifadesini hesapla.
 
 </Soru>
 
 <Cozum>
 
-1. Tek kök altında yaz: $\sqrt{\dfrac{18}{2}}=\sqrt{9}=3$.
+1. Tek kök altında yaz: $\sqrt{\dfrac{147}{3}}=\sqrt{49}=7$.
 
-<Cevap>$3$.</Cevap>
+<Cevap>$7$.</Cevap>
 
 </Cozum>
 
@@ -308,16 +577,16 @@ $\dfrac{\sqrt{18}}{\sqrt{2}}$ ifadesini hesapla.
 
 <Soru>
 
-$\dfrac{10}{\sqrt{5}}$ ifadesinin paydasını rasyonel yap.
+$\dfrac{26}{\sqrt{13}}$ ifadesinin paydasını rasyonel yap.
 
 </Soru>
 
 <Cozum>
 
-1. $\sqrt{5}$ ile çarp: $\dfrac{10\sqrt{5}}{5}$.
-2. Sadeleştir: $2\sqrt{5}$.
+1. Pay ve paydayı $\sqrt{13}$ ile çarp: $\dfrac{26\sqrt{13}}{13}$.
+2. Sadeleştir: $2\sqrt{13}$.
 
-<Cevap>$2\sqrt{5}$.</Cevap>
+<Cevap>$2\sqrt{13}$.</Cevap>
 
 </Cozum>
 
@@ -347,22 +616,22 @@ $\sqrt{(-9)^2}+\sqrt{16}$ işleminin sonucunu bul.
 
 <Soru>
 
-$\sqrt{50}+\sqrt{18}-\sqrt{8}$ işlemini yap.
+$\sqrt{63}+\sqrt{112}-\sqrt{28}$ işlemini yap.
 
 </Soru>
 
 <Ipucu>
 
-Üç köklüyü de $a\sqrt{2}$ biçimine getir; kök içleri eşitlenince katsayıları topla-çıkar.
+Üç köklüyü de $a\sqrt{7}$ biçimine getir; kök içleri eşitlenince katsayıları topla-çıkar.
 
 </Ipucu>
 
 <Cozum>
 
-1. Sadeleştir: $\sqrt{50}=5\sqrt{2}$, $\;\sqrt{18}=3\sqrt{2}$, $\;\sqrt{8}=2\sqrt{2}$.
-2. Katsayıları işle: $(5+3-2)\sqrt{2}=6\sqrt{2}$.
+1. Sadeleştir: $\sqrt{63}=\sqrt{9\cdot 7}=3\sqrt{7}$, $\;\sqrt{112}=\sqrt{16\cdot 7}=4\sqrt{7}$, $\;\sqrt{28}=\sqrt{4\cdot 7}=2\sqrt{7}$.
+2. Katsayıları işle: $(3+4-2)\sqrt{7}=5\sqrt{7}$.
 
-<Cevap>$6\sqrt{2}$.</Cevap>
+<Cevap>$5\sqrt{7}$.</Cevap>
 
 </Cozum>
 
@@ -446,14 +715,212 @@ Her iki kökü de kök içi $6$ olacak şekilde sadeleştir; sonra $\sqrt6=a$ ya
 
 </Ornek>
 
+<Ornek>
+
+<Soru>
+
+$32^{\frac{3}{5}}+49^{\frac{1}{2}}$ işleminin sonucunu bul.
+
+</Soru>
+
+<Cozum>
+
+1. $32=2^5$ yaz: $32^{\frac{3}{5}}=\left(2^5\right)^{\frac{3}{5}}=2^3=8$.
+2. $49^{\frac{1}{2}}=\sqrt{49}=7$.
+3. Topla: $8+7=15$.
+
+<Cevap>$15$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$\sqrt{0{,}81}+\sqrt{1{,}44}-\sqrt{0{,}0025}$ işleminin sonucunu bul.
+
+</Soru>
+
+<Ipucu>
+
+Her sayıyı paydası $100$ ya da $10\,000$ olan bir kesir olarak yaz.
+
+</Ipucu>
+
+<Cozum>
+
+1. $\sqrt{0{,}81}=\sqrt{\dfrac{81}{100}}=\dfrac{9}{10}=0{,}9$.
+2. $\sqrt{1{,}44}=\sqrt{\dfrac{144}{100}}=\dfrac{12}{10}=1{,}2$.
+3. $\sqrt{0{,}0025}=\sqrt{\dfrac{25}{10\,000}}=\dfrac{5}{100}=0{,}05$.
+4. İşlemi yap: $0{,}9+1{,}2-0{,}05=2{,}05$.
+
+<Cevap>$2{,}05$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$\dfrac{\sqrt[3]{9}}{\sqrt[6]{3}}$ ifadesini en sade biçimde yaz.
+
+</Soru>
+
+<Cozum>
+
+1. $\text{EKOK}(3,6)=6$. Payı genişlet: $\sqrt[3]{9}=\sqrt[6]{9^2}=\sqrt[6]{81}$.
+2. Böl: $\dfrac{\sqrt[6]{81}}{\sqrt[6]{3}}=\sqrt[6]{27}$.
+3. Dereceyi sadeleştir: $\sqrt[6]{27}=\sqrt[6]{3^3}=\sqrt{3}$.
+
+<Cevap>$\sqrt{3}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$x=-\sqrt{5}$, $y=-\sqrt[3]{11}$ ve $z=-\sqrt[6]{122}$ sayılarını küçükten büyüğe sırala.
+
+</Soru>
+
+<Ipucu>
+
+Önce eksileri dışarıda bırakıp kökleri sırala. Sonra sırayı ters çevir.
+
+</Ipucu>
+
+<Cozum>
+
+1. $\text{EKOK}(2,3,6)=6$. Genişlet: $\sqrt{5}=\sqrt[6]{5^3}=\sqrt[6]{125}$, $\;\sqrt[3]{11}=\sqrt[6]{11^2}=\sqrt[6]{121}$.
+2. $121<122<125$ olduğundan $\sqrt[3]{11}<\sqrt[6]{122}<\sqrt{5}$.
+3. Eksi işareti sırayı ters çevirir: $-\sqrt{5}<-\sqrt[6]{122}<-\sqrt[3]{11}$.
+
+<Cevap>$x<z<y$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## Yazılıya Hazırlık: Açık Uçlu Sorular
+
+> Bu sorular birkaç basamaklıdır. Her basamağı gerekçesiyle yaz; sonra çözümü açıp karşılaştır.
+
+Yazılının kapsamını, örnek soruları ve denemeleri [9. sınıf matematik 2. yazılı](/yazili-sinavlar/9-sinif-matematik-2-yazili) sayfasında bulursun.
+
+<Ornek>
+
+<Soru>
+
+Dikdörtgen biçimli bir kartın kenar uzunlukları $\sqrt{150}$ cm ve $\sqrt{216}$ cm'dir. Kartın çevresine bir tur kurdele yapıştırılacaktır.
+
+a) Kartın alanını ve çevresini en sade biçimde bulunuz.
+
+b) $\sqrt{6}$'yı onda birler basamağına yuvarlayınız. Bu değerle çevrenin yaklaşık kaç cm olduğunu hesaplayınız.
+
+c) $53$ cm kurdele yeter mi? Yaklaşık değer kullanmadan karar veriniz ve b'deki sonuçla karşılaştırınız.
+
+</Soru>
+
+<Cozum>
+
+1. a) Sadeleştir: $\sqrt{150}=\sqrt{25\cdot 6}=5\sqrt{6}$, $\;\sqrt{216}=\sqrt{36\cdot 6}=6\sqrt{6}$.
+2. a) Alan: $5\sqrt{6}\cdot 6\sqrt{6}=30\cdot 6=180$. Çevre: $2(5\sqrt{6}+6\sqrt{6})=22\sqrt{6}$.
+3. b) $2{,}4^2=5{,}76<6<6{,}25=2{,}5^2$ olduğundan $2{,}4<\sqrt{6}<2{,}5$. Orta nokta: $2{,}45^2=6{,}0025>6$, yani $\sqrt{6}<2{,}45$ ve $\sqrt{6}\approx 2{,}4$.
+4. b) Çevre yaklaşık $22\cdot 2{,}4=52{,}8$ cm.
+5. c) Katsayıyı kök içine al: $22\sqrt{6}=\sqrt{484\cdot 6}=\sqrt{2904}$. $53=\sqrt{2809}$ ve $2809<2904$ olduğundan $53<22\sqrt{6}$. Kurdele yetmez.
+6. c) b'de bulduğun $52{,}8$, $53$'ten küçüktür ve "yeter" dedirtir. Sebep: $\sqrt{6}$ yerine kendisinden küçük olan $2{,}4$ alındı ve bu fark $22$ ile çarpıldı.
+
+<Cevap>a) Alan $180$ cm², çevre $22\sqrt{6}$ cm. b) $\sqrt{6}\approx 2{,}4$; çevre yaklaşık $52{,}8$ cm. c) Yetmez, çünkü $53<22\sqrt{6}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Mert, $\sqrt{2}\cdot\sqrt[3]{-5}$ işlemini şöyle yapıyor:
+
+**Birinci satır:** $\sqrt{2}=\sqrt[6]{2^3}=\sqrt[6]{8}$
+
+**İkinci satır:** $\sqrt[3]{-5}=\sqrt[6]{(-5)^2}=\sqrt[6]{25}$
+
+**Üçüncü satır:** $\sqrt[6]{8}\cdot\sqrt[6]{25}=\sqrt[6]{200}$
+
+a) Çarpanların işaretine bakarak sonucun yanlış olduğunu gösteriniz.
+
+b) Yanlış hangi satırdadır? Nedenini yazınız.
+
+c) İşlemi doğru yapınız.
+
+</Soru>
+
+<Cozum>
+
+1. a) $\sqrt{2}>0$ ve $\sqrt[3]{-5}<0$ olduğundan çarpım negatif olmalıdır. Mert'in sonucu $\sqrt[6]{200}$ ise pozitiftir.
+2. b) Yanlış ikinci satırdadır. $\sqrt[3]{-5}$ negatif, $\sqrt[6]{25}$ pozitiftir; eşit olamazlar. Derece genişletme kuralı kök içindeki taban pozitifken geçerlidir, burada taban $-5$'tir.
+3. c) Önce eksiyi dışarı al: $\sqrt[3]{-5}=-\sqrt[3]{5}$. Şimdi genişlet: $-\sqrt[3]{5}=-\sqrt[6]{5^2}=-\sqrt[6]{25}$.
+4. c) Çarp: $\sqrt[6]{8}\cdot\left(-\sqrt[6]{25}\right)=-\sqrt[6]{200}$.
+
+<Cevap>a) Sonuç negatif olmalıdır, $\sqrt[6]{200}$ pozitiftir. b) İkinci satırda; kural negatif tabana uygulanmıştır. c) $-\sqrt[6]{200}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$a$, $b$ ve $x$ pozitif gerçek sayılar; $m$ ve $n$ pozitif tam sayılar, $n\ge 2$ olsun.
+
+a) $\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}=\sqrt[n]{\dfrac{a}{b}}$ eşitliğini üs kurallarından yararlanarak gösteriniz.
+
+b) $\left(\sqrt[n]{x}\right)^m=\sqrt[n]{x^m}$ eşitliğini üs kurallarından yararlanarak gösteriniz.
+
+c) b'deki eşitliği kullanarak $\left(\sqrt[4]{9}\right)^6$ ifadesinin değerini bulunuz.
+
+</Soru>
+
+<Ipucu>
+
+Her kökü rasyonel üsle yaz, üs kuralını uygula, sonra köke geri dön.
+
+</Ipucu>
+
+<Cozum>
+
+1. a) Rasyonel üsle yaz: $\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}=\dfrac{a^{\frac{1}{n}}}{b^{\frac{1}{n}}}$.
+2. a) Bölümün kuvveti kuralı: $\dfrac{a^{\frac{1}{n}}}{b^{\frac{1}{n}}}=\left(\dfrac{a}{b}\right)^{\frac{1}{n}}=\sqrt[n]{\dfrac{a}{b}}$.
+3. b) Rasyonel üsle yaz, üsleri çarp: $\left(\sqrt[n]{x}\right)^m=\left(x^{\frac{1}{n}}\right)^m=x^{\frac{m}{n}}$.
+4. b) Köke dön: $x^{\frac{m}{n}}=\sqrt[n]{x^m}$.
+5. c) $\left(\sqrt[4]{9}\right)^6=\sqrt[4]{9^6}=9^{\frac{6}{4}}=9^{\frac{3}{2}}$.
+6. c) $9=3^2$ yaz: $\left(3^2\right)^{\frac{3}{2}}=3^3=27$.
+
+<Cevap>a) ve b) Eşitlikler bölümün kuvveti ve kuvvetin kuvveti kurallarından çıkar. c) $27$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
 ## Sık Yapılan Hatalar
 
 - **$\sqrt{a+b}=\sqrt{a}+\sqrt{b}$ sanmak.** Bu **yanlıştır**; kök, toplama üzerine dağılmaz. Örneğin $\sqrt{9+16}=\sqrt{25}=5$, ama $\sqrt{9}+\sqrt{16}=3+4=7$.
 - **Kök içleri farklı olanı toplamak.** $2\sqrt{3}+\sqrt{2}$ sadeleşmez; yalnız **benzer köklüler** toplanır.
 - **$\sqrt{a^2}=a$ demek.** Doğrusu $\sqrt{a^2}=|a|$'dır; sonuç negatif olamaz.
 - **Sadeleştirmeden işlem yapmak.** Toplama/çıkarmada önce her köklüyü $a\sqrt{b}$ biçimine getir; benzerlik çoğu zaman ancak o zaman görünür.
+- **Dereceler farklıyken kök içlerini çarpmak.** $\sqrt{2}\cdot\sqrt[3]{7}$ çarpımı $\sqrt{14}$ de $\sqrt[3]{14}$ de değildir. Önce dereceleri eşitle: $\sqrt[6]{8}\cdot\sqrt[6]{49}=\sqrt[6]{392}$.
+- **Kökün kökünde dereceleri toplamak.** Dereceler çarpılır: $\sqrt[3]{\sqrt[4]{5}}=\sqrt[12]{5}$; $\sqrt[7]{5}$ değildir.
 
-> **Not:** Köklü ifadelerde ilk refleksin **sadeleştirme** olsun: kök içini tam kare çarpanlarına ayır. Payda köklüyse **eşlenikle** çarparak rasyonel yap; iki terimli paydalarda eşlenik, ortadaki işaretin tersidir.
+> **Not:** Köklü ifadelerde ilk refleksin **sadeleştirme** olsun: kök içini tam kare çarpanlarına ayır. Payda köklüyse **eşlenikle** çarparak rasyonel yap; iki terimli paydalarda eşlenik, ortadaki işaret değiştirilerek yazılır.
 
 ## Pekiştirme Soruları
 
