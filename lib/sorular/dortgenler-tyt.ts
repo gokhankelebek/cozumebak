@@ -111,6 +111,34 @@ const quiz: TopicQuiz = {
       solution: ["İç $+$ dış $=180°$ ve iç $=4\\cdot$ dış: $4d+d=180°\\Rightarrow 5d=180°\\Rightarrow d=36°$.", "Kenar sayısı: $n=\\dfrac{360°}{36°}=10$.", "Çeldirici: iç açı $144°$'yi doğrudan $\\dfrac{360}{144}$ yapmak hatalıdır; kenar sayısı **dış** açıdan bulunur."],
       answer: "$10$",
     },
+    {
+      id: "dortgenler-tyt-07",
+      difficulty: "Orta",
+      prompt: "$ABCD$ deltoidinde $|AB|=|AD|=9$ birim, $|CB|=|CD|=12$ birim ve $m(\\widehat{ABC})=90°$'dir. Buna göre $|BD|$ kaç birimdir?",
+      options: ["$7{,}2$", "$9{,}6$", "$14{,}4$", "$15$", "$28{,}8$"],
+      correct: 2,
+      solution: [
+        "$ABC$ dik üçgeninde: $|AC|=\\sqrt{9^{2}+12^{2}}=\\sqrt{225}=15$.",
+        "$ABC$ ile $ADC$ üçgenleri eştir (K.K.K). Deltoidin alanı: $2\\cdot\\dfrac{9\\cdot 12}{2}=108$.",
+        "Aynı alanı köşegenlerle yaz: $\\dfrac{15\\cdot|BD|}{2}=108\\Rightarrow |BD|=\\dfrac{216}{15}=14{,}4$.",
+        "Çeldirici: $7{,}2$, $[BD]$'nin yarısıdır. $9{,}6$, $C$ köşesinin $[BD]$'ye uzaklığıdır. $15$, öteki köşegen $|AC|$'dir. $28{,}8$, dik üçgenlerin alanını bulurken $2$'ye bölmeyi unutunca çıkar.",
+      ],
+      answer: "$14{,}4$",
+    },
+    {
+      id: "dortgenler-tyt-08",
+      difficulty: "Orta",
+      prompt: "Özel dörtgenlerle ilgili (I) \"Her dikdörtgen bir deltoiddir\", (II) \"Köşegenleri birbirini dik ortalayan her dörtgen eşkenar dörtgendir\", (III) \"Bir açısı $90°$ olan her paralelkenar dikdörtgendir\" ifadelerinden hangileri doğrudur?",
+      options: ["Yalnız II", "Yalnız III", "I ve II", "II ve III", "I, II ve III"],
+      correct: 3,
+      solution: [
+        "I. Kenarları $3$ ve $8$ olan dikdörtgende ardışık kenarlar eşit değildir, yani bu dikdörtgen deltoid değildir. Yanlış.",
+        "II. Köşegenler birbirini dik ortalarsa oluşan dört dik üçgenin dik kenarları karşılıklı eşittir. Üçgenler eş olur, hipotenüsleri olan dört kenar da eşit çıkar. Doğru.",
+        "III. Paralelkenarda karşılıklı açılar eşit, ardışık açıların toplamı $180°$'dir. Bir açı $90°$ ise dördü de $90°$ olur. Doğru.",
+        "Çeldirici: I'i doğru saymak, karşılıklı kenarların eşitliğini ardışık kenarların eşitliği sanmaktır.",
+      ],
+      answer: "II ve III",
+    },
   ],
 };
 

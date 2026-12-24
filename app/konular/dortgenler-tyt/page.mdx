@@ -1,11 +1,11 @@
 import { topicMetadata } from "@/lib/seo";
-import { Paralelkenar, Yamuk, EskenarDortgen } from "@/components/figures/DortgenFig";
+import { Paralelkenar, Yamuk, EskenarDortgen, Deltoid, DortgenHiyerarsi, DeltoidSoru } from "@/components/figures/DortgenFig";
 
 export const metadata = topicMetadata("dortgenler-tyt");
 
 <Konu slug="dortgenler-tyt" />
 
-<p className="lead">Dörtgenler ve çokgenler, TYT geometrisinin en çok soru getiren konularından biridir. Bu derste önce **çokgenlerde iç ve dış açı toplamını**, ardından **kare, dikdörtgen, paralelkenar, eşkenar dörtgen ve yamuğun** özelliklerini ve **alan formüllerini** ezbersiz, sebebiyle birlikte öğreneceksin. Tüm formüller sınavda doğrudan işine yarayacak biçimde, örneklerle pekiştirilmiştir.</p>
+<p className="lead">Bu derste önce **çokgenlerde iç ve dış açı toplamını**, ardından **kare, dikdörtgen, paralelkenar, eşkenar dörtgen, yamuk ve deltoidin** özelliklerini ve **alan formüllerini** ezbersiz, sebebiyle birlikte öğreneceksin. Sonra **özel dörtgenler arasındaki ilişkilere** bakacağız: hangisi hangisinin özel hâlidir, neden? Tüm formüller sınavda doğrudan işine yarayacak biçimde, örneklerle pekiştirilmiştir.</p>
 
 ## 1. Çokgenlerde Açılar
 
@@ -38,11 +38,11 @@ $$\text{Bir iç açı}=\dfrac{(n-2)\cdot 180°}{n}$$
 
 $$(4-2)\cdot 180°=360°$$
 
-Yani bir dörtgenin dört iç açısının toplamı her zaman $360°$'dir. Bu bağıntı, özel dörtgenlerin (kare, dikdörtgen, paralelkenar, eşkenar dörtgen, yamuk) hepsi için geçerlidir.
+Yani bir dörtgenin dört iç açısının toplamı her zaman $360°$'dir. Bu bağıntı, özel dörtgenlerin (kare, dikdörtgen, paralelkenar, eşkenar dörtgen, yamuk, deltoid) hepsi için geçerlidir.
 
 ## 3. Özel Dörtgenler ve Alanları
 
-Aşağıdaki tablo, TYT'de en sık karşına çıkan özel dörtgenlerin alan, çevre ve köşegen bağıntılarını toplar.
+Aşağıdaki tablo, özel dörtgenlerin alan, çevre ve köşegen bağıntılarını toplar.
 
 | Dörtgen | Alan | Çevre / Köşegen |
 | --- | --- | --- |
@@ -50,7 +50,8 @@ Aşağıdaki tablo, TYT'de en sık karşına çıkan özel dörtgenlerin alan, �
 | **Dikdörtgen** (kenarlar $a,b$) | $A=a\cdot b$ | Köşegen $=\sqrt{a^{2}+b^{2}}$ |
 | **Paralelkenar** | $A=\text{taban}\times\text{yükseklik}$ | Karşılıklı kenarlar eşit ve paralel |
 | **Eşkenar dörtgen** (köşegenler $e,f$) | $A=\dfrac{e\cdot f}{2}$ | Köşegenler birbirini dik ortalar |
-| **Yamuk** (paralel kenarlar $a,c$; yükseklik $h$) | $A=\dfrac{(a+c)}{2}\cdot h$ | Yalnız bir çift kenar paraleldir |
+| **Yamuk** (paralel kenarlar $a,c$; yükseklik $h$) | $A=\dfrac{(a+c)}{2}\cdot h$ | En az bir çift kenar paraleldir |
+| **Deltoid** (köşegenler $e,f$) | $A=\dfrac{e\cdot f}{2}$ | Köşegenler dik kesişir, biri diğerini ortalar |
 
 ### Paralelkenar
 
@@ -66,9 +67,11 @@ Paralelkenarın alanı, **taban ile o tabana ait yüksekliğin** çarpımıdır.
 
 ### Yamuk
 
-Yamukta yalnızca bir çift kenar paraleldir. Alanı, **paralel kenarların toplamının yarısı** ile yüksekliğin çarpımıdır:
+Yamukta **en az** bir çift kenar paraleldir. Alanı, **paralel kenarların toplamının yarısı** ile yüksekliğin çarpımıdır:
 
 $$A=\dfrac{(a+c)}{2}\cdot h$$
+
+Bu tanıma göre paralelkenar da bir yamuktur: $a=c$ olur ve formül $\dfrac{a+a}{2}\cdot h=a\cdot h$ biçimine, yani paralelkenarın alanına dönüşür.
 
 <Figur>
 
@@ -92,7 +95,75 @@ $$A=\dfrac{e\cdot f}{2}$$
 
 </Figur>
 
-## 4. Çözümlü Örnekler
+### Deltoid
+
+Bu derste dörtgen deyince **dışbükey** olanları, yani her iç açısı $180°$'den küçük olanları kastediyoruz.
+
+**Deltoid**, ardışık iki kenarı birbirine, öteki iki kenarı da kendi arasında eşit olan dörtgendir: $|AB|=|AD|$ ve $|CB|=|CD|$.
+
+<Figur>
+
+<Deltoid />
+
+<Altyazi>Şekil 4 — Deltoidde $[AC]$ simetri eksenidir. Köşegenler $|AC|=e$ ve $|BD|=f$ dik kesişir; $[AC]$, $[BD]$ köşegenini ortalar.</Altyazi>
+
+</Figur>
+
+Neden? $ABC$ ile $ADC$ üçgenlerinin üç kenarı karşılıklı eşittir ($[AC]$ ortak), yani üçgenler **eştir** (K.K.K). Buradan şunlar çıkar:
+
+- $m(\widehat{B})=m(\widehat{D})$ olur ve $[AC]$, $A$ ile $C$ açılarını ortalar.
+- $B$ ile $D$, $[AC]$'ye göre simetriktir. Bu yüzden $[AC]$, $[BD]$'yi **dik keser** ve **ortalar**.
+
+Dikkat: $[BD]$, $[AC]$'yi ortalamak **zorunda değildir**. $\widehat{A}$ ile $\widehat{C}$ de eşit olmak zorunda değildir.
+
+Alan için iki eş üçgeni topla. Her birinin tabanı $e$, yüksekliği $\dfrac{f}{2}$'dir:
+
+$$A=2\cdot\dfrac{1}{2}\cdot e\cdot\dfrac{f}{2}=\dfrac{e\cdot f}{2}$$
+
+## 4. Özel Dörtgenler Arasındaki İlişkiler
+
+Bir dörtgen, birden fazla özel dörtgenin tanımına uyabilir. Kare, dört açısı $90°$ olduğu için dikdörtgen, dört kenarı eşit olduğu için eşkenar dörtgendir.
+
+<Figur>
+
+<DortgenHiyerarsi />
+
+<Altyazi>Şekil 5 — Oklar genelden özele gider: okun ucundaki dörtgen, okun başladığı dörtgenin özel hâlidir.</Altyazi>
+
+</Figur>
+
+- **Aşağı doğru oku:** Her kare bir dikdörtgendir, her dikdörtgen bir paralelkenardır. Üstteki dörtgenin özellikleri alttakine **geçer**.
+- **Yukarı doğru dikkat et:** Bir dikdörtgen kare olmak zorunda değildir; ardışık kenarları farklı olabilir.
+- **Eşkenar dörtgene iki ok gelir:** Karşılıklı kenarları paralel olduğu için paralelkenar, $|AB|=|AD|$ ve $|CB|=|CD|$ olduğu için deltoiddir.
+
+### Aşağı İnmenin Koşulları
+
+Bir dörtgenin daha özel bir dörtgen olması için şu ek koşullardan biri yeter:
+
+- **Dörtgen**, köşegenleri birbirini ortalıyorsa paralelkenardır.
+- **Yamuk**, öteki iki kenarı da paralelse paralelkenardır.
+- **Paralelkenar**, bir açısı $90°$ ise **ya da** köşegenleri eşit uzunluktaysa dikdörtgendir.
+- **Paralelkenar**, ardışık iki kenarı eşitse **ya da** köşegenleri dik kesişiyorsa eşkenar dörtgendir.
+- **Deltoid**, köşegenleri birbirini ortalıyorsa eşkenar dörtgendir.
+- **Dikdörtgen**, ardışık iki kenarı eşitse karedir. **Eşkenar dörtgen**, bir açısı $90°$ ise karedir.
+
+### Hangi Özellik Hangisinde?
+
+| Özellik | Her zaman taşıyanlar |
+| --- | --- |
+| En az bir çift kenar paralel | yamuk, paralelkenar, dikdörtgen, eşkenar dörtgen, kare |
+| Karşılıklı kenarlar paralel ve eşit | paralelkenar, dikdörtgen, eşkenar dörtgen, kare |
+| Karşılıklı açılar eşit | paralelkenar, dikdörtgen, eşkenar dörtgen, kare |
+| Köşegenler birbirini ortalar | paralelkenar, dikdörtgen, eşkenar dörtgen, kare |
+| Bütün kenarlar eşit | eşkenar dörtgen, kare |
+| Bütün açılar $90°$ | dikdörtgen, kare |
+| Köşegenler dik kesişir | deltoid, eşkenar dörtgen, kare |
+| Köşegen uzunlukları eşit | dikdörtgen, kare |
+| En az bir köşegen simetri ekseni | deltoid, eşkenar dörtgen, kare |
+
+Bir satırda adı geçmeyen dörtgen o özelliği **taşıyabilir**, ama taşımak zorunda değildir.
+
+## 5. Çözümlü Örnekler
 
 <Ornek>
 
@@ -222,6 +293,117 @@ Karede köşegen, kenar uzunluğunun $\sqrt{2}$ katıdır.
 2. $a=6$ yazılır: $\text{köşegen}=6\sqrt{2}$.
 
 <Cevap>$6\sqrt{2}\ \text{br}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+<Figur>
+
+<DeltoidSoru />
+
+<Altyazi>Şekil 6 — $ABCD$ deltoidinde köşegenler $E$ noktasında kesişiyor.</Altyazi>
+
+</Figur>
+
+$ABCD$ deltoidinde $|AB|=|AD|$, $|CB|=|CD|$, $|BD|=30$ br ve $|AE|=8$ br'dir. Deltoidin alanı $420$ br$^2$ olduğuna göre çevresi kaç br'dir?
+
+</Soru>
+
+<Cozum>
+
+1. Alandan öteki köşegeni bul: $\dfrac{|AC|\cdot 30}{2}=420\Rightarrow |AC|=28$. Buradan $|EC|=28-8=20$.
+2. $[AC]$, $[BD]$'yi dik keser ve ortalar: $|BE|=|ED|=\dfrac{30}{2}=15$.
+3. $AEB$ dik üçgeninde: $|AB|=\sqrt{8^{2}+15^{2}}=\sqrt{289}=17$.
+4. $CEB$ dik üçgeninde: $|CB|=\sqrt{20^{2}+15^{2}}=\sqrt{625}=25$.
+5. Çevre: $2\cdot 17+2\cdot 25=34+50=84$.
+
+<Cevap>$84\ \text{br}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$ABCD$ deltoidinde $|AB|=|AD|$, $|CB|=|CD|$, $m(\widehat{ABC})=125°$ ve $m(\widehat{ACB})=24°$'dir. Buna göre $m(\widehat{BAD})$ kaç derecedir?
+
+</Soru>
+
+<Cozum>
+
+1. $ABC$ ile $ADC$ eş üçgenlerdir (K.K.K). Bu yüzden $m(\widehat{ADC})=m(\widehat{ABC})=125°$.
+2. Aynı eşlikten $[AC]$, $C$ açısını ortalar: $m(\widehat{BCD})=2\cdot 24°=48°$.
+3. İç açılar toplamı $360°$'dir: $m(\widehat{BAD})=360°-(125°+125°+48°)=62°$.
+
+<Cevap>$62°$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Aşağıdaki ifadeler doğru mu, yanlış mı? Her kararını gerekçelendir.
+
+a) Her kare bir paralelkenardır.
+
+b) Her deltoid bir eşkenar dörtgendir.
+
+c) Her yamuk bir paralelkenardır.
+
+d) Bir dikdörtgen aynı zamanda eşkenar dörtgen olabilir.
+
+</Soru>
+
+<Ipucu>
+
+"Her" ile başlayan bir ifadeyi çürütmek için **bir** karşıt örnek yeter.
+
+</Ipucu>
+
+<Cozum>
+
+1. a) **Doğru.** Karede karşılıklı kenarlar aynı kenara diktir, bu yüzden birbirine paraleldir. Karşılıklı kenarları paralel olan dörtgen paralelkenardır.
+2. b) **Yanlış.** Karşıt örnek: $|AB|=|AD|=4$ ve $|CB|=|CD|=7$ olan deltoid. Dört kenarı eşit olmadığı için eşkenar dörtgen değildir.
+3. c) **Yanlış.** Karşıt örnek: paralel kenarları $5$ ve $11$ olan yamuk. Paralelkenarda karşılıklı kenarlar eşittir; burada $5\neq 11$.
+4. d) **Doğru.** Kare buna örnektir: dört açısı $90°$ olduğu için dikdörtgen, dört kenarı eşit olduğu için eşkenar dörtgendir.
+
+<Cevap>a) Doğru. b) Yanlış. c) Yanlış. d) Doğru.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$ABCD$ dörtgeninin köşegenleri birbirini ortalıyor ve ikisinin de uzunluğu $18$ br.
+
+a) Bu dörtgen kesinlikle hangi özel dörtgendir? Gerekçelendir.
+
+b) Köşegenlerle ilgili hangi ek koşul bu dörtgeni kare yapar? Gerekçelendir.
+
+</Soru>
+
+<Cozum>
+
+1. a) Köşegenler $E$ noktasında kesişsin. Birbirini ortaladıkları için $|EA|=|EB|=|EC|=|ED|=9$ olur.
+2. a) $EAB$ ve $EBC$ ikizkenar üçgenlerdir. Taban açıları sırasıyla $x$ ve $y$ olsun. $ABC$ üçgeninin açıları $x$, $x+y$ ve $y$ olur: $2x+2y=180°\Rightarrow x+y=90°$, yani $m(\widehat{ABC})=90°$.
+3. a) Aynı hesap öteki köşelerde de yapılır. Dört açı da $90°$ olduğundan $ABCD$ dikdörtgendir.
+4. b) Ek koşul, köşegenlerin **dik kesişmesidir**. O zaman $EAB$ ve $EBC$ üçgenlerinde $|EA|=|EC|$, $[EB]$ ortak ve $E$'deki açılar $90°$'dir. Üçgenler eştir (K.A.K), yani $|AB|=|BC|$.
+5. b) Ardışık iki kenarı eşit olan dikdörtgen karedir.
+
+<Cevap>a) Dikdörtgen. b) Köşegenler dik kesişmelidir.</Cevap>
 
 </Cozum>
 
@@ -378,6 +560,56 @@ Bir iç açı ile bir dış açının toplamı $180°$'dir; dış açıdan kenar
 
 </Ornek>
 
+<Ornek>
+
+<Soru>
+
+Bir öğrenci şöyle yazıyor: "Köşegen uzunlukları eşit ve köşegenleri dik olan her dörtgen karedir." Bu iddiayı bir çizimle çürüt. Sonra iddiayı doğru yapan eksik koşulu yaz.
+
+</Soru>
+
+<Cozum>
+
+1. $|AC|=8$ çiz ve üzerinde $|AE|=2$, $|EC|=6$ olacak biçimde $E$ noktasını al.
+2. $E$'den $[AC]$'ye dik olan $[BD]$'yi $|BE|=|ED|=4$ olacak biçimde çiz. $|BD|=8$ olur: köşegenler hem eşit hem diktir.
+3. Kenarları dik üçgenlerden hesapla: $|AB|=|AD|=\sqrt{2^{2}+4^{2}}=2\sqrt{5}$ ve $|CB|=|CD|=\sqrt{6^{2}+4^{2}}=2\sqrt{13}$.
+4. $2\sqrt{5}\neq 2\sqrt{13}$ olduğundan $ABCD$ kare değildir. Bu dörtgen bir deltoiddir; iddia yanlıştır.
+5. Eksik koşul, köşegenlerin **birbirini ortalamasıdır**. Köşegenleri birbirini ortalayan dörtgen paralelkenardır. Bu paralelkenar, köşegenleri eşitse dikdörtgen, dikse eşkenar dörtgendir. İkisi birden olan dörtgen karedir.
+
+<Cevap>İddia yanlıştır. Eksik koşul: köşegenler birbirini ortalamalıdır.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$ABCD$ paralelkenarında $[AC]$ köşegeni $A$ açısını ortalıyor.
+
+a) $ABCD$ hangi özel dörtgendir? Gerekçelendir.
+
+b) $ABCD$ kare olmak zorunda mıdır? Gerekçelendir.
+
+</Soru>
+
+<Cozum>
+
+1. a) $[AC]$ açıortay olduğundan $m(\widehat{DAC})=m(\widehat{CAB})$.
+2. a) $[AB]\parallel[DC]$ olduğundan iç ters açılar eşittir: $m(\widehat{CAB})=m(\widehat{ACD})$.
+3. a) İkisinden $m(\widehat{DAC})=m(\widehat{ACD})$ çıkar. $ACD$ üçgeninde eşit açıların karşısındaki kenarlar da eşittir: $|DC|=|AD|$.
+4. a) Paralelkenarda karşılıklı kenarlar eşittir. Ardışık iki kenar da eşit olunca dört kenar eşit olur: $ABCD$ eşkenar dörtgendir.
+5. b) Hayır. Bir açısı $70°$ olan eşkenar dörtgende de $ABC$ ile $ADC$ üçgenleri eştir (K.K.K) ve $[AC]$, $A$ açısını ortalar. Bu dörtgen kare değildir. Kare olması için bir açısının $90°$ olması gerekir.
+
+<Cevap>a) Eşkenar dörtgen. b) Hayır; ancak bir açısı $90°$ ise karedir.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Yazılının kapsamını, örnek soruları ve denemeleri [11. sınıf matematik 2. yazılı](/yazili-sinavlar/11-sinif-matematik-2-yazili) sayfasında bulursun.
+
 ## Pekiştirme Soruları
 
 > Aşağıdaki sorular, konuyu sınav formatında (5 şıklı) pekiştirmen için özgün biçimde hazırlanmıştır.
@@ -387,17 +619,19 @@ Bir iç açı ile bir dış açının toplamı $180°$'dir; dış açıdan kenar
 ## Sık Yapılan Hatalar
 
 - **Yamuk alanında paralel kenarları toplamayı ya da $2$'ye bölmeyi unutmak.** Doğrusu önce $a+c$ toplanır, $2$'ye bölünür, sonra $h$ ile çarpılır.
-- **Eşkenar dörtgende köşegen çarpımını $2$'ye bölmemek.** Alan $e\cdot f$ değil, $\dfrac{e\cdot f}{2}$'dir.
+- **Eşkenar dörtgende ve deltoidde köşegen çarpımını $2$'ye bölmemek.** Alan $e\cdot f$ değil, $\dfrac{e\cdot f}{2}$'dir.
 - **İç açı toplamı formülünde $n-2$ yerine başka bir ifade kullanmak.** Doğrusu daima $(n-2)\cdot 180°$'dir; örneğin beşgende $n-2=3$ olur.
 - **Paralelkenarda yükseklik yerine yan kenarı kullanmak.** Alanda kullanılan yükseklik, tabana çizilen diktir; yan kenar uzunluğu değildir.
+- **Şemayı aşağıdan yukarıya okumak.** Her kare bir dikdörtgendir, ama bir dikdörtgen kare olmak zorunda değildir.
+- **Köşegenlerin yalnız dik ya da yalnız eşit olmasına bakıp karar vermek.** Dik köşegenler deltoid için yetmez; biri diğerini ortalamalıdır. Eşit köşegenler dikdörtgen için yetmez; köşegenler birbirini ortalamalıdır.
 
 ## Sınav İpucu
 
-ÖSYM, bu konuda çoğunlukla formülün doğrudan uygulanmasını ister. Hızlı ve hatasız çözüm için:
+Formülü doğrudan uygulayabilmek için şekli doğru okuman gerekir. Hızlı ve hatasız çözüm için:
 
 - Şekli kâğıda çiz; **paralel kenarları** ve **yüksekliği** mutlaka işaretle. Yüksekliğin tabana dik olduğunu unutma.
 - Düzgün çokgen sorularında önce iç açılar toplamını bulup kenar sayısına bölmek, çoğu zaman doğrudan iç açıyı ezberlemekten daha güvenlidir.
-- Eşkenar dörtgen ile yamuğu karıştırma: eşkenar dörtgende **köşegenler**, yamukta **paralel kenarlar** alana girer.
+- Hangi formüle hangi uzunlukların girdiğini karıştırma: $\dfrac{e\cdot f}{2}$ formülüne **köşegenler**, $\dfrac{(a+c)}{2}\cdot h$ formülüne **paralel kenarlar** ve yükseklik girer.
 - Karede köşegen $a\sqrt{2}$, dikdörtgende köşegen $\sqrt{a^{2}+b^{2}}$; ikisini birbirine karıştırma.
 
 <KonuNav slug="dortgenler-tyt" />
