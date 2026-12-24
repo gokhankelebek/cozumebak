@@ -26,6 +26,38 @@ Bir bağıntının fonksiyon olması için iki koşul birlikte sağlanmalıdır:
 
 Örneğin $f:\mathbb{R}\to\mathbb{R}$, $f(x)=x^2$ için tanım kümesi $\mathbb{R}$, değer kümesi $\mathbb{R}$, fakat görüntü kümesi $[0,\infty)$'dur çünkü kareler negatif olamaz.
 
+Grafik verilmişse **tanım kümesini $x$ ekseninden, görüntü kümesini $y$ ekseninden** okursun: tanım kümesi grafikteki noktaların apsislerinden, görüntü kümesi ordinatlarından oluşur. Değer kümesi ise grafikten değil, $f:A\to B$ yazımındaki $B$'den okunur.
+
+<Ornek>
+
+<Soru>
+
+$f:[-6,3]\to\mathbb{R}$ fonksiyonunun grafiği iki doğru parçasından oluşuyor: ilki $(-6,-2)$ noktasından $(-1,8)$ noktasına çıkıyor, ikincisi $(-1,8)$ noktasından $(3,4)$ noktasına iniyor. $f$'nin tanım, görüntü ve değer kümelerini bulunuz.
+
+</Soru>
+
+<Ipucu>
+
+Tanım kümesi için $x$ ekseninde, görüntü kümesi için $y$ ekseninde grafiğin kapladığı aralığa bak. En büyük ordinat uç noktalardan birinde mi?
+
+</Ipucu>
+
+<Cozum>
+
+1. $x$ eksenine bak: grafikteki noktaların apsisleri $-6$'dan $3$'e kadar bütün gerçek sayılardır, uçlar dahil. Tanım kümesi $[-6,3]$.
+
+2. $y$ eksenine bak: ordinatlar önce $-2$'den $8$'e çıkıyor, sonra $8$'den $4$'e iniyor. En küçük ordinat $-2$, en büyük ordinat $8$'dir ve aradaki her değer alınır. Görüntü kümesi $[-2,8]$.
+
+3. Değer kümesi $f:[-6,3]\to\mathbb{R}$ yazımında verilmiş: $\mathbb{R}$.
+
+Yalnız uç noktaların ordinatlarına ($-2$ ve $4$) baksaydın $[-2,4]$ yazar, $(-1,8)$ noktasını kaçırırdın.
+
+<Cevap>Tanım kümesi $[-6,3]$, görüntü kümesi $[-2,8]$, değer kümesi $\mathbb{R}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
 ## 2. Bire Bir, Örten ve İçine Fonksiyonlar
 
 | Tür | Tanım | Sezgi |
@@ -169,6 +201,56 @@ $f(x)=x^3$ fonksiyonunun tek fonksiyon olduğunu gösteriniz.
 </Cozum>
 
 </Ornek>
+
+### Orijine Göre Simetrik Grafik: Tek mi, Çift mi?
+
+Grafiği **orijine göre simetrik** olan fonksiyon **tektir**. Grafiği **$y$ eksenine göre simetrik** olan fonksiyon **çifttir**.
+
+| Grafikte ne görüyorsun? | Denklemde karşılığı | Adı |
+| --- | --- | --- |
+| Orijine göre simetri: her $(a,b)$ noktasıyla birlikte $(-a,-b)$ de grafikte | $f(-x)=-f(x)$ | **Tek** |
+| $y$ eksenine göre simetri: her $(a,b)$ noktasıyla birlikte $(-a,b)$ de grafikte | $f(-x)=f(x)$ | **Çift** |
+| Bu iki simetriden hiçbiri yok | İki eşitliğin her biri tanım kümesindeki en az bir $x$ için bozuluyor | **Ne tek ne çift** |
+
+Nedeni kısa: $(a,b)$ grafikteyse $f(a)=b$'dir. $(-a,-b)$ de grafikteyse $f(-a)=-b=-f(a)$ olur; bu, tek fonksiyonun koşuludur. $(-a,b)$ grafikteyse $f(-a)=b=f(a)$ olur; bu da çift fonksiyonun koşuludur.
+
+Simetri grafiğin **her noktasında** sağlanmalıdır. Simetriği grafikte olmayan bir nokta bile bulursan o simetri yoktur. Grafik yerine kural verilmişse aynı ayrımı $f(-x)$'i hesaplayarak yaparsın.
+
+<Ornek>
+
+<Soru>
+
+Tanım kümesi $\{-6,-1,1,6\}$ olan $f$, $g$ ve $h$ fonksiyonlarının grafikleri aşağıdaki noktalardan oluşuyor. Her birinin tek mi, çift mi yoksa hiçbiri mi olduğunu belirleyiniz.
+
+$f$: $(-6,5),\ (-1,-9),\ (1,9),\ (6,-5)$
+
+$g$: $(-6,5),\ (-1,9),\ (1,9),\ (6,5)$
+
+$h$: $(-6,5),\ (-1,-9),\ (1,9),\ (6,5)$
+
+</Soru>
+
+<Ipucu>
+
+Apsisleri $1$ ile $-1$, $6$ ile $-6$ olan noktaları eşleştir. Ordinatlar aynı mı, ters işaretli mi?
+
+</Ipucu>
+
+<Cozum>
+
+1. $f$: $f(-1)=-9=-f(1)$ ve $f(-6)=5=-f(6)$. İki eşleşmede de ordinatlar ters işaretli; grafik orijine göre simetriktir, $f$ tektir.
+
+2. $g$: $g(-1)=9=g(1)$ ve $g(-6)=5=g(6)$. İki eşleşmede de ordinatlar aynı; grafik $y$ eksenine göre simetriktir, $g$ çifttir.
+
+3. $h$: $h(-1)=-9$ ve $h(1)=9$ farklı olduğundan $h$ çift değildir. $h(-6)=5$, ama $-h(6)=-5$ olduğundan $h$ tek de değildir.
+
+<Cevap>$f$ tek, $g$ çift, $h$ ne tek ne çifttir.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+$y=f(-x)$ grafiği, $y=f(x)$ grafiğinin $y$ eksenine göre yansımasıdır; çift fonksiyonda bu yansıma grafiği değiştirmez. Yansımaların anlatımı [Fonksiyonların Dönüşümleri](/konular/fonksiyonlarin-donusumleri) dersinde. Tek/çift koşulundan parametre bulma ve $f(-a)$ hesabı [fonksiyon çeşitleri soru tipleri](/soru-tipleri/fonksiyon-cesitleri-ayt) sayfasında.
 
 ## 4. Özel Fonksiyonlar
 
@@ -420,13 +502,13 @@ $f:\mathbb{R}\to\mathbb{R}$, $f(x)=\dfrac{x-3}{2}$ fonksiyonu örten midir? Gere
 
 ## Sık Yapılan Hatalar
 
-- **Çift/tek koşulunu $f(-x)$ ile karıştırmak:** Çift için $f(-x)=f(x)$, tek için $f(-x)=-f(x)$ olmalıdır. $f(-x)$'i bulup hangisine eşit olduğunu kontrol etmeden karar vermeyin; eşitlik sağlanmıyorsa fonksiyon ne çift ne tektir.
+- **Çift/tek koşulunu $f(-x)$ ile karıştırmak:** Çift için $f(-x)=f(x)$, tek için $f(-x)=-f(x)$ olmalıdır. $f(-x)$'i bulup hangisine eşit olduğunu kontrol etmeden karar verme; eşitlik sağlanmıyorsa fonksiyon ne çift ne tektir.
 - **"Bire bir" ile "örten"i karıştırmak:** Bire birlik girdilere bakar ($x_1\ne x_2\Rightarrow f(x_1)\ne f(x_2)$); örtenlik çıktılara bakar ($f(A)=B$). Bunlar bağımsız özelliklerdir; biri sağlanırken diğeri sağlanmayabilir.
 - **Görüntü kümesi ile değer kümesini eş tutmak:** Daima $f(A)\subseteq B$'dir; eşitlik yalnızca fonksiyon örtense geçerlidir.
 - **$f(x)=x^2$'yi tüm $\mathbb{R}$'de bire bir/örten sanmak:** $\mathbb{R}$ üzerinde ne bire bir ne örtendir; tanım kümesi $[0,\infty)$ ile sınırlandırılırsa bire bir olur.
 
 ## Sınav İpucu
 
-> Çift/tek incelemesinde önce **polinomun üslerine** bakın: tüm üsler çiftse (sabit dahil) fonksiyon çift, tümü tekse fonksiyon tektir; karışıksa hemen "ne çift ne tek" diyebilirsiniz; $f(-x)$ hesabıyla zaman kaybetmenize gerek kalmaz.
+> Çift/tek incelemesinde önce **polinomun üslerine** bak: tüm üsler çiftse (sabit dahil) fonksiyon çift, tümü tekse fonksiyon tektir; karışıksa hemen "ne çift ne tek" diyebilirsin; $f(-x)$ hesabıyla zaman kaybetmene gerek kalmaz.
 
 <KonuNav slug="fonksiyon-cesitleri-ayt" />
