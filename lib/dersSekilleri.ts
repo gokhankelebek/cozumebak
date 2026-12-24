@@ -970,6 +970,76 @@ export const DERS_SEKILLERI = {
     ],
     gizli: ["O"],
   },
+  Deltoid: {
+    aciklama: "ABCD deltoidi: AB ile AD eşit, CB ile CD eşit; AC = e ve BD = f köşegenleri dik kesişiyor, AC köşegeni BD'yi ortalıyor",
+    boyut: DERS,
+    noktalar: { A: [-2, 0], B: [0, -2.4], C: [4, 0], D: [0, 2.4], O: [0, 0] },
+    cokgenler: [["A", "B", "C", "D"]],
+    dogrular: [{ p: ["A", "C"] }, { p: ["B", "D"] }],
+    dikler: [["C", "O", "D"]],
+    esitler: [
+      { p: ["A", "B"] },
+      { p: ["A", "D"] },
+      { p: ["C", "B"], adet: 2 },
+      { p: ["C", "D"], adet: 2 },
+    ],
+    kenarlar: [
+      { p: ["O", "C"], metin: "e", vurgu: true, konum: 0.45 },
+      { p: ["O", "D"], metin: "f", vurgu: true, konum: 0.45 },
+    ],
+    gizli: ["O"],
+  },
+  // True proportion (8 + 20 by 15 + 15). |BD| is a dimension line on the left,
+  // joined to B and D by dashed extension lines, so 30 cannot be read as |BE|.
+  DeltoidSoru: {
+    aciklama: "ABCD deltoidi: AB ile AD eşit, CB ile CD eşit; köşegenler E noktasında dik kesişiyor, AE = 8 ve BD = 30",
+    boyut: DERS,
+    noktalar: {
+      A: [-8, 0], B: [0, -15], C: [20, 0], D: [0, 15], E: [0, 0],
+      B1: [-11, -15], D1: [-11, 15], B2: [-13.1, -15], D2: [-13.1, 15],
+    },
+    cokgenler: [["A", "B", "C", "D"]],
+    dogrular: [
+      { p: ["A", "C"] },
+      { p: ["B", "D"] },
+      { p: ["B", "B2"], kesik: true },
+      { p: ["D", "D2"], kesik: true },
+    ],
+    dikler: [["C", "E", "D"]],
+    esitler: [
+      { p: ["A", "B"] },
+      { p: ["A", "D"] },
+      { p: ["C", "B"], adet: 2 },
+      { p: ["C", "D"], adet: 2 },
+    ],
+    kenarlar: [{ p: ["A", "E"], metin: "8" }],
+    olculer: [{ p: ["B1", "D1"], metin: "30" }],
+    etiketYonu: { B: 270, D: 90, E: 315 },
+    gizli: ["B1", "D1", "B2", "D2"],
+  },
+  // General at the top, special at the bottom. Arrow tips stop 2 px above the box.
+  DortgenHiyerarsi: akisSekli({
+    aciklama: "Özel dörtgenler şeması, yukarıdan aşağıya genelden özele: dörtgenden yamuğa ve deltoide; yamuktan paralelkenara; paralelkenardan dikdörtgene ve eşkenar dörtgene; deltoidden eşkenar dörtgene; dikdörtgenden ve eşkenar dörtgenden kareye birer ok",
+    dugumler: [
+      { id: "dortgen", m: "Dörtgen", tur: "kutu", x: 172, y: 19, w: 100, h: 38 },
+      { id: "yamuk", m: "Yamuk", tur: "kutu", x: 96, y: 103, w: 96, h: 38 },
+      { id: "deltoid", m: "Deltoid", tur: "kutu", x: 248, y: 103, w: 96, h: 38 },
+      { id: "paralelkenar", m: "Paralelkenar", tur: "kutu", x: 96, y: 187, w: 126, h: 38 },
+      { id: "dikdortgen", m: "Dikdörtgen", tur: "kutu", x: 60, y: 271, w: 112, h: 38 },
+      { id: "eskenar", m: "Eşkenar dörtgen", tur: "kutu", x: 236, y: 271, w: 140, h: 38 },
+      { id: "kare", m: "Kare", tur: "kutu", x: 148, y: 355, w: 96, h: 38 },
+    ],
+    oklar: [
+      { yol: [[146, 38], [100, 82]] },
+      { yol: [[198, 38], [244, 82]] },
+      { yol: [[96, 122], [96, 166]] },
+      { yol: [[72, 206], [60, 250]] },
+      { yol: [[132, 206], [194, 250]] },
+      { yol: [[248, 122], [248, 250]] },
+      { yol: [[72, 290], [122, 334]] },
+      { yol: [[224, 290], [174, 334]] },
+    ],
+  }),
 
   // ── EskenarAlanFig ────────────────────────────────────────────────────────
   EskenarAlan: {
