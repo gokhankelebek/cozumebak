@@ -1,12 +1,12 @@
 import { topicMetadata } from "@/lib/seo";
 import { BirimCember } from "@/components/figures/BirimCemberFig";
-import { SinusGrafik, KosinusGrafik, BolgeIsaret } from "@/components/figures/TrigonometriFig";
+import { SinusGrafik, KosinusGrafik, TanjantGrafik, KotanjantGrafik, BolgeIsaret } from "@/components/figures/TrigonometriFig";
 
 export const metadata = topicMetadata("trigonometrik-fonksiyonlar");
 
 <Konu slug="trigonometrik-fonksiyonlar" />
 
-<p className="lead">Dik üçgende tanımladığımız sinüs, kosinüs ve tanjantı **birim çember** sayesinde her açıya genişletiyoruz: artık $0°$–$90°$ ile sınırlı değiliz. Bu derste birim çember üzerinde **trigonometrik fonksiyonların tanımını**, bölgelere göre **işaretlerini**, $\sin x$ ve $\cos x$ **fonksiyonlarının grafiklerini**, **periyot** kavramını ve temel **özdeşlikleri** öğreneceğiz. Bu fonksiyonlar; dalga, salınım ve dönme hareketinin matematiksel dilidir.</p>
+<p className="lead">Dik üçgende tanımladığımız sinüs, kosinüs ve tanjantı **birim çember** sayesinde her açıya genişletiyoruz: artık $0°$–$90°$ ile sınırlı değiliz. Bu derste birim çember üzerinde **trigonometrik fonksiyonların tanımını**, bölgelere göre **işaretlerini**, **sinüs, kosinüs, tanjant ve kotanjantın grafiklerini ve özelliklerini**, **periyot** kavramını, **türetilen fonksiyonları** ve temel **özdeşlikleri** öğreneceğiz. Bu fonksiyonlar; dalga, salınım ve dönme hareketinin matematiksel dilidir.</p>
 
 ## 1. Birim Çemberle Tanım
 
@@ -14,7 +14,7 @@ Standart konumdaki $x$ açısının terminal kenarı, birim çemberi $P(\cos x,\
 
 $$\cos x = P\text{ noktasının apsisi}, \qquad \sin x = P\text{ noktasının ordinatı}$$
 
-$$\tan x=\dfrac{\sin x}{\cos x}\quad (\cos x\neq 0)$$
+$$\tan x=\dfrac{\sin x}{\cos x}\quad (\cos x\neq 0), \qquad \cot x=\dfrac{\cos x}{\sin x}\quad (\sin x\neq 0)$$
 
 <Figur>
 
@@ -47,13 +47,13 @@ $\sin 90°$ ve $\cos 180°$ değerlerini birim çemberden bulunuz.
 
 ## 2. Bölgelere Göre İşaret
 
-İşaret, $P$ noktasının koordinatlarının işaretinden gelir. I. bölgede her şey pozitiftir; sonra sırayla sin, tan, cos pozitif kalır (**"hepsi–sin–tan–cos"**).
+İşaret, $P$ noktasının koordinatlarının işaretinden gelir. I. bölgede her şey pozitiftir; sonra sırayla sin, tan, cos pozitif kalır (**"hepsi–sin–tan–cos"**). Kotanjantın işareti tanjantınkiyle aynıdır, çünkü ikisi aynı iki sayının bölümüdür: III. bölgede ikisi de pozitiftir.
 
 <Figur>
 
 <BolgeIsaret />
 
-<Altyazi>Şekil 2 — Birim çemberde işaretler. I: hepsi $+$; II: yalnız $\sin$; III: yalnız $\tan$; IV: yalnız $\cos$ pozitiftir.</Altyazi>
+<Altyazi>Şekil 2 — Birim çemberde işaretler. I: hepsi $+$; II: yalnız $\sin$; III: yalnız $\tan$ ve $\cot$; IV: yalnız $\cos$ pozitiftir.</Altyazi>
 
 </Figur>
 
@@ -68,7 +68,7 @@ $200°$ açısı için $\sin 200°$ ve $\cos 200°$'nin işaretleri nedir?
 <Cozum>
 
 1. $200°$ III. bölgededir.
-2. III. bölgede yalnız tanjant pozitiftir; sin ve cos negatiftir.
+2. III. bölgede yalnız tanjant ve kotanjant pozitiftir; sin ve cos negatiftir.
 
 <Cevap>Her ikisi de negatif.</Cevap>
 
@@ -85,6 +85,7 @@ Birim çember, özel açıların değerlerini bölge bilgisiyle birlikte verir. 
 | $\sin x$ | $0$ | $\dfrac{1}{2}$ | $\dfrac{\sqrt2}{2}$ | $\dfrac{\sqrt3}{2}$ | $1$ |
 | $\cos x$ | $1$ | $\dfrac{\sqrt3}{2}$ | $\dfrac{\sqrt2}{2}$ | $\dfrac{1}{2}$ | $0$ |
 | $\tan x$ | $0$ | $\dfrac{\sqrt3}{3}$ | $1$ | $\sqrt3$ | tanımsız |
+| $\cot x$ | tanımsız | $\sqrt3$ | $1$ | $\dfrac{\sqrt3}{3}$ | $0$ |
 
 Diğer bölgelerdeki değerleri, **ilgili dar açı** (referans açı) ve **bölge işareti** ile buluruz.
 
@@ -121,7 +122,7 @@ Açıyı sürekli artırınca $P$ noktası çember üzerinde döner; ordinat ve 
 
 <SinusGrafik />
 
-<Altyazi>Şekil 3 — $y=\sin x$ grafiği. $x=0$'da $0$'dan başlar, $x=\dfrac{\pi}{2}$'de en büyük değeri $1$'e, $x=\dfrac{3\pi}{2}$'de en küçük değeri $-1$'e ulaşır. Değer aralığı $[-1,1]$, periyodu $2\pi$.</Altyazi>
+<Altyazi>Şekil 3 — $y=\sin x$ grafiği. $x=0$'da $0$'dan başlar, $x=\dfrac{\pi}{2}$'de en büyük değeri $1$'e, $x=\dfrac{3\pi}{2}$'de en küçük değeri $-1$'e ulaşır. Görüntü kümesi $[-1,1]$, periyodu $2\pi$.</Altyazi>
 
 </Figur>
 
@@ -129,11 +130,11 @@ Açıyı sürekli artırınca $P$ noktası çember üzerinde döner; ordinat ve 
 
 <KosinusGrafik />
 
-<Altyazi>Şekil 4 — $y=\cos x$ grafiği. $x=0$'da en büyük değeri $1$'den başlar; aynı dalga, sinüse göre $\dfrac{\pi}{2}$ "kaymıştır". Değer aralığı $[-1,1]$, periyodu $2\pi$.</Altyazi>
+<Altyazi>Şekil 4 — $y=\cos x$ grafiği. $x=0$'da en büyük değeri $1$'den başlar; aynı dalga, sinüse göre $\dfrac{\pi}{2}$ "kaymıştır". Görüntü kümesi $[-1,1]$, periyodu $2\pi$.</Altyazi>
 
 </Figur>
 
-Genel olarak $y=\sin(bx)$ ve $y=\cos(bx)$ fonksiyonlarının periyodu $\dfrac{2\pi}{|b|}$'dir. $\tan x$ fonksiyonunun periyodu ise $\pi$'dir.
+Genel olarak $y=\sin(bx)$ ve $y=\cos(bx)$ fonksiyonlarının periyodu $\dfrac{2\pi}{|b|}$'dir. $y=\tan(bx)$ ve $y=\cot(bx)$ fonksiyonlarının periyodu ise $\dfrac{\pi}{|b|}$'dir.
 
 <Ornek>
 
@@ -154,7 +155,87 @@ $y=\sin 2x$ fonksiyonunun periyodu kaçtır?
 
 </Ornek>
 
-## 5. Temel Özdeşlik
+### Tanjant ve Kotanjant Grafikleri
+
+**Periyot**, $f(x+T)=f(x)$ eşitliğini sağlayan en küçük pozitif $T$'dir. Açı $\pi$ artınca $P$ tam karşısına geçer: koordinatları işaret değiştirir, oranları değişmez. Genişliği $\pi$ olan bir dalda hiçbir değer tekrarlanmaz; bu yüzden $\tan x$ ile $\cot x$'in periyodu $\pi$'dir.
+
+<Figur>
+
+<TanjantGrafik />
+
+<Altyazi>Şekil 5 — $y=\tan x$ grafiğinin iki dalı. $\cos x=0$ olan yerlerde tanımsızdır; dallar kesik çizgilere (asimptot) yaklaşır, değmez.</Altyazi>
+
+</Figur>
+
+<Figur>
+
+<KotanjantGrafik />
+
+<Altyazi>Şekil 6 — $y=\cot x$ grafiğinin iki dalı. $\sin x=0$ olan yerlerde tanımsızdır; $y$ ekseni de asimptottur. Tanjantın dalları yükselir, kotanjantınkiler alçalır.</Altyazi>
+
+</Figur>
+
+$\cot x=\dfrac{1}{\tan x}$ eşitliğini yalnız ikisi de tanımlı ve sıfırdan farklıyken kullan: $\cot\dfrac{\pi}{2}=\dfrac{0}{1}=0$'dır, ama $\tan\dfrac{\pi}{2}$ tanımsızdır.
+
+### Dört Fonksiyonun Özellikleri
+
+Tabloda $k\in\mathbb{Z}$'dir. Artan ve azalan aralıklar her periyotta tekrarlar. Maksimum ve minimum noktası, $x$ değeridir.
+
+| Özellik | Sinüs | Kosinüs | Tanjant | Kotanjant |
+|:---:|:---:|:---:|:---:|:---:|
+| Tanım | $\mathbb{R}$ | $\mathbb{R}$ | $x\ne\frac{\pi}{2}+k\pi$ | $x\ne k\pi$ |
+| Görüntü | $[-1,1]$ | $[-1,1]$ | $\mathbb{R}$ | $\mathbb{R}$ |
+| Periyot | $2\pi$ | $2\pi$ | $\pi$ | $\pi$ |
+| Sıfırlar | $k\pi$ | $\frac{\pi}{2}+k\pi$ | $k\pi$ | $\frac{\pi}{2}+k\pi$ |
+| Pozitif | I, II | I, IV | I, III | I, III |
+| Artan | $[-\frac{\pi}{2},\frac{\pi}{2}]$ | $[\pi,2\pi]$ | $(-\frac{\pi}{2},\frac{\pi}{2})$ | yok |
+| Azalan | $[\frac{\pi}{2},\frac{3\pi}{2}]$ | $[0,\pi]$ | yok | $(0,\pi)$ |
+| Maks. noktası | $\frac{\pi}{2}+2k\pi$ | $2k\pi$ | yok | yok |
+| Min. noktası | $\frac{3\pi}{2}+2k\pi$ | $\pi+2k\pi$ | yok | yok |
+| Bire bir | hayır | hayır | hayır | hayır |
+| $\mathbb{R}$'ye örten | hayır | hayır | evet | evet |
+| Tek/çift | tek | çift | tek | tek |
+
+- **Görüntü:** Tanjant ve kotanjantta $\mathbb{R}$'dir, çünkü dallar aşağı ve yukarı sınırsız uzanır.
+- **Tek/çift:** $-x$ açısı $P$'yi $x$ eksenine göre yansıtır. Ordinat işaret değiştirir, apsis değiştirmez; oranları da işaret değiştirir.
+- **Bire bir:** Periyodik fonksiyon aynı değeri farklı $x$'lerde alır.
+- **Örten:** Değer kümesine bağlıdır. $\sin:\mathbb{R}\to\mathbb{R}$ örten değildir, $\sin:\mathbb{R}\to[-1,1]$ örtendir.
+- **Artan:** Tanjant **tanımlı olduğu her aralıkta** artandır, kotanjant azalandır. Ders kitabındaki "daima artan" ve "daima azalan" bu anlamdadır.
+
+Bire bir, örten, tek ve çift tanımları için: [Fonksiyon Çeşitleri](/konular/fonksiyon-cesitleri-ayt).
+
+<Ornek>
+
+<Soru>
+
+$(0,2\pi)-\{\pi\}$ kümesinde tanımlı $f(x)=\cot x$ fonksiyonunun sıfırlarını ve pozitif olduğu aralıkları bulunuz. $f$ bire bir midir? Gerekçelendiriniz.
+
+</Soru>
+
+<Cozum>
+
+1. $\cot x=\dfrac{\cos x}{\sin x}=0$ için $\cos x=0$: $x=\dfrac{\pi}{2}$, $x=\dfrac{3\pi}{2}$.
+2. Sinüs ile kosinüsün aynı işaretli olduğu I. ve III. bölgede pozitiftir: $\left(0,\dfrac{\pi}{2}\right)$, $\left(\pi,\dfrac{3\pi}{2}\right)$.
+3. $\cot\dfrac{\pi}{4}=\cot\dfrac{5\pi}{4}=1$: farklı iki $x$ aynı değeri verir.
+
+<Cevap>Sıfırlar $\dfrac{\pi}{2}$, $\dfrac{3\pi}{2}$; pozitiflik aralıkları $\left(0,\dfrac{\pi}{2}\right)$, $\left(\pi,\dfrac{3\pi}{2}\right)$; bire bir değildir.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## 5. Türetilen Fonksiyonlar
+
+$f$ dört fonksiyondan biri, $k,m\ne0$ olsun. $g(x)=k\cdot f(mx+r)+s$ grafiği $f$'den şu sırayla elde edilir ($m$, 4. bölümdeki $b$'dir):
+
+1. **$m$:** Periyot $\dfrac{2\pi}{|m|}$ (sin, cos) veya $\dfrac{\pi}{|m|}$ (tan, cot) olur; $m<0$ ise grafik $y$ eksenine göre de yansır.
+2. **$r$:** $mx+r=m\left(x+\dfrac{r}{m}\right)$ olduğundan kayma $r$ değil **$\dfrac{r}{m}$**'dir; pozitifse sola, negatifse sağa.
+3. **$k$:** Ordinatlar $|k|$ ile çarpılır; $k<0$ ise grafik $x$ eksenine göre de yansır.
+4. **$s$:** Grafik $s>0$ ise yukarı, $s<0$ ise aşağı kayar.
+
+Sinüs ve kosinüste $-1\le f\le1$ olduğundan görüntü kümesi $[s-|k|,s+|k|]$ olur; tanjant ve kotanjantta $\mathbb{R}$ kalır. Tanım kümesi için tanjantta $mx+r\ne\dfrac{\pi}{2}+n\pi$, kotanjantta $mx+r\ne n\pi$ yaz ($n\in\mathbb{Z}$). Ötelemeler için: [Fonksiyonların Dönüşümleri](/konular/fonksiyonlarin-donusumleri).
+
+## 6. Temel Özdeşlik
 
 $P(\cos x,\sin x)$ birim çember üzerinde olduğundan, koordinatları çemberin denklemini sağlar ($x^2+y^2=1$):
 
@@ -263,7 +344,7 @@ $y=3\sin x$ fonksiyonunun en büyük ve en küçük değerini bulunuz.
 
 <Ipucu>
 
-$\sin x$ değer aralığı $[-1,1]$'dir; $3$ ile çarpınca aralık nasıl değişir?
+$\sin x$'in görüntü kümesi $[-1,1]$'dir; $3$ ile çarpınca aralık nasıl değişir?
 
 </Ipucu>
 
@@ -293,6 +374,87 @@ $\sin x=\dfrac{12}{13}$ ve $x$ I. bölgede ise $\tan x$ kaçtır?
 2. $\tan x=\dfrac{\sin x}{\cos x}=\dfrac{12/13}{5/13}=\dfrac{12}{5}$.
 
 <Cevap>$\dfrac{12}{5}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Bir öğrenci şöyle yazıyor: "$\dfrac{\pi}{3}<\dfrac{3\pi}{4}$ ve tanjant artan, o hâlde $\tan\dfrac{\pi}{3}<\tan\dfrac{3\pi}{4}$." Hatayı bulunuz.
+
+</Soru>
+
+<Cozum>
+
+1. $\tan\dfrac{\pi}{3}=\sqrt3$. $\dfrac{3\pi}{4}$ II. bölgede, referans açısı $\dfrac{\pi}{4}$: $\tan\dfrac{3\pi}{4}=-1$. Sonuç yanlıştır.
+2. Tanjant, tanımlı olduğu her aralıkta artandır. İki sayının arasındaki $\dfrac{\pi}{2}$'de ise tanımsızdır; sayılar farklı dallardadır.
+
+<Cevap>Artanlık farklı dallara uygulanmış; doğrusu $\tan\dfrac{\pi}{3}>\tan\dfrac{3\pi}{4}$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$g:\mathbb{R}\to\mathbb{R}$, $g(x)=3-5\cos4x$ fonksiyonunun periyodunu ve görüntü kümesini bulunuz. $g$ örten midir, tek midir, çift midir? Gerekçelendiriniz.
+
+</Soru>
+
+<Cozum>
+
+1. Periyot: $\dfrac{2\pi}{4}=\dfrac{\pi}{2}$.
+2. $-1\le\cos4x\le1$; $-5$ ile çarp: $-5\le-5\cos4x\le5$; $3$ ekle: $-2\le g(x)\le8$.
+3. Değer kümesi $\mathbb{R}$'dir ama $g$ örneğin $9$ olamaz: örten değildir. Değer kümesi $[-2,8]$ olsaydı örten olurdu.
+4. $g(-x)=3-5\cos(-4x)=3-5\cos4x=g(x)$: çifttir. $g(0)=-2\ne0$ olduğundan tek değildir.
+
+<Cevap>Periyot $\dfrac{\pi}{2}$, görüntü kümesi $[-2,8]$; örten değil, tek değil, çift.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$h(x)=4\sin\left(3x-\dfrac{\pi}{4}\right)+1$ grafiği $y=\sin x$'ten hangi adımlarla elde edilir? Görüntü kümesini ve artan olduğu bir aralığı bulunuz.
+
+</Soru>
+
+<Cozum>
+
+1. $3x-\dfrac{\pi}{4}=3\left(x-\dfrac{\pi}{12}\right)$. Sırayla periyodu $\dfrac{2\pi}{3}$ yap, $\dfrac{\pi}{12}$ sağa ötele, dikeyde $4$ katına ger, $1$ yukarı ötele.
+2. Görüntü kümesi: $[1-4,1+4]=[-3,5]$.
+3. $3x-\dfrac{\pi}{4}$, $x$ ile artar ve $4>0$'dır. Sinüs $\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$'de artan olduğundan $-\dfrac{\pi}{2}\le3x-\dfrac{\pi}{4}\le\dfrac{\pi}{2}$ yaz.
+4. $\dfrac{\pi}{4}$ ekle: $-\dfrac{\pi}{4}\le3x\le\dfrac{3\pi}{4}$. $3$'e böl: $-\dfrac{\pi}{12}\le x\le\dfrac{\pi}{4}$.
+
+<Cevap>Görüntü kümesi $[-3,5]$; $\left[-\dfrac{\pi}{12},\dfrac{\pi}{4}\right]$ aralığında artandır.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+$t(x)=3\cot\left(2x+\dfrac{\pi}{3}\right)-1$ fonksiyonunun tanım kümesini ve periyodunu bulunuz. Maksimum değeri var mıdır? Gerekçelendiriniz.
+
+</Soru>
+
+<Cozum>
+
+1. $2x+\dfrac{\pi}{3}\ne n\pi$ olmalı: $2x\ne-\dfrac{\pi}{3}+n\pi$, yani $x\ne-\dfrac{\pi}{6}+\dfrac{n\pi}{2}$ ($n\in\mathbb{Z}$).
+2. Periyot: $\dfrac{\pi}{2}$.
+3. Kotanjant her gerçek sayıyı alır; $3$ ile çarpıp $1$ çıkarınca her gerçek sayı elde edilir. Hangi değeri seçsen daha büyüğü vardır.
+
+<Cevap>$x\ne-\dfrac{\pi}{6}+\dfrac{n\pi}{2}$; periyot $\dfrac{\pi}{2}$; maksimumu yoktur.</Cevap>
 
 </Cozum>
 
@@ -518,11 +680,14 @@ $2\pi$ periyodunu at: $\dfrac{13\pi}{6}-2\pi=\dfrac{13\pi}{6}-\dfrac{12\pi}{6}$.
 
 </Ornek>
 
+Yazılının kapsamını, örnek soruları ve denemeleri [11. sınıf matematik 2. yazılı](/yazili-sinavlar/11-sinif-matematik-2-yazili) sayfasında bulursun.
+
 ## Sık Yapılan Hatalar
 
 - **Sinüs ile kosinüsü koordinatta karıştırmak.** $P(\cos x,\sin x)$'te **apsis kosinüs**, **ordinat sinüstür**; sırayı ters yazma.
 - **Bölge işaretini unutmak.** $\sin^2 x+\cos^2 x=1$'den çekilen kök $\pm$'lidir; açının bölgesine bakıp doğru işareti seç.
 - **Periyot formülünü yanlış kurmak.** $y=\sin(bx)$ periyodu $\dfrac{2\pi}{|b|}$'dir; $b$ ile **çarpmak** değil, $2\pi$'yi $|b|$'ye **bölmek** gerekir.
+- **Grafiği $r$ kadar kaydırmak.** $\sin(mx+r)$ grafiğinde kayma $\dfrac{r}{m}$'dir; $m$'yi parantezin dışına al.
 - **$1$'i aşan değer bulmak.** $\sin x$ ve $\cos x$ asla $[-1,1]$ dışına çıkamaz; sonucun bu aralıkta olduğunu kontrol et.
 
 > **Not:** Birim çember, trigonometrinin "haritasıdır": her özel açı değeri ve her işaret kararı oradan okunur. Bilmediğin bir açıyı önce **referans açı + bölge işareti** ikilisine indir; grafikler ise bu değerlerin zaman içinde nasıl salındığını gösterir.

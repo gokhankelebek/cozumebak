@@ -1,7 +1,7 @@
 import SoruSekli from "@/components/quiz/SoruSekli";
 import { DERS_SEKILLERI } from "@/lib/dersSekilleri";
 
-// Trigonometri: radyan, sinüs ve kosinüs grafikleri, bölgelerde işaret.
+// Trigonometri: radyan, sinüs, kosinüs, tanjant ve kotanjant grafikleri, bölgelerde işaret.
 // The figures are specs in lib/dersSekilleri.ts, drawn by the quiz figure
 // engine so lessons and questions share one style.
 
@@ -15,6 +15,14 @@ export function SinusGrafik() {
 
 export function KosinusGrafik() {
   return <SoruSekli sekil={DERS_SEKILLERI.KosinusGrafik} />;
+}
+
+export function TanjantGrafik() {
+  return <SoruSekli sekil={DERS_SEKILLERI.TanjantGrafik} />;
+}
+
+export function KotanjantGrafik() {
+  return <SoruSekli sekil={DERS_SEKILLERI.KotanjantGrafik} />;
 }
 
 export function BolgeIsaret() {

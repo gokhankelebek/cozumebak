@@ -60,6 +60,15 @@ const trigTikler = {
   dogrular: [{ p: ["Y1", "Y1b"] as [string, string], kesik: true }, { p: ["Y2", "Y2b"] as [string, string], kesik: true }],
   gizli: ["Y1b", "Y2b"],
 };
+// Tangent and cotangent are drawn with y pressed by 0.6, so each branch gets
+// close to its asymptotes before it leaves the window; the y axis carries no numbers.
+const TANJANT_K = 0.6;
+const ASIMPTOT_Y = 2.7;
+/** Lower (`a`) and upper (`u`) end of the vertical asymptote at x. */
+const asimptotUclari = (ad: string, x: number): Record<string, [number, number]> => ({
+  [`${ad}a`]: [x, -ASIMPTOT_Y],
+  [`${ad}u`]: [x, ASIMPTOT_Y],
+});
 
 // ── Diagram helpers (geometric probability / combinatorics) ────────────────
 type Nk = [number, number];
@@ -1237,7 +1246,7 @@ export const DERS_SEKILLERI = {
     gizli: ["O", "E", "Y1", "Y2", "Y3", "Y4"],
   },
   BolgeIsaret: {
-    aciklama: "Birim çemberin dört bölgesinde pozitif olan trigonometrik fonksiyonlar: I'de hepsi, II'de sin, III'te tan, IV'te cos",
+    aciklama: "Birim çemberin dört bölgesinde pozitif olan trigonometrik fonksiyonlar: I'de hepsi, II'de sin, III'te tan ve cot, IV'te cos",
     boyut: [280, 280],
     eksen: { x: [-1.45, 1.45], y: [-1.45, 1.45] },
     noktalar: {
@@ -1253,7 +1262,7 @@ export const DERS_SEKILLERI = {
       { nokta: "N4", metin: "IV", duz: true },
       { nokta: "S1", metin: "hepsi +", duz: true, vurgu: true },
       { nokta: "S2", metin: "sin +", duz: true, vurgu: true },
-      { nokta: "S3", metin: "tan +", duz: true, vurgu: true },
+      { nokta: "S3", metin: "tan, cot +", duz: true, vurgu: true },
       { nokta: "S4", metin: "cos +", duz: true, vurgu: true },
     ],
     gizli: ["O", "E", "N1", "N2", "N3", "N4", "S1", "S2", "S3", "S4"],
@@ -1610,6 +1619,44 @@ export const DERS_SEKILLERI = {
     etiketMetni: trigTikler.etiketMetni,
     etiketYonu: { X2: 270, X4: 90, Y1: 180, Y2: 180 },
     gizli: trigTikler.gizli,
+  },
+  // One curve entry per branch: the branches are never joined across an asymptote.
+  TanjantGrafik: {
+    aciklama: "y = tan x grafiğinin (−π/2, π/2) ve (π/2, 3π/2) aralıklarındaki iki dalı; −π/2, π/2 ve 3π/2'de kesik çizgili düşey asimptotlar",
+    boyut: [340, 220],
+    eksen: { x: [-2.8, 6.75], y: [-ASIMPTOT_Y, ASIMPTOT_Y] },
+    noktalar: {
+      M: [0, 0],
+      T1: [-Math.PI / 2, 0], T2: [Math.PI / 2, 0], T3: [Math.PI, 0], T4: [(3 * Math.PI) / 2, 0],
+      ...asimptotUclari("A", -Math.PI / 2), ...asimptotUclari("B", Math.PI / 2), ...asimptotUclari("C", (3 * Math.PI) / 2),
+    },
+    egriler: [
+      { f: (x) => TANJANT_K * Math.tan(x), x: [-1.55, 1.55], vurgu: true },
+      { f: (x) => TANJANT_K * Math.tan(x), x: [Math.PI - 1.55, Math.PI + 1.55], vurgu: true, metin: "y = tan x", metinX: 4.2, metinYonu: 155 },
+    ],
+    dogrular: [{ p: ["Aa", "Au"], kesik: true }, { p: ["Ba", "Bu"], kesik: true }, { p: ["Ca", "Cu"], kesik: true }],
+    etiketMetni: { T1: "−π/2", T2: "π/2", T3: "π", T4: "3π/2" },
+    etiketYonu: { T1: 205, T2: 212, T3: 315, T4: 333 },
+    isaretli: ["M", "T3"],
+    gizli: ["M", "Aa", "Au", "Ba", "Bu", "Ca", "Cu"],
+  },
+  KotanjantGrafik: {
+    aciklama: "y = cot x grafiğinin (0, π) ve (π, 2π) aralıklarındaki iki dalı; y ekseni ile π ve 2π'deki kesik çizgiler düşey asimptottur",
+    boyut: [340, 220],
+    eksen: { x: [-1.1, 7.1], y: [-ASIMPTOT_Y, ASIMPTOT_Y] },
+    noktalar: {
+      T1: [Math.PI / 2, 0], T2: [Math.PI, 0], T3: [(3 * Math.PI) / 2, 0], T4: [2 * Math.PI, 0],
+      ...asimptotUclari("A", Math.PI), ...asimptotUclari("B", 2 * Math.PI),
+    },
+    egriler: [
+      { f: (x) => TANJANT_K / Math.tan(x), x: [0.02, Math.PI - 0.02], vurgu: true, metin: "y = cot x", metinX: 0.55, metinYonu: 25 },
+      { f: (x) => TANJANT_K / Math.tan(x), x: [Math.PI + 0.02, 2 * Math.PI - 0.02], vurgu: true },
+    ],
+    dogrular: [{ p: ["Aa", "Au"], kesik: true }, { p: ["Ba", "Bu"], kesik: true }],
+    etiketMetni: { T1: "π/2", T2: "π", T3: "3π/2", T4: "2π" },
+    etiketYonu: { T1: 207, T2: 307, T3: 203, T4: 319 },
+    isaretli: ["T1", "T3"],
+    gizli: ["Aa", "Au", "Ba", "Bu"],
   },
   // ── RasyonelFig ───────────────────────────────────────────────────────────
   KarekokGrafik: {

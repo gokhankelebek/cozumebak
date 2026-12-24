@@ -247,7 +247,7 @@ export const TOPICS: Topic[] = [
 
   // ── 11. Sınıf · Trigonometri ──
   { slug: "yonlu-acilar", title: "Yönlü Açılar ve Birim Çember", track: "11", unit: "trigonometri-11", seoTitle: "Yönlü Açı: Pozitif Yön, Radyan ve Birim Çember (11. Sınıf)", seoDescription: "Pozitif ve negatif yönlü açı, standart konum, derece–radyan dönüşümü, esas ölçü ve birim çember. 11. sınıf için 27 çözümlü soru ve sık yapılan hatalar.", summary: "Radyan-derece dönüşümü ve birim çember.", minutes: 8, difficulty: "Orta", questionCount: 27, status: "published", keywords: ["radyan", "birim çember"] },
-  { slug: "trigonometrik-fonksiyonlar", title: "Trigonometrik Fonksiyonlar", track: "11", unit: "trigonometri-11", summary: "Sinüs, kosinüs, tanjant fonksiyonları ve grafikleri.", minutes: 9, difficulty: "Orta", questionCount: 26, status: "published" },
+  { slug: "trigonometrik-fonksiyonlar", title: "Trigonometrik Fonksiyonlar", track: "11", unit: "trigonometri-11", summary: "Sinüs, kosinüs, tanjant ve kotanjant: grafik, tanım ve görüntü kümesi, işaret, periyot, artan ve azalan aralıklar, türetilen fonksiyonlar.", minutes: 13, difficulty: "Orta", questionCount: 33, status: "published", keywords: ["kotanjant", "tanjant grafiği", "periyot"] },
   { slug: "toplam-fark-formulleri", title: "Toplam-Fark ve İki Kat Açı Formülleri", track: "11", unit: "trigonometri-11", summary: "Trigonometrik toplam, fark ve yarım açı formülleri.", minutes: 9, difficulty: "Zor", questionCount: 25, status: "published" },
   { slug: "trigonometrik-denklemler", title: "Trigonometrik Denklemler", track: "11", unit: "trigonometri-11", summary: "Temel trigonometrik denklemlerin çözüm kümeleri.", minutes: 8, difficulty: "Zor", questionCount: 23, status: "published" },
 
