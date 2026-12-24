@@ -17,7 +17,7 @@ const HUB_FAQ: FaqItem[] = [
   {
     question: "2. yazılıda 1. yazılının konuları da çıkar mı?",
     answer:
-      "Evet. MEB'in konu–soru dağılım tablolarında 2. yazılı, dönem başından sınav gününe kadar işlenen bütün konuları kapsar. Yeni konuların ağırlığı daha fazladır, ama 1. yazılının konularından da soru gelir.",
+      "Evet. MEB'in konu–soru dağılım tablolarında 10, 11 ve 12. sınıfın her senaryosunda 1. yazılının konularından da soru var; hangilerinden geldiği senaryoya göre değişir. 9. sınıfın dağılımı ise sınavdan önce kılavuzla yayımlanır.",
   },
   {
     question: "1. dönem 1. yazılı sınavları ne zaman?",
