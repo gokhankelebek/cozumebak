@@ -38,7 +38,7 @@ const quiz: TopicQuiz = {
       prompt: "$f:\\mathbb{R}\\to\\mathbb{R}$ olmak üzere $f(x)=\\dfrac{(2a-6)x^2+5x+(b+1)}{x^2+3}$ fonksiyonu **tek** fonksiyondur. Buna göre $a+b$ kaçtır?",
       options: ["$1$", "$2$", "$3$", "$4$", "$5$"],
       correct: 1,
-      solution: ["Payda $x^2+3$ çift bir ifadedir. Bütün kesrin tek olabilmesi için **pay da tek** olmalıdır; yani payda yalnızca tek dereceli terim kalmalı, çift dereceli ve sabit terimler sıfırlanmalıdır.", "$x^2$ katsayısı sıfır: $2a-6=0 \\Rightarrow a=3$.", "Sabit terim sıfır: $b+1=0 \\Rightarrow b=-1$. (Kontrol: $f(0)=\\dfrac{0}{3}=0$, tek fonksiyon koşuluyla uyumlu.)", "Geriye $f(x)=\\dfrac{5x}{x^2+3}$ kalır; bu gerçekten tektir. İstenen: $a+b=3+(-1)=2$."],
+      solution: ["Payda $x^2+3$ çift bir ifadedir. Bütün kesrin tek olabilmesi için **pay da tek** olmalıdır; yani kesrin payında yalnızca tek dereceli terim kalmalı, çift dereceli ve sabit terimler sıfırlanmalıdır.", "$x^2$ katsayısı sıfır: $2a-6=0 \\Rightarrow a=3$.", "Sabit terim sıfır: $b+1=0 \\Rightarrow b=-1$. (Kontrol: $f(0)=\\dfrac{0}{3}=0$, tek fonksiyon koşuluyla uyumlu.)", "Geriye $f(x)=\\dfrac{5x}{x^2+3}$ kalır; bu gerçekten tektir. İstenen: $a+b=3+(-1)=2$."],
       answer: "$2$",
     },
     {
@@ -53,7 +53,7 @@ const quiz: TopicQuiz = {
     {
       id: "fonksiyon-cesitleri-ayt-06",
       difficulty: "Kolay",
-      prompt: "$f$ ve $g$, $\\mathbb{R}$ üzerinde tanımlı fonksiyonlardır. $f$ **çift**, $g$ **tek** fonksiyondur ve her ikisi de aynı anda bire bir olamaz. $g(x)=x^3+kx$ tek fonksiyon olduğuna ve $g(2)=14$ sağlandığına göre $k$ kaçtır?",
+      prompt: "$f$ ve $g$, $\\mathbb{R}$ üzerinde tanımlı fonksiyonlardır. $f$ **çift**, $g$ **tek** fonksiyondur. $g(x)=x^3+kx$ tek fonksiyon olduğuna ve $g(2)=14$ sağlandığına göre $k$ kaçtır?",
       options: ["$1$", "$2$", "$3$", "$4$", "$5$"],
       correct: 2,
       solution: ["$g(x)=x^3+kx$ ifadesinin tüm üsleri tektir; her $k$ değeri için zaten tektir, ek koşul gerekmez.", "$g(2)=14$ koşulunu kullan: $2^3+k\\cdot 2=14 \\Rightarrow 8+2k=14$.", "$2k=6 \\Rightarrow k=3$."],
