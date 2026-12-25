@@ -58,7 +58,7 @@ export default function YaziliHubPage() {
       </header>
 
       <p className="lead">
-        Ara tatil bitti, sırada dönemin ikinci yazılıları var. İkinci yazılıda
+        Ara tatil bitti, sırada dönemin ikinci yazılıları var. 10, 11 ve 12. sınıfta
         kapsam birikimli: 1. yazılının konuları da soruluyor. 9. sınıfın sınavı
         ülke geneli ve 6 Ocak'ta; 10 ve 11. sınıfınki 12 Ocak'ta. Aşağıda her sınıf için iki yazılının da konu listesi, nasıl
         sorulduğu, sık yapılan hatalar ve çalışma planı var.

@@ -99,7 +99,7 @@ export interface YaziliGrade {
   windowLabel?: string;
   /** Bu sınavın mazeret notu, SINAVLAR'daki genel nottan farklıysa. */
   mazeret?: string;
-  /** Overrides the note under the scope heading. */
+  /** Overrides the note under the scope heading. Also hides the "Kapsam birikimlidir" sentence. */
   kapsamNotu?: string;
   grade: "9" | "10" | "11" | "12";
   track: Track;
@@ -300,7 +300,7 @@ export const YAZILILAR: YaziliGrade[] = [
 
 // ── 1. Dönem 2. Yazılı ───────────────────────────────────────────────────────
 // Scope follows MEB's 2026-2027 konu–soru dağılım tabloları (2nd-exam columns):
-// the exam is cumulative, so 1st-exam topics return next to the new ones
+// for 10-12 the exam is cumulative (9 follows MEB's kılavuz), so 1st-exam topics return next to the new ones
 // (`yeni: true`). 9. sınıf is the nationwide exam of 6 Ocak 2027; its official
 // table is published with the exam guide, so that entry lists the two themes
 // taught this term and says so.
@@ -311,14 +311,14 @@ YAZILILAR.push(
     sinav: 2,
     windowLabel: "6 Ocak 2027 Çarşamba · ülke geneli",
     kapsamNotu:
-      "Bu sınav ülke geneli olduğu için resmî konu–soru dağılımı sınavdan önce MEB'in kılavuzuyla yayımlanır. Aşağıda dönem boyunca işlenen iki temanın başlıkları var; kılavuz çıkınca bu sayfayı güncelleyeceğiz.",
+      "Bu sınav ülke geneli olduğu için resmî konu–soru dağılımı sınavdan önce MEB'in kılavuzuyla yayımlanır. Aşağıda dönem boyunca işlenen iki temanın başlıkları var; kılavuz çıkınca bu sayfayı güncelleyeceğiz. “Yeni” etiketi ikinci temayı, Nicelikler ve Değişimler'i gösterir.",
     grade: "9",
     track: "9",
     gradeLabel: "9. Sınıf",
     tema: "Sayılar + Nicelikler ve Değişimler",
-    lead: "9. sınıfın ikinci matematik yazılısı sıradan bir okul sınavı değil: Türkiye'deki bütün 9. sınıfların aynı gün, aynı sorularla girdiği ülke geneli ortak sınav. Kapsam dönemin tamamı: 1. yazılının sayılar teması ile doğrusal fonksiyonlar, mutlak değer ve denklem–eşitsizlik problemleri.",
+    lead: "9. sınıfın ikinci matematik yazılısı sıradan bir okul sınavı değil: Türkiye'deki bütün 9. sınıfların aynı gün, aynı sorularla girdiği ülke geneli ortak sınav. Dönem boyunca iki tema işleniyor: Sayılar ile Nicelikler ve Değişimler (doğrusal fonksiyonlar, mutlak değer ve denklem–eşitsizlik problemleri). Hangi konudan kaç soru geleceğini MEB'in kılavuzu belirler.",
     takvimNotu:
-      "9. sınıf matematik 1. dönem 2. yazılısı ülke geneli ortak sınavdır ve 6 Ocak 2027 Çarşamba günü yapılır. Soruları MEB hazırlar; sınav açık uçludur ve çözüm adımları puanlanır. Sınav saatini ve salonunu okulun duyurur.",
+      "9. sınıf matematik 1. dönem 2. yazılısı ülke geneli ortak sınavdır ve 6 Ocak 2027 Çarşamba günü yapılır. Soruları MEB hazırlar; sorular açık uçludur. Sınav saatini ve salonunu okulun duyurur.",
     kapsam: [
       { topic: "uslu-ifadeler-9", not: "Üs kuralları, negatif ve sıfır üs, bilimsel gösterim, sadeleştirme. 1. yazılıdan geliyor; unutulmuş olabilir, bir tur tekrar et." },
       { topic: "koklu-ifadeler-9", not: "Rasyonel üs, kök kuralları, dereceleri farklı köklerle işlem ve paydayı rasyonel yapma." },
@@ -329,16 +329,16 @@ YAZILILAR.push(
       { topic: "birinci-derece-problemler-9", yeni: true, not: "Birinci dereceden denklem ve eşitsizliklerle modellenen problemler; çözüm kümesini sayı doğrusunda gösterme." },
     ],
     nasilSorulur: [
-      "Ülke geneli sınavlar kazanım kazanım sorar: her soru tek bir öğrenme çıktısını ölçer ve çoğu, günlük hayattan kısa bir durumla başlar.",
-      "Doğrusal fonksiyonda tipik soru bir tablo ya da grafik verip kuralı yazdırır, sonra bir değeri ya da eğimin anlamını sordurur.",
-      "Mutlak değer fonksiyonunda grafik çizdirme ya da verilen V grafiğinin kuralını buldurma sık görülür.",
-      "Üslü ve köklü ifadeler yine 'sadeleştir' biçiminde gelir; adımların tek tek yazılması beklenir.",
+      "Sorular açık uçludur: şık yoktur, cevabı kendin yazarsın. Aşağıdakiler resmî bir soru listesi değil, hazırlık önerimizdir.",
+      "Doğrusal fonksiyonda tablodan ya da grafikten kuralı yazmaya, sonra bir değeri bulmaya ve eğimin anlamını açıklamaya çalış.",
+      "Mutlak değer fonksiyonunda hem grafik çiz hem de verilen V biçimli grafiğin kuralını bul.",
+      "Üslü ve köklü ifadelerde sadeleştirme soruları çöz; her adımı ayrı satıra yaz.",
     ],
     tuzaklar: [
       { baslik: "Eşitsizlikte yönü çevirmemek", aciklama: "İki tarafı negatif bir sayıyla çarpar ya da bölersen eşitsizlik yön değiştirir: $-2x < 6$ ise $x > -3$." },
       { baslik: "Eğimi ters hesaplamak", aciklama: "Eğim dikey değişimin yatay değişime oranıdır: $\\dfrac{y_2 - y_1}{x_2 - x_1}$. Pay ile paydayı yer değiştirmek en sık hatadır." },
-      { baslik: "Mutlak değerde tek durumu yazmak", aciklama: "$|x - 2| = 5$ denkleminin iki çözümü vardır: $x - 2 = 5$ ve $x - 2 = -5$. İkincisini unutan yarım puan alır." },
-      { baslik: "Yalnızca sonucu yazmak", aciklama: "Kâğıdını seni tanımayan bir öğretmen okuyacak. İşlem adımı yazılmamış doğru sonuç, tam puan getirmeyebilir." },
+      { baslik: "Mutlak değerde tek durumu yazmak", aciklama: "$|x - 2| = 5$ denkleminin iki çözümü vardır: $x - 2 = 5$ ve $x - 2 = -5$. İkisini de çöz: $x = 7$ veya $x = -3$." },
+      { baslik: "Yalnızca sonucu yazmak", aciklama: "Çözümünü, seni tanımayan biri okuyacakmış gibi yaz. İşlem adımı yazılmamış doğru sonuç, tam puan getirmeyebilir." },
     ],
     plan: [
       { aralik: "1. hafta", is: "1. yazılı kâğıdını aç; üslü–köklü ifadeler, kümeler ve aralıklardan kaybettiğin soruları yeniden çöz, her konudan 15 soru daha çöz." },
@@ -347,9 +347,9 @@ YAZILILAR.push(
     ],
     sss: [
       { soru: "9. sınıf matematik 2. yazılı ne zaman?", cevap: "6 Ocak 2027 Çarşamba günü. Bu sınav ülke geneli ortak sınavdır; bütün 9. sınıflar aynı gün, aynı sorularla sınava girer." },
-      { soru: "9. sınıf 2. yazılıda hangi konular çıkacak?", cevap: "Dönem boyunca işlenen iki tema: Sayılar (üslü ve köklü ifadeler, kümeler, gerçek sayılar ve aralıklar) ile Nicelikler ve Değişimler (doğrusal fonksiyonlar, mutlak değer fonksiyonları, birinci dereceden denklem ve eşitsizlik problemleri). Resmî konu–soru dağılımını MEB sınavdan önce kılavuzla yayımlar." },
-      { soru: "Ülke geneli ortak sınav test mi?", cevap: "Hayır. Sorular açık uçludur ve çözüm adımları puanlanır. Bu yüzden işlemi düzenli yazmak, sonucu bulmak kadar önemlidir." },
-      { soru: "1. yazılının konuları yine çıkar mı?", cevap: "Evet. Sınav dönemin tamamını kapsar; 1. yazılıda sorulan sayılar temasından da soru gelir." },
+      { soru: "9. sınıf 2. yazılıda hangi konular çıkacak?", cevap: "Kesin dağılımı MEB, sınavdan önce kılavuzla yayımlar. Dönem boyunca iki tema işleniyor; ikisine de hazırlan: Sayılar (üslü ve köklü ifadeler, kümeler, gerçek sayılar ve aralıklar) ile Nicelikler ve Değişimler (doğrusal fonksiyonlar, mutlak değer fonksiyonları, birinci dereceden denklem ve eşitsizlik problemleri)." },
+      { soru: "Ülke geneli ortak sınav test mi?", cevap: "Hayır. Sorular açık uçludur; cevabı kendin yazarsın. Yalnızca sonucu değil, işlem adımlarını da düzenli yaz." },
+      { soru: "1. yazılının konuları yine çıkar mı?", cevap: "Çıkabilir, bu yüzden Sayılar temasını da tekrar et. Bu temadan kaç soru geleceği, MEB'in sınavdan önce yayımlayacağı kılavuzla belli olur." },
       { soru: "Bu sınavın notu karneye girer mi?", cevap: "Evet. Ülke geneli ortak sınav, o dersin dönem içindeki yazılılarından biri olarak değerlendirilir ve dönem puanına katılır." },
     ],
     soruTipleri: ["dogrusal-fonksiyonlar-9", "mutlak-deger-fonksiyonlari-9", "birinci-derece-problemler-9", "kumelerde-temel-kavramlar", "gercek-sayilar", "uslu-ifadeler-9", "koklu-ifadeler-9"],

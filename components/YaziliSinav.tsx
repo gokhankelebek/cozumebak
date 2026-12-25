@@ -93,7 +93,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
         <p className="yazili-kapsam-note">
           {y.kapsamNotu ??
             "Aşağıdaki başlıklar bu yazılının çekirdeğini oluşturur. Kesin kapsam okulunuzun yıllık planına göre biraz değişebilir."}
-          {yeniVar &&
+          {yeniVar && !y.kapsamNotu &&
             " Kapsam birikimlidir: “Yeni” etiketli başlıklar bu sınavla geliyor, diğerleri 1. yazılıda da sorulmuştu."}
         </p>
         <ul className="yazili-kapsam">
