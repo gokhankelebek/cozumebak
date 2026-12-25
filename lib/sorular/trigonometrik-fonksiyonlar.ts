@@ -59,6 +59,24 @@ const quiz: TopicQuiz = {
       solution: ["$\\sin 150°$: II. bölge, referans $30°$, sinüs pozitif $\\Rightarrow \\sin 150°=\\dfrac12$.", "$\\cos 300°$: IV. bölge, referans $60°$, kosinüs pozitif $\\Rightarrow \\cos 300°=\\dfrac12$.", "$\\sin 210°$: III. bölge, referans $30°$, sinüs negatif $\\Rightarrow \\sin 210°=-\\dfrac12$.", "İfade: $\\dfrac12\\cdot\\dfrac12+\\left(-\\dfrac12\\right)=\\dfrac14-\\dfrac12=-\\dfrac14$."],
       answer: "$-\\dfrac14$",
     },
+    {
+      id: "trigonometrik-fonksiyonlar-07",
+      difficulty: "Orta",
+      prompt: "$f(x)=\\cot x$ fonksiyonu için aşağıdaki ifadelerden hangisi yanlıştır?",
+      options: ["Periyodu $\\pi$'dir.", "Görüntü kümesi $\\mathbb{R}$'dir.", "$x=\\dfrac{\\pi}{2}$ için tanımsızdır.", "$(0,\\pi)$ aralığında azalandır.", "Tek fonksiyondur."],
+      correct: 2,
+      solution: ["$\\cot x=\\dfrac{\\cos x}{\\sin x}$ yalnız $\\sin x=0$ iken tanımsızdır. $\\sin\\dfrac{\\pi}{2}=1$ olduğundan $\\cot\\dfrac{\\pi}{2}=\\dfrac{0}{1}=0$'dır; $x=\\dfrac{\\pi}{2}$ için tanımsız olduğu yanlıştır.", "$(0,\\pi)$ aralığındaki dal soldan sağa alçalır; aşağı ve yukarı sınırsız uzandığı için her gerçek değeri alır. Azalan olduğu ve görüntü kümesinin $\\mathbb{R}$ olduğu doğrudur.", "Açı $\\pi$ artınca $\\cos x$ ile $\\sin x$ birlikte işaret değiştirir, oran değişmez. $(0,\\pi)$ aralığında değer tekrarlanmadığından daha küçük periyot yoktur: periyot $\\pi$'dir.", "$\\cot(-x)=\\dfrac{\\cos x}{-\\sin x}=-\\cot x$: tek fonksiyondur."],
+      answer: "$x=\\dfrac{\\pi}{2}$ için tanımsızdır.",
+    },
+    {
+      id: "trigonometrik-fonksiyonlar-08",
+      difficulty: "Zor",
+      prompt: "$a$ ve $b$ pozitif gerçek sayılar olmak üzere $g(x)=a\\sin(bx)+c$ fonksiyonunun en büyük değeri $7$, en küçük değeri $-1$ ve periyodu $4\\pi$'dir. $g\\left(\\dfrac{\\pi}{3}\\right)$ kaçtır?",
+      options: ["$2$", "$7$", "$3+2\\sqrt3$", "$5$", "$\\dfrac{11}{2}$"],
+      correct: 3,
+      solution: ["$a>0$ ve $-1\\le\\sin(bx)\\le1$ olduğundan en büyük değer $a+c=7$, en küçük değer $-a+c=-1$'dir.", "Taraf tarafa topla: $2c=6$, $c=3$. Yerine yaz: $a=7-3=4$.", "Periyot: $\\dfrac{2\\pi}{b}=4\\pi$, buradan $b=\\dfrac12$.", "$g(x)=4\\sin\\dfrac{x}{2}+3$ olur. $g\\left(\\dfrac{\\pi}{3}\\right)=4\\sin\\dfrac{\\pi}{6}+3=4\\cdot\\dfrac12+3=5$."],
+      answer: "$5$",
+    },
   ],
 };
 
