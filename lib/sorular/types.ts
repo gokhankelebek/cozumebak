@@ -1,7 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Quiz engine — data model. Question banks live in lib/sorular/<slug>.ts and
 // are registered in lib/sorular/index.ts. All strings may mix Turkish text
-// with inline math delimited by $...$ (rendered server-side by <MathText>).
+// with inline math delimited by $...$ and bold by **...** (rendered
+// server-side by <MathText>).
 // Author with String.raw`...` so LaTeX backslashes survive.
 // ─────────────────────────────────────────────────────────────────────────────
 
