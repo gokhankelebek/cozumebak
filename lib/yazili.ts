@@ -99,7 +99,7 @@ export interface YaziliGrade {
   windowLabel?: string;
   /** Bu sınavın mazeret notu, SINAVLAR'daki genel nottan farklıysa. */
   mazeret?: string;
-  /** Overrides the note under the scope heading. */
+  /** Overrides the note under the scope heading. Also hides the "Kapsam birikimlidir" sentence. */
   kapsamNotu?: string;
   grade: "9" | "10" | "11" | "12";
   track: Track;
