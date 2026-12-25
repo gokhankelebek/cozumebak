@@ -1,0 +1,365 @@
+import { topicMetadata } from "@/lib/seo";
+import { CokgenTurleri, CokgenKosegenUcgen, CokgenSimetri, CokgenMerkezUcgen } from "@/components/figures/CokgenFig";
+
+export const metadata = topicMetadata("cokgenler-11");
+
+<Konu slug="cokgenler-11" />
+
+<p className="lead">Bu derste bir çokgenin **içbükey mi dışbükey mi** olduğuna karar verip kararını **gerekçelendireceksin**. Sonra köşegenleri sayacak, **düzgün çokgenlerin** açı, simetri ve alan özelliklerini problemlerde kullanacaksın. Çözümlerdeki gerekçeler, sınav kâğıdına yazabileceğin biçimdedir.</p>
+
+## 1. Çokgen ve Köşegen
+
+**Çokgen**, doğru parçalarından oluşan kapalı bir şekildir. Doğru parçaları yalnız uçlarında birleşir ve ardışık iki kenar aynı doğru üzerinde olmaz. Çokgen adını kenar sayısından alır: beşgen, altıgen, onikigen.
+
+**Köşegen**, **komşu olmayan** iki köşeyi birleştiren doğru parçasıdır. Üçgenin köşegeni yoktur, çünkü her köşesi öbür ikisine komşudur.
+
+## 2. İçbükey ve Dışbükey Çokgen
+
+<Figur>
+
+<CokgenTurleri />
+
+<Altyazi>Şekil 1 — Solda dışbükey, sağda içbükey beşgen. İçbükey beşgenin $D$ köşesindeki iç açısı $180°$'den büyüktür; $[PR]$'nin kesik çizilen kısmı dış bölgededir.</Altyazi>
+
+</Figur>
+
+| Dışbükey çokgen | İçbükey çokgen |
+| --- | --- |
+| **Her** iç açı $180°$'den küçüktür. | **En az bir** iç açı $180°$'den büyüktür. |
+| İç bölgedeki **herhangi** iki noktayı birleştiren doğru parçası iç bölgede kalır. | **En az bir** nokta çiftini birleştiren doğru parçasının dış bölgede noktaları vardır. |
+| **Bütün** köşegenler iç bölgededir. | **En az bir** köşegenin dış bölgede noktaları vardır. |
+
+"Bütün" ve "her" dışbükeye, "en az bir" içbükeye aittir. Gerekçeni de buna göre yaz:
+
+- **İçbükey** demek için **tek** bir açı, nokta çifti ya da köşegen göstermen yeter: "$D$ köşesindeki iç açı $180°$'den büyüktür, öyleyse çokgen içbükeydir."
+- **Dışbükey** demek için tek örnek yetmez; ölçüt **hepsi** için sağlanmalıdır: "Bütün iç açılar $180°$'den küçüktür, öyleyse çokgen dışbükeydir."
+
+Adlandırırken türü de söyle: dışbükey beşgen, içbükey dörtgen.
+
+<Ornek>
+
+<Soru>
+
+Köşeleri sırasıyla $K(0,0)$, $L(8,0)$, $M(3,2)$ ve $N(1,7)$ olan $KLMN$ dörtgenini çiz. Dörtgen içbükey mi, dışbükey mi? Kararını bir köşegenle gerekçelendir ve dörtgeni adlandır.
+
+</Soru>
+
+<Cozum>
+
+1. Noktaları koordinat düzleminde işaretle ve sırayla birleştir. Köşegenler $[KM]$ ve $[LN]$'dir.
+2. $L$ için $8+0=8$, $N$ için $1+7=8$. Demek ki $LN$ doğrusunun denklemi $x+y=8$'dir.
+3. $K$ için $0+0<8$, $M$ için $3+2=5<8$. İki köşe de $LN$ doğrusunun aynı tarafındadır.
+4. $[LN]$ iç bölgede olsaydı dörtgeni iki üçgene ayırırdı ve $K$ ile $M$ farklı taraflarda kalırdı. Öyleyse $[LN]$ dış bölgeden geçer; dörtgen içbükeydir. Çizimde $M$'deki iç açı da $180°$'den büyüktür.
+
+<Cevap>İçbükey dörtgen; $[LN]$ köşegeni dış bölgeden geçer.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Doğru mu, yanlış mı? Gerekçelendir.
+
+a) Her üçgen dışbükeydir.
+
+b) Bir köşegeni iç bölgesinde kalan her çokgen dışbükeydir.
+
+c) İçbükey bir çokgenin bütün iç açıları $180°$'den büyüktür.
+
+</Soru>
+
+<Cozum>
+
+1. a) **Doğru.** Üç iç açının toplamı $180°$'dir ve her açı pozitiftir. Bu yüzden her biri $180°$'den küçüktür.
+2. b) **Yanlış.** **Bütün** köşegenler iç bölgede olmalıdır. Karşıt örnek: önceki $KLMN$ dörtgeninde $[KM]$ iç bölgededir, ama dörtgen içbükeydir.
+3. c) **Yanlış.** **Bir** açının $180°$'den büyük olması yeter. Karşıt örnek: $KLMN$ içbükeydir, ama $K$'deki iç açısı dar açıdır; çünkü $[KL]$ $x$ ekseni üzerindedir ve $N(1,7)$ birinci bölgededir.
+
+<Cevap>a) Doğru. b) Yanlış. c) Yanlış.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Buradan sonra çokgen deyince **dışbükey** çokgeni kastediyoruz.
+
+## 3. Köşegen Sayısı
+
+<Figur>
+
+<CokgenKosegenUcgen />
+
+<Altyazi>Şekil 2 — Yedigenin $A$ köşesinden $7-3=4$ köşegen çıkar; bunlar $7-2=5$ üçgen oluşturur.</Altyazi>
+
+</Figur>
+
+$n$ kenarlı bir dışbükey çokgende:
+
+- **Bir köşeden $n-3$ köşegen çıkar.** Bir köşeden kendisine ve iki komşusuna köşegen çizilemez.
+- **Bu köşegenler $n-2$ üçgen oluşturur.** Seçtiğin köşeden geçmeyen $n-2$ kenar vardır; her biri o köşeyle bir üçgen oluşturur. Üçgen sayısı, köşegen sayısından bir fazladır.
+- **Toplam için $2$'ye böl.** $n$ köşenin her birinden $n-3$ köşegen çıkar, ama her köşegeni iki ucundan da saymış olursun:
+
+$$\text{Toplam köşegen sayısı}=\dfrac{n(n-3)}{2}$$
+
+| Kenar sayısı $n$ | $4$ | $5$ | $6$ | $7$ |
+| --- | --- | --- | --- | --- |
+| Bir köşeden köşegen | $1$ | $2$ | $3$ | $4$ |
+| Üçgen | $2$ | $3$ | $4$ | $5$ |
+| Toplam köşegen | $2$ | $5$ | $9$ | $14$ |
+
+<Ornek>
+
+<Soru>
+
+Dışbükey bir çokgenin bir köşesinden çizilen köşegenler $14$ üçgen oluşturuyor. Çokgenin kenar sayısını, toplam köşegen sayısını ve iç açılarının toplamını bul.
+
+</Soru>
+
+<Cozum>
+
+1. Üçgen sayısı $n-2$'dir: $n-2=14\Rightarrow n=16$.
+2. Toplam köşegen sayısı: $\dfrac{16\cdot 13}{2}=\dfrac{208}{2}=104$.
+3. Üçgenlerin açıları birlikte çokgenin iç açılarını oluşturur: $14\cdot 180°=2520°$.
+
+<Cevap>$16$ kenar, $104$ köşegen, $2520°$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+a) Toplam $119$ köşegeni olan dışbükey çokgenin kenar sayısı kaçtır?
+
+b) Toplam $100$ köşegeni olan dışbükey bir çokgen var mıdır? Gerekçelendir.
+
+</Soru>
+
+<Ipucu>
+
+$n(n-3)$, aralarındaki fark $3$ olan iki sayının çarpımıdır. Köşegen sayısının iki katını böyle yazmaya çalış.
+
+</Ipucu>
+
+<Cozum>
+
+1. a) $\dfrac{n(n-3)}{2}=119\Rightarrow n(n-3)=238$.
+2. a) $n^2-3n-238=0\Rightarrow (n-17)(n+14)=0$. Kenar sayısı pozitif olduğundan $n=17$.
+3. b) $n(n-3)=200$ olmalıdır. $15\cdot 12=180$ ve $16\cdot 13=208$.
+4. b) $n$ büyüdükçe $n(n-3)$ de büyür. $n=15$ için $200$'ün altında, $n=16$ için üstündedir. Arada tam sayı olmadığından böyle bir çokgen yoktur.
+
+<Cevap>a) $17$. b) Hayır, yoktur.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## 4. Açılar: Kısa Özet
+
+$n$ kenarlı bir dışbükey çokgende:
+
+- İç açılar toplamı $(n-2)\cdot 180°$'dir, çünkü $n-2$ üçgen oluşur.
+- Dış açılar toplamı $360°$'dir. Her köşede iç ve dış açının toplamı $180°$'dir; $n$ köşede toplam $n\cdot 180°$ eder. İç açıları çıkar: $n\cdot 180°-(n-2)\cdot 180°=2\cdot 180°=360°$.
+- Çokgen **düzgünse** bir dış açı $\dfrac{360°}{n}$, bir iç açı $180°-\dfrac{360°}{n}$'dir.
+
+Açı alıştırmalarını [Dörtgenler ve Çokgenler](/konular/dortgenler-tyt) dersinde bulursun.
+
+<Ornek>
+
+<Soru>
+
+Bir öğrenci, dışbükey bir çokgenin iç açılarını toplarken birini unutuyor ve $1545°$ buluyor. Çokgenin kenar sayısını ve unutulan açıyı bul. Cevabın tek olduğunu gerekçelendir.
+
+</Soru>
+
+<Ipucu>
+
+Gerçek toplam $180°$'nin katıdır. Dışbükey çokgende unutulan açı hangi iki değer arasındadır?
+
+</Ipucu>
+
+<Cozum>
+
+1. Unutulan açı $x$ olsun. Çokgen dışbükey olduğundan $0°<x<180°$.
+2. Gerçek toplam $1545°+x$'tir ve $1545°$ ile $1545°+180°=1725°$ arasındadır.
+3. Gerçek toplam $(n-2)\cdot 180°$ olduğundan $180°$'nin katıdır: $8\cdot 180°=1440°$, $9\cdot 180°=1620°$, $10\cdot 180°=1800°$. Aralıkta yalnız $1620°$ vardır; bu yüzden cevap tektir.
+4. $n-2=9\Rightarrow n=11$ ve $x=1620°-1545°=75°$.
+
+<Cevap>$11$ kenar; unutulan açı $75°$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## 5. Düzgün Çokgenler
+
+Bütün kenarları **ve** bütün iç açıları eşit olan çokgene **düzgün çokgen** denir. İki koşul da gerekir: eşkenar dörtgenin kenarları eşittir, açıları eşit olmayabilir. Dikdörtgenin açıları eşittir, kenarları eşit olmayabilir.
+
+### Simetri ve Köşegen
+
+<Figur>
+
+<CokgenSimetri />
+
+<Altyazi>Şekil 3 — Düzgün beşgenin $5$, düzgün altıgenin $6$ simetri ekseni vardır. Altıgende kesik çizgiler, karşılıklı kenarların orta noktalarından geçen eksenlerdir.</Altyazi>
+
+</Figur>
+
+$n$ kenarlı düzgün çokgenin $n$ simetri ekseni vardır ve hepsi aynı $O$ noktasından geçer; $O$ bütün köşelere eşit uzaklıktadır.
+
+- **$n$ tek:** Her eksen bir köşeden ve karşı kenarın orta noktasından geçer. Hiçbir köşegen simetri ekseni üzerinde değildir.
+- **$n$ çift:** Eksenlerin $\dfrac{n}{2}$ tanesi karşılıklı iki köşeden, $\dfrac{n}{2}$ tanesi karşılıklı iki kenarın orta noktalarından geçer. En uzun köşegenler $O$'dan geçer ve simetri ekseni üzerindedir.
+
+**Düzgün beşgenin** bütün köşegenleri eşittir: her köşegen, iki kenarla birlikte bir üçgen oluşturur ve bu üçgenler eştir (K.A.K).
+
+**Düzgün altıgende** $O$'yu köşelere birleştirince altı eş üçgen oluşur. Komşu iki köşe $A$ ve $B$ ise $AOB$ üçgeninde tepe açısı $\dfrac{360°}{6}=60°$ ve $|OA|=|OB|$'dir. Öyleyse üç açı da $60°$'dir: üçgenler eşkenardır ve kenarları $a$'dır. Uzun köşegen iki üçgen kenarından oluşur: $2a$. Kısa köşegen iki üçgen yüksekliğinden oluşur: $2\cdot\dfrac{a\sqrt{3}}{2}=a\sqrt{3}$.
+
+### Alan
+
+<Figur>
+
+<CokgenMerkezUcgen />
+
+<Altyazi>Şekil 4 — $R$, $O$ noktasının köşelere uzaklığıdır. $n$ kenarlı düzgün çokgende $\alpha=\dfrac{360°}{n}$ olur.</Altyazi>
+
+</Figur>
+
+$O$ noktasının köşelere uzaklığı $R$ olsun. $O$'yu köşelere birleştirince, tepe açısı $\dfrac{360°}{n}$ olan $n$ eş ikizkenar üçgen oluşur. Her birinin alanını [iki kenar ve aralarındaki açıyla](/konular/ucgende-alan-10) bulursun:
+
+$$A=n\cdot\dfrac{1}{2}R^2\sin\dfrac{360°}{n}$$
+
+Dikkat: $R$ merkezin **köşeye** uzaklığıdır, kenara uzaklığı değildir.
+
+Kenarı $a$ olan düzgün altıgende tepe açısı $60°$ olduğundan altı üçgen de eşkenardır, yani $R=a$'dır:
+
+$$A=6\cdot\dfrac{a^2\sqrt{3}}{4}=\dfrac{3\sqrt{3}}{2}a^2$$
+
+<Ornek>
+
+<Soru>
+
+a) Bir iç açısı $170°$ olan düzgün çokgenin kenar sayısını ve toplam köşegen sayısını bul.
+
+b) Bir iç açısı $130°$ olan düzgün çokgen var mıdır? Gerekçelendir.
+
+</Soru>
+
+<Cozum>
+
+1. a) Bir dış açı $180°-170°=10°$'dir. Kenar sayısı: $n=\dfrac{360°}{10°}=36$.
+2. a) Toplam köşegen sayısı: $\dfrac{36\cdot 33}{2}=594$.
+3. b) Bir dış açı $180°-130°=50°$ olurdu. Buradan $n=\dfrac{360°}{50°}=7{,}2$ çıkar.
+4. b) Kenar sayısı tam sayı olmalıdır. $7{,}2$ tam sayı olmadığından böyle bir düzgün çokgen yoktur.
+
+<Cevap>a) $36$ kenar, $594$ köşegen. b) Hayır, yoktur.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Biri $26$, öbürü $19$ kenarlı iki düzgün çokgen veriliyor.
+
+a) Her birinin kaç simetri ekseni vardır? Eksenler hangi noktalardan geçer?
+
+b) Bir köşegen simetri ekseni üzerinde olabilir mi? Her çokgen için gerekçelendir.
+
+</Soru>
+
+<Cozum>
+
+1. a) $26$ çifttir: $26$ eksen vardır. $13$'ü karşılıklı iki köşeden, $13$'ü karşılıklı iki kenarın orta noktalarından geçer.
+2. a) $19$ tektir: $19$ eksen vardır. Her biri bir köşeden ve karşı kenarın orta noktasından geçer.
+3. b) $26$ kenarlıda **olabilir.** Karşılıklı iki köşeyi birleştiren en uzun köşegenler, bu köşelerden geçen eksenlerin üzerindedir.
+4. b) $19$ kenarlıda **olamaz.** Köşegenin iki ucu da köşedir, ama her eksen yalnız bir köşeden geçer.
+
+<Cevap>a) $26$ ve $19$ eksen. b) $26$ kenarlıda olabilir, $19$ kenarlıda olamaz.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+<Ornek>
+
+<Soru>
+
+Bir gölgelik için direkler, bir merkezden $6$ m uzağa eşit aralıklarla dikiliyor. Aralarına, köşeleri direklerde olan düzgün çokgen biçiminde bir kumaş geriliyor.
+
+a) $8$ direk kullanılırsa kumaşın alanı kaç m² olur?
+
+b) $12$ direk kullanılırsa alan ilk duruma göre kaç m² büyür?
+
+</Soru>
+
+<Cozum>
+
+1. a) Merkezi köşelere birleştir. $R=6$ olan $8$ eş üçgenin tepe açısı $\dfrac{360°}{8}=45°$'dir.
+2. a) Alan: $8\cdot\dfrac{1}{2}\cdot 6^2\cdot\sin 45°=144\cdot\dfrac{\sqrt{2}}{2}=72\sqrt{2}$.
+3. b) $12$ üçgenin tepe açısı $\dfrac{360°}{12}=30°$'dir. Alan: $12\cdot\dfrac{1}{2}\cdot 6^2\cdot\sin 30°=216\cdot\dfrac{1}{2}=108$.
+4. b) Fark: $108-72\sqrt{2}$.
+
+<Cevap>a) $72\sqrt{2}\ \text{m}^2$. b) $(108-72\sqrt{2})\ \text{m}^2$.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+## 6. Çokgen Problemleri
+
+Önce çokgen düzgün mü, ona bak; bir açıyı bölerek bulmak yalnız düzgün çokgende geçerlidir. Açıdan kenar sayısı arıyorsan dış açıdan git ve bulduğun $n$'nin tam sayı olduğunu kontrol et.
+
+**Kaplama.** Karolar boşluk kalmadan ve üst üste binmeden döşenirse, bir nokta etrafındaki açıların toplamı tam $360°$ olur. Tek tür düzgün çokgeni köşe köşeye döşemek için $360°$'nin bir iç açıya bölümü tam sayı olmalıdır.
+
+Bunu yalnız eşkenar üçgen ($60°$), kare ($90°$) ve düzgün altıgen ($120°$) sağlar. Düzgün beşgende $360°$, $108°$'ye tam bölünmez. $n\ge 7$ iken iç açı $120°$ ile $180°$ arasındadır: iki açı $360°$'ye yetmez, üç açı $360°$'yi aşar.
+
+<Ornek>
+
+<Soru>
+
+Kenar uzunlukları eşit olan düzgün çokgen karolar köşe köşeye döşeniyor.
+
+a) Yalnız düzgün onikigen karolarla bir zemin kaplanabilir mi? Gerekçelendir.
+
+b) Bir noktada iki düzgün onikigen ve bir düzgün çokgen daha birleşiyor. Bu çokgen hangisidir?
+
+c) Bir noktada bir düzgün onikigen, bir kare ve bir düzgün çokgen daha birleşiyor. Bu çokgen hangisidir?
+
+</Soru>
+
+<Cozum>
+
+1. a) Düzgün onikigenin bir iç açısı $180°-\dfrac{360°}{12}=150°$'dir. $\dfrac{360°}{150°}=2{,}4$ tam sayı olmadığından kaplanamaz.
+2. b) Kalan açı $360°-2\cdot 150°=60°$'dir. Bir iç açısı $60°$ olan düzgün çokgen eşkenar üçgendir.
+3. c) Kalan açı $360°-150°-90°=120°$'dir. Bir dış açı $60°$ olur ve $n=\dfrac{360°}{60°}=6$: düzgün altıgen.
+
+<Cevap>a) Hayır. b) Eşkenar üçgen. c) Düzgün altıgen.</Cevap>
+
+</Cozum>
+
+</Ornek>
+
+Yazılının kapsamını, örnek soruları ve denemeleri [11. sınıf matematik 2. yazılı](/yazili-sinavlar/11-sinif-matematik-2-yazili) sayfasında bulursun.
+
+## Sık Yapılan Hatalar
+
+- **$n(n-3)$'ü $2$'ye bölmemek.** Her köşegenin iki ucu vardır.
+- **$n-3$ ile $n-2$'yi karıştırmak.** Bir köşeden $n-3$ köşegen çıkar, $n-2$ üçgen oluşur.
+- **İç bölgede bir köşegen görüp dışbükey demek.** Bütün köşegenler iç bölgede olmalıdır.
+- **Düzgün olmayan çokgende toplamı $n$'ye bölüp bir açı bulmak.** Açıların eşit olduğunu bilmiyorsan bölme.
+- **Yalnız kenarları eşit diye düzgün demek.** İç açılar da eşit olmalıdır.
+- **$n$ tekken köşegeni simetri ekseni sanmak.** Eksen bir köşeden ve karşı kenarın orta noktasından geçer.
+
+## Pekiştirme Soruları
+
+> Önce kendin çöz, sonra çözümü açıp karşılaştır.
+
+<Sorular slug="cokgenler-11" />
+
+<KonuNav slug="cokgenler-11" />

@@ -26,6 +26,7 @@ import cemberAnalitikAyt from "./cember-analitik-ayt";
 import cemberDaireTyt from "./cember-daire-tyt";
 import cemberdeAcilar from "./cemberde-acilar";
 import cemberinAnalitikIncelenmesi from "./cemberin-analitik-incelenmesi";
+import cokgenler11 from "./cokgenler-11";
 import dahilEtmeHaricTutma from "./dahil-etme-haric-tutma";
 import dairedeAlanCevre from "./dairede-alan-cevre";
 import daireselPermutasyon from "./dairesel-permutasyon";
@@ -184,6 +185,7 @@ const BANKS: Record<string, TopicQuiz> = {
   [cemberDaireTyt.slug]: cemberDaireTyt,
   [cemberdeAcilar.slug]: cemberdeAcilar,
   [cemberinAnalitikIncelenmesi.slug]: cemberinAnalitikIncelenmesi,
+  [cokgenler11.slug]: cokgenler11,
   [dahilEtmeHaricTutma.slug]: dahilEtmeHaricTutma,
   [dairedeAlanCevre.slug]: dairedeAlanCevre,
   [daireselPermutasyon.slug]: daireselPermutasyon,

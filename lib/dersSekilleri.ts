@@ -1050,6 +1050,91 @@ export const DERS_SEKILLERI = {
     ],
   }),
 
+  // ── CokgenFig ─────────────────────────────────────────────────────────────
+  CokgenTurleri: {
+    aciklama: "Solda dışbükey beşgen: içindeki P ve R noktalarını birleştiren doğru parçası iç bölgede. Sağda içbükey beşgen: PR doğru parçasının ortası (kesik çizgi) D köşesinin üstünde dış bölgeden geçiyor",
+    boyut: [340, 180],
+    noktalar: {
+      A1: [0, 1.6], A2: [1.4, 0], A3: [3.8, 0.3], A4: [4.2, 2.6], A5: [1.9, 3.9], P: [1, 1.8], R: [3.4, 2.2],
+      B1: [6, 0], B2: [10, 0], B3: [10, 3.8], D: [8, 1.4], B5: [6, 3.8], P2: [6.7, 2.2], R2: [9.3, 2.2],
+      // [P2 R2] leaves the shape between these two points of [D B5] and [D B3].
+      K1: [8 - 2 / 3, 2.2], K2: [8 + 2 / 3, 2.2],
+    },
+    cokgenler: [["A1", "A2", "A3", "A4", "A5"], ["B1", "B2", "B3", "D", "B5"]],
+    dogrular: [
+      { p: ["P", "R"], vurgu: true },
+      { p: ["P2", "K1"], vurgu: true },
+      { p: ["K1", "K2"], kesik: true },
+      { p: ["K2", "R2"], vurgu: true },
+    ],
+    isaretli: ["P", "R", "P2", "R2"],
+    etiketMetni: { P2: "P", R2: "R" },
+    etiketYonu: { P: 270, R: 270, P2: 270, R2: 270, D: 270 },
+    gizli: ["A1", "A2", "A3", "A4", "A5", "B1", "B2", "B3", "B5", "K1", "K2"],
+  },
+  CokgenKosegenUcgen: {
+    aciklama: "ABCDEFG yedigeni: A köşesinden çıkan AC, AD, AE ve AF köşegenleri yedigeni 1'den 5'e numaralı beş üçgene ayırıyor",
+    boyut: [320, 250],
+    noktalar: {
+      A: [0, 3], B: [-2.35, 1.87], C: [-2.92, -0.67], D: [-1.3, -2.7], E: [1.3, -2.7], F: [2.92, -0.67], G: [2.35, 1.87],
+      U1: [-1.76, 1.4], U2: [-1.41, -0.12], U3: [0, -0.8], U4: [1.41, -0.12], U5: [1.76, 1.4],
+    },
+    cokgenler: [["A", "B", "C", "D", "E", "F", "G"]],
+    dogrular: [
+      { p: ["A", "C"], vurgu: true },
+      { p: ["A", "D"], vurgu: true },
+      { p: ["A", "E"], vurgu: true },
+      { p: ["A", "F"], vurgu: true },
+    ],
+    yazilar: [1, 2, 3, 4, 5].map((i) => ({ nokta: `U${i}`, metin: String(i) })),
+    vurguluNoktalar: ["A"],
+    gizli: ["U1", "U2", "U3", "U4", "U5"],
+  },
+  CokgenSimetri: (() => {
+    const noktalar: Record<string, Nk> = {};
+    const dogrular: { p: [string, string]; kesik?: boolean; vurgu?: boolean }[] = [];
+    /** Symmetry axis through (cx, 0): from r1 at `derece` to r2 on the opposite side. */
+    const eksen = (ad: string, cx: number, derece: number, r1: number, r2: number, tur: { kesik?: boolean; vurgu?: boolean }) => {
+      noktalar[`${ad}a`] = kutupsal(cx, 0, r1, derece);
+      noktalar[`${ad}b`] = kutupsal(cx, 0, r2, derece + 180);
+      dogrular.push({ p: [`${ad}a`, `${ad}b`], ...tur });
+    };
+    const besgen = [90, 162, 234, 306, 18].map((t, i) => {
+      noktalar[`B${i}`] = kutupsal(0, 0, 2.6, t);
+      eksen(`b${i}`, 0, t, 2.9, 2.4, { vurgu: true });
+      return `B${i}`;
+    });
+    const altigenKose = [30, 90, 150, 210, 270, 330].map((t, i) => {
+      noktalar[`H${i}`] = kutupsal(6.8, 0, 2.6, t);
+      return `H${i}`;
+    });
+    [30, 90, 150].forEach((t, i) => eksen(`k${i}`, 6.8, t, 2.9, 2.9, { vurgu: true }));
+    [0, 60, 120].forEach((t, i) => eksen(`o${i}`, 6.8, t, 2.55, 2.55, { kesik: true }));
+    return {
+      aciklama: "Solda düzgün beşgen ve her biri bir köşeden, karşı kenarın orta noktasından geçen 5 simetri ekseni. Sağda düzgün altıgen: 3 eksen karşılıklı köşelerden, 3 eksen (kesik çizgi) karşılıklı kenarların orta noktalarından geçiyor",
+      boyut: [340, 180],
+      noktalar,
+      cokgenler: [besgen, altigenKose],
+      dogrular,
+      gizli: Object.keys(noktalar),
+    } satisfies Sekil;
+  })(),
+  // The triangle is listed as a shape of its own, so that both R labels fall outside it.
+  CokgenMerkezUcgen: {
+    aciklama: "ABCDE düzgün beşgeni ve merkezi O: OA ve OB uzunlukları R, AOB üçgeni boyalı, tepe açısı α; OC, OD ve OE kesik çizgi",
+    boyut: DERS,
+    noktalar: { A: [-1.76, -2.43], B: [1.76, -2.43], C: [2.85, 0.93], D: [0, 3], E: [-2.85, 0.93], O: [0, 0] },
+    cokgenler: [["A", "B", "C", "D", "E"], ["A", "O", "B"]],
+    boyali: [["A", "O", "B"]],
+    dogrular: [{ p: ["O", "C"], kesik: true }, { p: ["O", "D"], kesik: true }, { p: ["O", "E"], kesik: true }],
+    acilar: [{ p: ["A", "O", "B"], metin: "α", vurgu: true }],
+    kenarlar: [
+      { p: ["O", "A"], metin: "R" },
+      { p: ["O", "B"], metin: "R" },
+    ],
+    etiketYonu: { O: 54 },
+  },
+
   // ── EskenarAlanFig ────────────────────────────────────────────────────────
   EskenarAlan: {
     aciklama: "Kenarı a olan eşkenar ABC üçgeni ve tabana inen h yüksekliği",
