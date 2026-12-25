@@ -424,7 +424,8 @@ YAZILILAR.push(
     kapsam: [
       { label: "İki nicel değişken ve serpme diyagramı", soon: true, not: "Serpme diyagramını okuma, ilişkinin yönünü ve gücünü belirleme. 1. yazılıdan geliyor." },
       { label: "Korelasyon katsayısı", soon: true, not: "r'nin işareti ve büyüklüğü; korelasyonun nedensellik olmadığını ayırt etme." },
-      { topic: "dortgenler-tyt", yeni: true, not: "Dörtgenlerin özellikleri (paralelkenar, eşkenar dörtgen, dikdörtgen, kare, yamuk ve deltoid dahil) 1. yazılıdan geliyor. Yeni gelenler, özel dörtgenler arasındaki ilişkiler ve çokgenler: iç ve dış açılar, köşegen sayısı, çokgen problemleri. Dışbükey çokgenlerin özellikleri ve çokgen problemleri yedi senaryonun yedisinde de var; içbükey–dışbükey ayrımı 1, 3 ve 5. senaryolarda." },
+      { topic: "dortgenler-tyt", yeni: true, not: "Dörtgenlerin özellikleri (paralelkenar, eşkenar dörtgen, dikdörtgen, kare, yamuk ve deltoid dahil) 1. yazılıdan geliyor. Yeni gelen, özel dörtgenler arasındaki ilişkiler." },
+      { topic: "cokgenler-11", yeni: true, not: "İç ve dış açılar, köşegen sayısı, çokgen problemleri. Dışbükey çokgenlerin özellikleri ve çokgen problemleri yedi senaryonun yedisinde de var; içbükey–dışbükey ayrımı 1, 3 ve 5. senaryolarda." },
       { topic: "yonlu-acilar", yeni: true, not: "Yönlü açılar, derece–radyan dönüşümü ve birim çember. Yedi senaryonun dördünde trigonometri yer alıyor." },
       { topic: "trigonometrik-fonksiyonlar", yeni: true, not: "Sinüs, kosinüs, tanjant ve kotanjant referans fonksiyonları ile bunlardan türetilen $g(x) = k \\cdot f(mx \\pm r) \\pm s$ fonksiyonları: grafik, tanım ve görüntü kümesi, işaret, periyot." },
     ],

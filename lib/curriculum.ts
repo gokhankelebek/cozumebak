@@ -141,6 +141,7 @@ export const UNITS: Unit[] = [
   { slug: "denklem-esitsizlik-11", title: "Denklem ve Eşitsizlik Sistemleri", track: "11", order: 4 },
   { slug: "cember-daire-11", title: "Çember ve Daire", track: "11", order: 5 },
   { slug: "katı-cisimler-11", title: "Uzay Geometri (Katı Cisimler)", track: "11", order: 6 },
+  { slug: "geometrik-sekiller-11", title: "Geometrik Şekiller", track: "11", order: 7 },
   // 12. Sınıf
   { slug: "ustel-logaritma-12", title: "Üstel ve Logaritmik Fonksiyonlar", track: "12", order: 1 },
   { slug: "diziler-12", title: "Diziler", track: "12", order: 2 },
@@ -270,6 +271,9 @@ export const TOPICS: Topic[] = [
   // ── 11. Sınıf · Uzay Geometri (Katı Cisimler) ──
   { slug: "prizma-piramit-11", title: "Dik Prizma ve Piramit", track: "11", unit: "katı-cisimler-11", summary: "Dik prizma ve piramidin yüzey alanı ve hacmi.", minutes: 8, difficulty: "Orta", questionCount: 25, status: "published", keywords: ["prizma", "piramit", "hacim"] },
   { slug: "silindir-koni-kure-11", title: "Silindir, Koni ve Küre", track: "11", unit: "katı-cisimler-11", summary: "Silindir, koni ve kürenin yüzey alanı ve hacmi.", minutes: 8, difficulty: "Orta", questionCount: 26, status: "published", keywords: ["silindir", "koni", "küre", "hacim"] },
+
+  // ── 11. Sınıf · Geometrik Şekiller ──
+  { slug: "cokgenler-11", title: "Çokgenler", track: "11", unit: "geometrik-sekiller-11", seoTitle: "Çokgenler: İçbükey, Dışbükey, Köşegen (11. Sınıf)", summary: "İçbükey ve dışbükey çokgen, köşegen sayısı; düzgün çokgende açı, simetri ve alan; çokgen problemleri.", minutes: 12, difficulty: "Orta", questionCount: 15, status: "published", keywords: ["çokgen", "içbükey", "dışbükey", "köşegen sayısı", "düzgün çokgen", "simetri ekseni"] },
 
   // ── 12. Sınıf · Üstel ve Logaritmik ──
   { slug: "ustel-fonksiyon", title: "Üstel Fonksiyon", track: "12", unit: "ustel-logaritma-12", summary: "Üstel fonksiyon, grafiği ve üstel denklemler.", minutes: 7, difficulty: "Orta", questionCount: 27, status: "published" },
@@ -528,6 +532,7 @@ export const AYNI_KONU: string[][] = [
   ["tek-degiskenli-veri-9", "veri-yorumlama-9", "veri-istatistik-tyt"],
   ["prizma-piramit-11", "silindir-koni-kure-11", "kati-cisimler-tyt"],
   ["cemberde-acilar", "cember-daire-tyt"],
+  ["cokgenler-11", "dortgenler-tyt"],
   ["mantik-onermeler-9", "mantik-tyt"],
 ];
 
