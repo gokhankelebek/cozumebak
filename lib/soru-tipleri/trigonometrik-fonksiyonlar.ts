@@ -13,7 +13,7 @@ const kb: TopicSoruTipleri = {
       id: "trigfonk11-01-isaret",
       ad: "Bölgeye göre işaret belirleme",
       aciklama:
-        "Birkaç trigonometrik değerin çarpımının ya da tek tek her birinin işareti sorulur. Her açının bölgesi bulunur; I. bölgede hepsi, II. bölgede yalnız sinüs, III. bölgede yalnız tanjant, IV. bölgede yalnız kosinüs pozitiftir.",
+        "Birkaç trigonometrik değerin çarpımının ya da tek tek her birinin işareti sorulur. Her açının bölgesi bulunur; I. bölgede hepsi, II. bölgede yalnız sinüs, III. bölgede yalnız tanjant ve kotanjant, IV. bölgede yalnız kosinüs pozitiftir.",
       yontem: [
         "Her açının hangi bölgede olduğunu yaz.",
         "O bölgede istenen fonksiyonun işaretini belirle.",
