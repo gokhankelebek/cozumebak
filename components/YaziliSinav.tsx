@@ -25,6 +25,8 @@ export default function YaziliSinav({ slug }: { slug: string }) {
   const denemeler = getDenemeler(slug);
   const senaryo = getSenaryolar(slug);
   const toplamlar = senaryo ? senaryoToplamlari(senaryo) : [];
+  // Ülke geneli sınavda senaryo yoktur: tablo tek dağılımdır.
+  const tekDagilim = toplamlar.length === 1;
 
   return (
     <main className="konu container yazili">
@@ -75,6 +77,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
               </li>
             ))}
           </ul>
+          {y.denemeNotu && <p className="yh-note">{y.denemeNotu}</p>}
           <p className="yh-note">
             Öğretmenler için <a href="#deneme-sinavlari">cevap anahtarsız öğrenci PDF&apos;leri</a> aşağıda.{" "}
             Çözümebak&apos;ın hazırladığı özgün çalışma sorularıdır; resmî MEB soruları değildir.
@@ -120,22 +123,33 @@ export default function YaziliSinav({ slug }: { slug: string }) {
       </section>
 
       {senaryo && (
-        <section aria-label="Senaryo tablosu" className="yazili-senaryo" id="senaryolar">
-          <h2>Senaryolara göre soru dağılımı</h2>
-          <p className="yazili-kapsam-note">
-            MEB bu sınav için {toplamlar.length} senaryo yayımladı; okulunun matematik zümresi
-            birini seçer. Öğretmeninden senaryo numarasını öğren, o sütuna bak: hangi konudan
-            kaç soru geleceğini gösterir. Boş hücre, o senaryoda o konudan soru olmadığı
-            anlamına gelir.
-          </p>
-          <div className="ys-wrap">
+        <section
+          aria-label={tekDagilim ? "Soru dağılımı tablosu" : "Senaryo tablosu"}
+          className="yazili-senaryo"
+          id={tekDagilim ? "soru-dagilimi" : "senaryolar"}
+        >
+          <h2>{tekDagilim ? "Hangi konudan kaç soru var?" : "Senaryolara göre soru dağılımı"}</h2>
+          {tekDagilim ? (
+            <p className="yazili-kapsam-note">
+              Bu sınavda senaryo seçimi yok. MEB tek bir konu–soru dağılım tablosu yayımladı;
+              sınavın {toplamlar[0]} sorusu bu tabloya göre hazırlanıyor.
+            </p>
+          ) : (
+            <p className="yazili-kapsam-note">
+              MEB bu sınav için {toplamlar.length} senaryo yayımladı; okulunun matematik zümresi
+              birini seçer. Öğretmeninden senaryo numarasını öğren, o sütuna bak: hangi konudan
+              kaç soru geleceğini gösterir. Boş hücre, o senaryoda o konudan soru olmadığı
+              anlamına gelir.
+            </p>
+          )}
+          <div className={tekDagilim ? "ys-wrap ys-tek" : "ys-wrap"}>
             <table className="ys-table">
               <thead>
                 <tr>
                   <th scope="col">Konu</th>
                   {toplamlar.map((_, i) => (
                     <th key={i} scope="col">
-                      <abbr title={`Senaryo ${i + 1}`}>S{i + 1}</abbr>
+                      {tekDagilim ? "Soru sayısı" : <abbr title={`Senaryo ${i + 1}`}>S{i + 1}</abbr>}
                     </th>
                   ))}
                 </tr>
@@ -167,7 +181,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
           <p className="yazili-plan-note">
             Kaynak:{" "}
             <a href={senaryo.kaynakUrl} rel="noopener noreferrer" target="_blank">
-              MEB ÖDSGM, 1. Dönem Konu Soru Dağılım Tabloları (2026-2027)
+              {senaryo.kaynakAd}
             </a>
             . Sayılar tablodan birebir alınmıştır.
           </p>
@@ -207,6 +221,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
             Aşağıdaki {ornekler.length} soru yazılıdaki gibi açık uçludur. Önce kendin
             çöz ve adımlarını yaz, sonra çözümü açıp karşılaştır: yazılıda yalnızca
             sonuca değil, doğru adımlara da puan verilebilir.
+            {y.ornekNotu && ` ${y.ornekNotu}`}
           </p>
           <ol className="yazili-ornek-list">
             {ornekler.map((o, i) => (
@@ -279,7 +294,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
       </section>
 
       <section aria-label="Çalışma planı">
-        <h2>{sinav.planBaslik}</h2>
+        <h2>{y.planBaslik ?? sinav.planBaslik}</h2>
         <ol className="yazili-plan">
           {y.plan.map((p, i) => (
             <li key={i}>

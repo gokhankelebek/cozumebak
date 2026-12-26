@@ -123,6 +123,12 @@ export interface YaziliGrade {
   sss: Sss[];
   /** Related soru-tipleri slugs that have a KB, for extra internal links. */
   soruTipleri?: string[];
+  /** Örnek soruların resmî dağılımdan farkı gibi, örnek bölümünün başında görünen not. */
+  ornekNotu?: string;
+  /** Aynı not, denemeler için (sınıf sayfası ve deneme sayfaları; PDF'e basılmaz). */
+  denemeNotu?: string;
+  /** Çalışma planı başlığı, SINAVLAR'daki genel başlıktan farklıysa. */
+  planBaslik?: string;
 }
 
 export const YAZILILAR: YaziliGrade[] = [
@@ -300,59 +306,79 @@ export const YAZILILAR: YaziliGrade[] = [
 
 // ── 1. Dönem 2. Yazılı ───────────────────────────────────────────────────────
 // Scope follows MEB's 2026-2027 konu–soru dağılım tabloları (2nd-exam columns):
-// for 10-12 the exam is cumulative (9 follows MEB's kılavuz), so 1st-exam topics return next to the new ones
-// (`yeni: true`). 9. sınıf is the nationwide exam of 6 Ocak 2027; its official
-// table is published with the exam guide, so that entry lists the two themes
-// taught this term and says so.
+// for 10-12 the exam is cumulative, so 1st-exam topics return next to the new ones
+// (`yeni: true`). 9. sınıf is the nationwide exam of 6 Ocak 2027: one distribution,
+// no senaryo. That entry follows MEB's kılavuz (Ek-2, s. 12-13; the link is
+// KILAVUZ_9 in lib/yazili-senaryo.ts), and its kapsam is ordered by question count.
 YAZILILAR.push(
   // ── 9. Sınıf ───────────────────────────────────────────────────────────────
   {
     slug: "9-sinif-matematik-2-yazili",
     sinav: 2,
     windowLabel: "6 Ocak 2027 Çarşamba · ülke geneli",
+    mazeret:
+      "Geçerli bir mazeretin olduğu için sınava giremezsen mazeret sınavına girersin. Mazeret sınavı 15 Ocak 2027 Cuma günü yapılır. Velin, sınava neden katılmadığını sınav tarihinden itibaren en geç 5 iş günü içinde okul müdürlüğüne yazılı olarak bildirmelidir.",
     kapsamNotu:
-      "Bu sınav ülke geneli olduğu için resmî konu–soru dağılımı sınavdan önce MEB'in kılavuzuyla yayımlanır. Aşağıda dönem boyunca işlenen iki temanın başlıkları var; kılavuz çıkınca bu sayfayı güncelleyeceğiz. “Yeni” etiketi ikinci temayı, Nicelikler ve Değişimler'i gösterir.",
+      "MEB'in kılavuzu yayımlandı; soru sayıları kılavuzdaki tablodan. “Yeni” etiketi ikinci temayı, Nicelikler ve Değişimler'i gösterir. Üslü ifadeler, köklü ifadeler, aralıklar ve küme işlemleri tabloda yok, yani bunların kendi sorusu yok. Yine de başka bir sorunun içinde araç olarak gerekebilirler: örneğin bir görüntü kümesini aralık gösterimiyle yazarken.",
     grade: "9",
     track: "9",
     gradeLabel: "9. Sınıf",
     tema: "Sayılar + Nicelikler ve Değişimler",
-    lead: "9. sınıfın ikinci matematik yazılısı sıradan bir okul sınavı değil: Türkiye'deki bütün 9. sınıfların aynı gün, aynı sorularla girdiği ülke geneli ortak sınav. Dönem boyunca iki tema işleniyor: Sayılar ile Nicelikler ve Değişimler (doğrusal fonksiyonlar, mutlak değer ve denklem–eşitsizlik problemleri). Hangi konudan kaç soru geleceğini MEB'in kılavuzu belirler.",
+    lead: "9. sınıfın ikinci matematik yazılısı sıradan bir okul sınavı değil: soruları MEB'in hazırladığı ülke geneli ortak sınav. 8 açık uçlu sorunun 6'sı Nicelikler ve Değişimler temasından geliyor: doğrusal fonksiyonlar, mutlak değer fonksiyonları, denklem ve eşitsizlik problemleri. Kalan 2 soru Sayılar temasından: sayı kümelerinin özellikleri ve gerçek sayıların işlem özellikleri.",
     takvimNotu:
-      "9. sınıf matematik 1. dönem 2. yazılısı ülke geneli ortak sınavdır ve 6 Ocak 2027 Çarşamba günü yapılır. Soruları MEB hazırlar; sorular açık uçludur. Sınav saatini ve salonunu okulun duyurur.",
+      "9. sınıf matematik 1. dönem 2. yazılısı ülke geneli ortak sınavdır ve 6 Ocak 2027 Çarşamba günü yapılır. Sınav 40 dakika sürer. Tam gün öğretim yapan okullarda ve ikili öğretimin sabahçı grubunda 10.30–11.10, öğlenci grubunda 14.30–15.10 arasındadır. Milletlerarası özel öğretim kurumları, MEB'in yurt dışındaki okulları, akşam liseleri, mesleki eğitim merkezleri ve matematiğin yabancı dille okutulduğu 9. sınıf şubeleri bu sınava girmez. Özel eğitim okulları (kaynaştırma yoluyla eğitim yapılanlar hariç) ve özel eğitim sınıfları da girmez.",
     kapsam: [
-      { topic: "uslu-ifadeler-9", not: "Üs kuralları, negatif ve sıfır üs, bilimsel gösterim, sadeleştirme. 1. yazılıdan geliyor; unutulmuş olabilir, bir tur tekrar et." },
-      { topic: "koklu-ifadeler-9", not: "Rasyonel üs, kök kuralları, dereceleri farklı köklerle işlem ve paydayı rasyonel yapma." },
-      { topic: "kumelerde-temel-kavramlar", not: "Sayı kümeleri ve küme sembolleriyle gösterim." },
-      { topic: "gercek-sayilar", not: "Gerçek sayılarda işlem özellikleri ve kapalılık; aralıklar ve sayı doğrusunda gösterim; aralıklarda kesişim, birleşim, fark ve tümleyen; aralıkların mutlak değer gösterimi." },
-      { topic: "dogrusal-fonksiyonlar-9", yeni: true, not: "$f(x) = x$ referans fonksiyonu, eğim, grafik çizme ve grafikten değer okuma. Bazı okullarda 1. yazılıda da sorulmuş olabilir." },
-      { topic: "mutlak-deger-fonksiyonlari-9", yeni: true, not: "$f(x) = |x|$ grafiği ve nitel özellikleri (görüntü kümesi, en küçük ve en büyük değer, artan ve azalan olduğu aralıklar); tepe noktası ve ötelemeler; parçalı gösterim; mutlak değerli denklemler ve iki grafiğin kesiştiği noktalar." },
-      { topic: "birinci-derece-problemler-9", yeni: true, not: "Birinci dereceden denklem ve eşitsizliklerle modellenen problemler; çözüm kümesini sayı doğrusunda gösterme." },
+      { topic: "dogrusal-fonksiyonlar-9", yeni: true, not: "8 sorunun 3'ü. $f(x) = x$ referans fonksiyonu ve ondan türetilen $g(x) = a \\cdot f(x \\pm r) \\pm k$ fonksiyonları: tanım ve görüntü kümesi, işaret, sıfır, artan ya da azalan olma, maksimum ve minimum noktaları, bire birlik; grafikten kurala, kuraldan grafiğe geçiş. Bazı okullarda 1. yazılıda da sorulmuş olabilir." },
+      { topic: "birinci-derece-problemler-9", yeni: true, not: "8 sorunun 2'si. Doğrusal fonksiyonlarla kurulan denklem ve eşitsizlik problemleri: $f(x) = g(x)$, $f(x) < g(x)$, $|f(x)| \\le k$ gibi. Çözümde cebir, grafik ve işaret tablosu kullanılır." },
+      { topic: "mutlak-deger-fonksiyonlari-9", yeni: true, not: "8 sorunun 1'i. $m(x) = \\pm|ax \\pm b| \\pm c$ biçimindeki fonksiyonlar: grafik, nitel özellikler (görüntü kümesi, sıfır, en küçük ya da en büyük değer, artan ve azalan olduğu aralıklar) ve parçalı gösterim." },
+      { topic: "gercek-sayilar", not: "Sayılar temasındaki 2 sorunun ikisi için de 1. bölümü çalış. 8 sorunun 1'i sayı kümelerinin özelliklerinden (kapalılık, karşıt örnek), 1'i işlem özelliklerini cebirsel ifade etmeden (değişme, birleşme, dağılma, birim ve ters eleman). Dersin aralıklarla ilgili bölümlerinin kendi sorusu yok." },
+      { topic: "kumelerde-temel-kavramlar", not: "Kendi başına ayrı bir soru değil; 8 sorunun 1'i olan sayı kümelerinin özellikleri sorusuna hazırlık. Sayı kümeleri bölümünü çalış: $\\mathbb{N}$, $\\mathbb{Z}$, $\\mathbb{Q}$, $\\mathbb{R}$ ve irrasyonel sayılar." },
+      { topic: "mantik-onermeler-9", not: "Kendi başına ayrı bir soru değil; 8 sorunun 1'i olan işlem özellikleri sorusunun dili. Önermeler, bağlaçlar (ve, veya, ise, ancak ve ancak) ve niceleyiciler (her, bazı) gerekiyor." },
+      { topic: "carpanlara-ayirma-tyt", not: "Bu da aynı işlem özellikleri sorusu için; ayrı bir soru değil. TYT dersi olduğundan hepsi gerekmiyor: 1. bölümü (ortak çarpan) ve 3. bölümden yalnızca tam kare ile iki kare farkını çalış." },
+      { topic: "uslu-ifadeler-9", not: "Tabloda yok, kendi sorusu yok. Başka bir sorunun içinde işlem yaparken gerekebilir." },
+      { topic: "koklu-ifadeler-9", not: "Tabloda yok, kendi sorusu yok. Başka bir sorunun içinde işlem yaparken gerekebilir." },
     ],
     nasilSorulur: [
-      "Sorular açık uçludur: şık yoktur, cevabı kendin yazarsın. Aşağıdakiler resmî bir soru listesi değil, hazırlık önerimizdir.",
-      "Doğrusal fonksiyonda tablodan ya da grafikten kuralı yazmaya, sonra bir değeri bulmaya ve eğimin anlamını açıklamaya çalış.",
-      "Mutlak değer fonksiyonunda hem grafik çiz hem de verilen V biçimli grafiğin kuralını bul.",
-      "Üslü ve köklü ifadelerde sadeleştirme soruları çöz; her adımı ayrı satıra yaz.",
+      "8 sorunun hepsi açık uçludur: 4 soru 10'ar, 4 soru 15'er puan, toplam 100. Her sorunun puanı sonunda yazar. Kılavuz, hangi konunun kaç puan olduğunu söylemiyor.",
+      "Ayrı bir cevap kâğıdı yok. Cevabını soru kâğıdında, sorunun altındaki alana siyah kurşun kalemle yazarsın. İstediğin sorudan başlayabilirsin.",
+      "Bundan sonrakiler resmî bir soru listesi değil, öğretim programına göre hazırlık önerimizdir.",
+      "Doğrusal fonksiyonda grafikten kuralı yaz, kuraldan grafiği çiz. Sonra aynı fonksiyonun sıfırını, işaretini, artan mı azalan mı olduğunu ve görüntü kümesini bul.",
+      "Problemlerde her nicelik için bir doğrusal fonksiyon kur. Eşit oldukları yeri denklemle, birinin ötekinden küçük olduğu aralığı eşitsizlikle bul; sonucu grafikten kontrol et.",
+      "Mutlak değer fonksiyonunda grafiği çiz, görüntü kümesini yaz ve kuralı parçalı gösterimle ifade et.",
+      "Sayı kümelerinde üç özelliğe bak: sıralı olma, arada olma ve kapalılık. Arada olma, kümedeki her farklı iki sayının arasında aynı kümeden başka bir sayı bulunmasıdır: $\\mathbb{Q}$ kümesinde sağlanır, $\\mathbb{Z}$ kümesinde sağlanmaz ($6$ ile $7$ arasında tam sayı yoktur). Doğru önermeyi ispatlamaya, yanlış önermeyi karşıt örnekle çürütmeye çalış.",
+      "İşlem özelliklerini sembolle yaz ve sözle oku: “Her $a, b \\in \\mathbb{R}$ için $a + b = b + a$” gibi. Yutan elemanı ($a \\cdot 0 = 0$) ve şu çıkarımı da bil: $a \\cdot b = 0$ ise $a$ ve $b$ sayılarından en az biri $0$'dır.",
     ],
     tuzaklar: [
       { baslik: "Eşitsizlikte yönü çevirmemek", aciklama: "İki tarafı negatif bir sayıyla çarpar ya da bölersen eşitsizlik yön değiştirir: $-2x < 6$ ise $x > -3$." },
       { baslik: "Eğimi ters hesaplamak", aciklama: "Eğim dikey değişimin yatay değişime oranıdır: $\\dfrac{y_2 - y_1}{x_2 - x_1}$. Pay ile paydayı yer değiştirmek en sık hatadır." },
       { baslik: "Mutlak değerde tek durumu yazmak", aciklama: "$|x - 2| = 5$ denkleminin iki çözümü vardır: $x - 2 = 5$ ve $x - 2 = -5$. İkisini de çöz: $x = 7$ veya $x = -3$." },
-      { baslik: "Yalnızca sonucu yazmak", aciklama: "Çözümünü, seni tanımayan biri okuyacakmış gibi yaz. İşlem adımı yazılmamış doğru sonuç, tam puan getirmeyebilir." },
+      { baslik: "Yalnızca sonucu yazmak", aciklama: "Soruları MEB hazırlar, ama kâğıdını okulundaki öğretmenler değerlendirir. Adımlarını, okuyan herkesin izleyebileceği açıklıkta yaz. İşlem adımı yazılmamış doğru sonuç, tam puan getirmeyebilir." },
+      { baslik: "Birkaç örneği ispat sanmak", aciklama: "“İki doğal sayının farkı doğal sayıdır.” önermesi $9 - 4 = 5$ için tutar, ama $4 - 11 = -7$ bir karşıt örnektir; önerme yanlıştır. Tek karşıt örnek, “her” diyen bir önermeyi çürütür. Birkaç uygun örnek ise bütün sayılar için ispat olmaz." },
+      { baslik: "Kare açılımında orta terimi unutmak", aciklama: "$(a + b)^2$ ile $a^2 + b^2$ özdeş değildir; doğrusu $(a + b)^2 = a^2 + 2ab + b^2$. Örneğin $(x + 5)^2 = x^2 + 10x + 25$." },
     ],
+    planBaslik: "10 günlük çalışma planı",
     plan: [
-      { aralik: "1. hafta", is: "1. yazılı kâğıdını aç; üslü–köklü ifadeler, kümeler ve aralıklardan kaybettiğin soruları yeniden çöz, her konudan 15 soru daha çöz." },
-      { aralik: "2. hafta", is: "Doğrusal fonksiyon, mutlak değer fonksiyonu ve denklem–eşitsizlik problemlerini çalış; her grafiği elle çiz." },
-      { aralik: "Son hafta", is: "İki temadan karışık, açık uçlu sorular çöz. Her çözümü bir başkası okuyacakmış gibi adım adım yaz." },
+      { aralik: "İlk 4 gün", is: "Doğrusal fonksiyonlar (3 soru). Eğim, grafik çizme, grafikten kural yazma ve nitel özellikler. Her grafiği elle çiz." },
+      { aralik: "Sonraki 3 gün", is: "Denklem ve eşitsizlik problemleri (2 soru) ile mutlak değer fonksiyonu (1 soru). Bir problemi hem cebirle hem grafikle çöz; mutlak değer fonksiyonunu parçalı gösterimle yaz." },
+      { aralik: "Sonraki 2 gün", is: "Sayı kümelerinin özellikleri (1 soru) ve işlem özellikleri (1 soru). Kapalılık ve karşıt örnek, önermeler ve niceleyiciler, tam kare ve iki kare farkı." },
+      { aralik: "Son gün", is: "İki temadan karışık 8 açık uçlu soruyu 40 dakikada çöz. Adımlarını çözümle karşılaştır, yalnızca takıldığın yerleri tekrar et." },
     ],
     sss: [
-      { soru: "9. sınıf matematik 2. yazılı ne zaman?", cevap: "6 Ocak 2027 Çarşamba günü. Bu sınav ülke geneli ortak sınavdır; bütün 9. sınıflar aynı gün, aynı sorularla sınava girer." },
-      { soru: "9. sınıf 2. yazılıda hangi konular çıkacak?", cevap: "Kesin dağılımı MEB, sınavdan önce kılavuzla yayımlar. Dönem boyunca iki tema işleniyor; ikisine de hazırlan: Sayılar (üslü ve köklü ifadeler, kümeler, gerçek sayılar ve aralıklar) ile Nicelikler ve Değişimler (doğrusal fonksiyonlar, mutlak değer fonksiyonları, birinci dereceden denklem ve eşitsizlik problemleri)." },
-      { soru: "Ülke geneli ortak sınav test mi?", cevap: "Hayır. Sorular açık uçludur; cevabı kendin yazarsın. Yalnızca sonucu değil, işlem adımlarını da düzenli yaz." },
-      { soru: "1. yazılının konuları yine çıkar mı?", cevap: "Çıkabilir, bu yüzden Sayılar temasını da tekrar et. Bu temadan kaç soru geleceği, MEB'in sınavdan önce yayımlayacağı kılavuzla belli olur." },
-      { soru: "Bu sınavın notu karneye girer mi?", cevap: "Evet. Ülke geneli ortak sınav, o dersin dönem içindeki yazılılarından biri olarak değerlendirilir ve dönem puanına katılır." },
+      { soru: "9. sınıf matematik 2. yazılı ne zaman, saat kaçta?", cevap: "6 Ocak 2027 Çarşamba günü. Tam gün öğretim yapan okullarda ve ikili öğretimin sabahçı grubunda 10.30–11.10, öğlenci grubunda 14.30–15.10 arasında yapılır. Sınav 40 dakikadır. Doğal afet gibi zorunlu bir sebeple sınav o gün yapılamazsa yeni tarihi il millî eğitim müdürlüğü belirler." },
+      { soru: "9. sınıf 2. yazılıda hangi konulardan kaç soru var?", cevap: "Toplam 8 soru var. Doğrusal fonksiyonlardan 3, doğrusal fonksiyonlarla ifade edilen denklem ve eşitsizlik problemlerinden 2, mutlak değer fonksiyonundan 1, sayı kümelerinin özelliklerinden 1 ve gerçek sayıların işlem özelliklerini cebirsel ifade etmeden 1 soru. Bu dağılım MEB'in kılavuzundaki tablodan." },
+      { soru: "Üslü ve köklü sayılar çıkar mı?", cevap: "Tabloda üslü ve köklü ifadeler yok, yani bu konuların kendi sorusu yok. Aralıklar ve küme işlemleri için de durum aynı. Yine de başka bir sorunun içinde araç olarak gerekebilirler; örneğin görüntü kümesini aralık gösterimiyle yazman gerekebilir." },
+      { soru: "Ülke geneli ortak sınav test mi?", cevap: "Hayır. 8 sorunun hepsi açık uçludur. Cevabını soru kâğıdında, sorunun altındaki alana siyah kurşun kalemle yazarsın; ayrı cevap kâğıdı yoktur. Yalnızca sonucu değil, işlem adımlarını da düzenli yaz." },
+      { soru: "Sorular kaçar puan?", cevap: "4 soru 10'ar puan, 4 soru 15'er puan; toplam 100. Her sorunun puanı sonunda yazar. Kılavuz, hangi konudan gelen sorunun kaç puan olduğunu belirtmiyor." },
+      { soru: "Herkes aynı soruları mı çözüyor, kimler bu sınava girmiyor?", cevap: "İkili öğretim yapan okullarda sabahçı ve öğlenci gruplara aynı tabloya göre hazırlanmış, eş değer ama farklı sorular sorulur. Milletlerarası özel öğretim kurumları, MEB'in yurt dışındaki okulları, akşam liseleri, mesleki eğitim merkezleri, özel eğitim sınıfları ve kaynaştırma yoluyla eğitim yapılanlar dışındaki özel eğitim okulları sınava girmez. Matematiğin yabancı dille okutulduğu 9. sınıf şubelerinde de bu sınav uygulanmaz. Bireyselleştirilmiş eğitim programı (BEP) olan öğrencilerin sorularını kendi öğretmenleri hazırlar." },
+      { soru: "Sınava giremezsem ne olur?", cevap: "Geçerli bir mazeretin varsa 15 Ocak 2027 Cuma günü mazeret sınavına girersin. Velin, sınava katılmama gerekçeni sınav tarihinden itibaren en geç 5 iş günü içinde okul müdürlüğüne yazılı olarak bildirmelidir." },
+      { soru: "Sınav sonucuna itiraz edebilir miyim?", cevap: "İtirazı velin, okul müdürlüğüne dilekçe vererek yapar. Sonuca itiraz süresi, sonuçların açıklandığı tarihten itibaren 3 iş günüdür. Sınavın uygulanmasına ya da soru ve cevaplara itiraz süresi ise sınav tarihinden itibaren 3 iş günüdür." },
+      { soru: "Bu sınavın notu karneye girer mi?", cevap: "Evet. Bu sınav matematik dersinin 1. dönem 2. yazılısı sayılır ve dönem puanının hesabında kullanılır." },
     ],
-    soruTipleri: ["dogrusal-fonksiyonlar-9", "mutlak-deger-fonksiyonlari-9", "birinci-derece-problemler-9", "kumelerde-temel-kavramlar", "gercek-sayilar", "uslu-ifadeler-9", "koklu-ifadeler-9"],
+    soruTipleri: ["dogrusal-fonksiyonlar-9", "birinci-derece-problemler-9", "mutlak-deger-fonksiyonlari-9", "gercek-sayilar", "kumelerde-temel-kavramlar", "mantik-onermeler-9", "carpanlara-ayirma-tyt", "uslu-ifadeler-9", "koklu-ifadeler-9"],
+    ornekNotu:
+      "Bu sorular MEB'in kılavuzundan önce hazırlandı ve dağılımı resmî tabloyla aynı değil: 4'ü üslü ifadeler, köklü ifadeler ve aralıklardan; sayı kümelerinin özelliklerinden ve işlem özelliklerinden ise soru yok.",
+    denemeNotu:
+      "9. sınıf denemeleri MEB'in kılavuzundan önce hazırlandı ve dağılımları resmî tabloyla aynı değil: hepsinde tabloda yer almayan köklü ifade ve aralık soruları var, gerçek sayıların işlem özelliklerini cebirsel ifade etmeden ise soru yok. Sayı kümelerinin özelliklerinden birer soru yalnızca Deneme 3 ve Deneme 4'te var.",
   },
   // ── 10. Sınıf ──────────────────────────────────────────────────────────────
   {

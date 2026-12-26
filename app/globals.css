@@ -1074,6 +1074,7 @@ section[id]{scroll-margin-top:90px}
 .ys-table td{font-variant-numeric:tabular-nums;font-weight:600;color:#1f2c46}
 .ys-table td.ys-bos{color:var(--ink-faint)}
 .ys-table tfoot th,.ys-table tfoot td{border-top:2px solid var(--line);border-bottom:0;font-weight:700;background:var(--paper-3)}
+.ys-tek .ys-table{min-width:0}
 .ys-table abbr{text-decoration:none}
 
 /* ---------- ortak sınav duyurusu (components/YaziliDuyuru.tsx) ---------- */
