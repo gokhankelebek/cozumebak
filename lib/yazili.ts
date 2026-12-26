@@ -361,7 +361,7 @@ YAZILILAR.push(
       { aralik: "İlk 4 gün", is: "Doğrusal fonksiyonlar (3 soru). Eğim, grafik çizme, grafikten kural yazma ve nitel özellikler. Her grafiği elle çiz." },
       { aralik: "Sonraki 3 gün", is: "Denklem ve eşitsizlik problemleri (2 soru) ile mutlak değer fonksiyonu (1 soru). Bir problemi hem cebirle hem grafikle çöz; mutlak değer fonksiyonunu parçalı gösterimle yaz." },
       { aralik: "Sonraki 2 gün", is: "Sayı kümelerinin özellikleri (1 soru) ve işlem özellikleri (1 soru). Kapalılık ve karşıt örnek, önermeler ve niceleyiciler, tam kare ve iki kare farkı." },
-      { aralik: "Son gün", is: "Deneme 5'i çöz: 8 açık uçlu soru, 40 dakika. Konulara göre soru sayıları MEB'in tablosuna uyar. Adımlarını çözümle karşılaştır, yalnızca takıldığın yerleri tekrar et." },
+      { aralik: "Son gün", is: "Denemelerden birini süre tutarak çöz: 8 açık uçlu soru, 40 dakika. Beşinde de konulara göre soru sayıları MEB'in tablosuna uyar. Adımlarını çözümle karşılaştır, yalnızca takıldığın yerleri tekrar et." },
     ],
     sss: [
       { soru: "9. sınıf matematik 2. yazılı ne zaman, saat kaçta?", cevap: "6 Ocak 2027 Çarşamba günü. Tam gün öğretim yapan okullarda ve ikili öğretimin sabahçı grubunda 10.30–11.10, öğlenci grubunda 14.30–15.10 arasında yapılır. Sınav 40 dakikadır. Doğal afet gibi zorunlu bir sebeple sınav o gün yapılamazsa yeni tarihi il millî eğitim müdürlüğü belirler." },
@@ -378,7 +378,7 @@ YAZILILAR.push(
     ornekNotu:
       "Bu sorular MEB'in kılavuzundan önce hazırlandı ve dağılımı resmî tabloyla aynı değil: 4'ü üslü ifadeler, köklü ifadeler ve aralıklardan; sayı kümelerinin özelliklerinden ve işlem özelliklerinden ise soru yok.",
     denemeNotu:
-      "Deneme 5'te her konudan gelen soru sayısı MEB'in kılavuzundaki tabloya uyar. Deneme 1, 2, 3 ve 4 kılavuzdan önce hazırlandı, dağılımları tablodan farklı: dördünde de tabloda yer almayan köklü ifade ve aralık soruları var, gerçek sayıların işlem özelliklerini cebirsel ifade etmeden ise soru yok. Sayı kümelerinin özelliklerinden bu dördünün yalnızca ikisinde, Deneme 3 ve Deneme 4'te birer soru var. Bu dördünü ek alıştırma olarak çöz; en çok doğrusal fonksiyon, mutlak değer ve problem soruları işine yarar.",
+      "Beş denemenin hepsinde her konudan gelen soru sayısı MEB'in kılavuzundaki tabloya uyar. Soruları MEB değil, çözümebak hazırladı; 6 Ocak'ta hangi soruların geleceğini göstermezler. Kılavuz hangi konunun 10, hangisinin 15 puan olduğunu söylemiyor; denemelerdeki puanları biz seçtik.",
   },
   // ── 10. Sınıf ──────────────────────────────────────────────────────────────
   {
