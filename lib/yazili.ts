@@ -376,7 +376,7 @@ YAZILILAR.push(
     ],
     soruTipleri: ["dogrusal-fonksiyonlar-9", "birinci-derece-problemler-9", "mutlak-deger-fonksiyonlari-9", "gercek-sayilar", "kumelerde-temel-kavramlar", "mantik-onermeler-9", "carpanlara-ayirma-tyt", "uslu-ifadeler-9", "koklu-ifadeler-9"],
     ornekNotu:
-      "Bu sorular MEB'in kılavuzundan önce hazırlandı ve dağılımı resmî tabloyla aynı değil: 4'ü üslü ifadeler, köklü ifadeler ve aralıklardan; sayı kümelerinin özelliklerinden ve işlem özelliklerinden ise soru yok.",
+      "Her konudan gelen soru sayısı MEB'in kılavuzundaki tabloya uyar. Soruları MEB değil, çözümebak hazırladı; 6 Ocak'ta hangi soruların geleceğini göstermezler.",
     denemeNotu:
       "Beş denemenin hepsinde her konudan gelen soru sayısı MEB'in kılavuzundaki tabloya uyar. Soruları MEB değil, çözümebak hazırladı; 6 Ocak'ta hangi soruların geleceğini göstermezler. Kılavuz hangi konunun 10, hangisinin 15 puan olduğunu söylemiyor; denemelerdeki puanları biz seçtik.",
   },
