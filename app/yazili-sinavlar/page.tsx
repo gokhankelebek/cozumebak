@@ -17,7 +17,7 @@ const HUB_FAQ: FaqItem[] = [
   {
     question: "2. yazılıda 1. yazılının konuları da çıkar mı?",
     answer:
-      "10, 11 ve 12. sınıfta evet: MEB'in konu–soru dağılım tablolarında her senaryoda 1. yazılının konularından da soru var; hangilerinden geldiği senaryoya göre değişir. 9. sınıfta durum farklı: 8 sorunun 6'sı yeni temadan, 2'si Sayılar temasından. Bu 2 sorunun biri sayı kümelerinin özelliklerinden, biri gerçek sayıların işlem özelliklerinden. Üslü ve köklü ifadeler ile aralıkların ise kendi sorusu yok.",
+      "Evet. MEB'in konu–soru dağılım tablolarında 10, 11 ve 12. sınıfın her senaryosunda 1. yazılının konularından da soru var; hangilerinden geldiği senaryoya göre değişir. 9. sınıfta senaryo yok: 8 sorunun 6'sı yeni temadan, 2'si Sayılar temasından. Bu 2 sorunun biri sayı kümelerinin özelliklerinden, biri gerçek sayıların işlem özelliklerinden; iki konu da 1. yazılının tablosunda vardı. Üslü ve köklü ifadeler ile aralıkların ise 2. yazılıda kendi sorusu yok.",
   },
   {
     question: "1. dönem 1. yazılı sınavları ne zaman?",
