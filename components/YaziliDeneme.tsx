@@ -18,7 +18,6 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
   const sinav = SINAVLAR[y.sinav ?? 1];
   const toplam = d.sorular.reduce((s, q) => s + q.puan, 0);
   const digerleri = getDenemeler(slug).filter((o) => o.no !== no);
-  const dagilimNotu = d.resmiTabloNotu ?? y.denemeNotu;
   const baslik = `${y.gradeLabel} Matematik ${sinav.term} · Deneme ${no}${d.etiket ? ` · ${d.etiket}` : ""}`;
 
   return (
@@ -45,7 +44,7 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
           anahtarı var; öğrenci PDF&apos;inde anahtar yok, çözümlere giden bir QR kod var.
           Öğretmenler sınıfta serbestçe çoğaltıp kullanabilir.
         </p>
-        {dagilimNotu && <p className="yazili-kapsam-note">{dagilimNotu}</p>}
+        {y.denemeNotu && <p className="yazili-kapsam-note">{y.denemeNotu}</p>}
         <div className="deneme-actions">
           <a className="btn btn-primary" href={denemePdfPath(slug, no)} download>
             Çözümlü PDF

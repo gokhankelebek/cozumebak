@@ -1062,7 +1062,6 @@ section[id]{scroll-margin-top:90px}
 .yazili-deneme-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--paper-2)}
 .yazili-deneme-list .yd-ad{font-family:var(--serif);font-weight:600;font-size:1.12rem;display:flex;flex-direction:column;gap:2px}
 .yazili-deneme-list .yd-meta{font-family:var(--sans);font-weight:400;font-size:.88rem;color:var(--ink-soft)}
-.yazili-deneme-list .yd-rozet{align-self:flex-start;margin-top:4px;color:var(--coral-deep);border-color:var(--coral)}
 .yazili-deneme-list .yd-links{display:flex;flex-wrap:wrap;gap:8px}
 .ys-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2)}
 .ys-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.98rem}
