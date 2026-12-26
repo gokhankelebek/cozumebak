@@ -129,7 +129,7 @@ const kb: TopicSoruTipleri = {
       id: "dogrusal-9-06-gunluk-hayat-modeli",
       ad: "Sabit ücret + birim ücret modeli",
       aciklama:
-        "Açılış ücreti ve kilometre ücreti, abonelik ve kullanım ücreti gibi bir durum anlatılır. Sabit kısım $b$, birim başına değişen kısım $a$ olur: $f(x) = ax + b$. Soru ya toplamı ya da toplamdan $x$'i ister; ülke geneli ortak sınavların sevdiği bağlamlı soru tipidir.",
+        "Açılış ücreti ve kilometre ücreti, abonelik ve kullanım ücreti gibi bir durum anlatılır. Sabit kısım $b$, birim başına değişen kısım $a$ olur: $f(x) = ax + b$. Soru ya toplamı ya da toplamdan $x$'i ister.",
       yontem: [
         "Değişmeyen tutarı $b$, birim başına tutarı $a$ olarak ayır.",
         "$x$'in neyi saydığını yaz (km, saat, adet) ve kuralı kur.",

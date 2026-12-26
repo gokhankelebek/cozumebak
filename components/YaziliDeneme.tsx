@@ -43,6 +43,7 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
           anahtarı var; öğrenci PDF&apos;inde anahtar yok, çözümlere giden bir QR kod var.
           Öğretmenler sınıfta serbestçe çoğaltıp kullanabilir.
         </p>
+        {y.denemeNotu && <p className="yazili-kapsam-note">{y.denemeNotu}</p>}
         <div className="deneme-actions">
           <a className="btn btn-primary" href={denemePdfPath(slug, no)} download>
             Çözümlü PDF

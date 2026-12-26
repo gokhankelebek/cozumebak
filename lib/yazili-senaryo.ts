@@ -5,8 +5,11 @@
 // Matematik (ortaöğretim) tablosu, "1. Dönem 2. Ortak Yazılı Sınav" sütunları.
 // https://odsgm.meb.gov.tr/www/1donem-konu-soru-dagilim-tablolari-2026-2027/icerik/1724
 // Sayılar tablodan birebir alınmıştır (okuma tarihi 6 Aralık 2026); boş hücre 0'dır.
-// 9. sınıfın 2. yazılısı ülke geneli olduğu için tablosu kılavuzla yayımlanır;
-// yayımlanınca buraya eklenir.
+//
+// 9. sınıfın 2. yazılısı ülke geneli: senaryo yok, tek dağılım var. Kaynak: MEB,
+// "2026-2027 Eğitim Öğretim Yılı Ülke Geneli 1. Dönem 2. Ortak Yazılı Sınavlar
+// Kılavuzu", Ek-2 (s. 12-13; okuma tarihi 25 Aralık 2026). Tabloda 9.1.1 (üslü ve
+// köklü gösterimler) ile 9.1.2 (aralıklar) yoktur.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface SenaryoSatiri {
@@ -18,17 +21,35 @@ export interface SenaryoSatiri {
   sayilar: number[];
 }
 
+/** Tek sütunlu tablo = senaryosuz tek dağılım (ülke geneli sınav). */
 export interface SenaryoTablosu {
   kaynakUrl: string;
+  kaynakAd: string;
   satirlar: SenaryoSatiri[];
 }
 
 const KAYNAK =
   "https://odsgm.meb.gov.tr/www/1donem-konu-soru-dagilim-tablolari-2026-2027/icerik/1724";
+const KAYNAK_AD = "MEB ÖDSGM, 1. Dönem Konu Soru Dağılım Tabloları (2026-2027)";
+
+const KILAVUZ_9 =
+  "https://www.meb.gov.tr/meb_iys_dosyalar/2026_12/6b2e60c1f2d45933139839_2026-2027_Egitim_Ogretim_Y%C4%B1l%C4%B1_Ulke_Geneli_1_Donem_2_Ortak_Yaz%C4%B1l%C4%B1_S%C4%B1navlar_K%C4%B1lavuzu.pdf";
 
 export const SENARYOLAR: Record<string, SenaryoTablosu> = {
+  "9-sinif-matematik-2-yazili": {
+    kaynakUrl: KILAVUZ_9,
+    kaynakAd: "MEB, Ülke Geneli 1. Dönem 2. Ortak Yazılı Sınavlar Kılavuzu (2026-2027), Ek-2",
+    satirlar: [
+      { konu: "Sayı kümelerinin özellikleri", topic: "gercek-sayilar", sayilar: [1] },
+      { konu: "Gerçek sayıların işlem özelliklerini cebirsel ifade etme", topic: "gercek-sayilar", sayilar: [1] },
+      { konu: "Doğrusal fonksiyonlar ve nitel özellikleri", topic: "dogrusal-fonksiyonlar-9", sayilar: [3] },
+      { konu: "Mutlak değer fonksiyonu ve nitel özellikleri", topic: "mutlak-deger-fonksiyonlari-9", sayilar: [1] },
+      { konu: "Doğrusal fonksiyonlarla ifade edilen denklem ve eşitsizlik problemleri", topic: "birinci-derece-problemler-9", sayilar: [2] },
+    ],
+  },
   "10-sinif-matematik-2-yazili": {
     kaynakUrl: KAYNAK,
+    kaynakAd: KAYNAK_AD,
     satirlar: [
       { konu: "Dik üçgende trigonometrik oranlar", topic: "dik-ucgen-trigonometri-10", sayilar: [0, 1, 1, 0, 1] },
       { konu: "Üçgende yardımcı elemanlar", topic: "ucgende-yardimci-elemanlar-10", sayilar: [1, 0, 1, 1, 0] },
@@ -45,6 +66,7 @@ export const SENARYOLAR: Record<string, SenaryoTablosu> = {
   },
   "11-sinif-matematik-2-yazili": {
     kaynakUrl: KAYNAK,
+    kaynakAd: KAYNAK_AD,
     satirlar: [
       { konu: "İki nicel değişkenli veriler", sayilar: [1, 0, 2, 0, 1, 1, 1] },
       { konu: "Başkalarının oluşturduğu verileri inceleme", sayilar: [0, 0, 0, 1, 0, 0, 0] },
@@ -58,6 +80,7 @@ export const SENARYOLAR: Record<string, SenaryoTablosu> = {
   },
   "12-sinif-matematik-2-yazili": {
     kaynakUrl: KAYNAK,
+    kaynakAd: KAYNAK_AD,
     satirlar: [
       { konu: "Logaritma ile üstel fonksiyonu ilişkilendirme", topic: "logaritma-fonksiyonu", sayilar: [0, 0, 0, 0, 0, 1, 0] },
       { konu: "10 ve e tabanında logaritma", topic: "logaritma-fonksiyonu", sayilar: [0, 0, 0, 1, 0, 0, 1] },
