@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { getYazili, SEASON, SINAVLAR } from "@/lib/yazili";
 import { getDeneme, getDenemeler, denemePdfPath, denemeOgrenciPdfPath } from "@/lib/yazili-denemeler";
@@ -17,6 +18,7 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
   const sinav = SINAVLAR[y.sinav ?? 1];
   const toplam = d.sorular.reduce((s, q) => s + q.puan, 0);
   const digerleri = getDenemeler(slug).filter((o) => o.no !== no);
+  const dagilimNotu = d.resmiTabloNotu ?? y.denemeNotu;
   const baslik = `${y.gradeLabel} Matematik ${sinav.term} · Deneme ${no}${d.etiket ? ` · ${d.etiket}` : ""}`;
 
   return (
@@ -43,7 +45,7 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
           anahtarı var; öğrenci PDF&apos;inde anahtar yok, çözümlere giden bir QR kod var.
           Öğretmenler sınıfta serbestçe çoğaltıp kullanabilir.
         </p>
-        {y.denemeNotu && <p className="yazili-kapsam-note">{y.denemeNotu}</p>}
+        {dagilimNotu && <p className="yazili-kapsam-note">{dagilimNotu}</p>}
         <div className="deneme-actions">
           <a className="btn btn-primary" href={denemePdfPath(slug, no)} download>
             Çözümlü PDF
@@ -102,7 +104,11 @@ export default function YaziliDeneme({ slug, no }: { slug: string; no: number })
                   <DenemeIzgara x={q.izgara.x} y={q.izgara.y} adlar={q.izgara.adlar} />
                 </figure>
               )}
-              <div className="dk-bosluk" aria-hidden="true" />
+              <div
+                className="dk-bosluk"
+                aria-hidden="true"
+                style={q.bosluk ? ({ "--bosluk": `${q.bosluk}mm` } as CSSProperties) : undefined}
+              />
             </li>
           ))}
         </ol>

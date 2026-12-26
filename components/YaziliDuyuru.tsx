@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 import Link from "next/link";
 import DuyuruSuresi from "@/components/DuyuruSuresi";
 import { anasayfaDuyurulari, duyuruAktif, getYazili, type SinavDuyurusu } from "@/lib/yazili";
-import { getDenemeler, denemePdfPath } from "@/lib/yazili-denemeler";
+import { getDenemeler, denemePdfPath, onerilenDeneme } from "@/lib/yazili-denemeler";
 
 // Dated callout for a grade's upcoming yazılı: points a reader of a lesson, a
 // soru tipleri page or the homepage at the practice exams, which otherwise sit
@@ -24,8 +24,8 @@ export default async function YaziliDuyuru({ duyuru }: { duyuru: SinavDuyurusu }
   if (!duyuruAktif(duyuru)) return null;
   const { slug, baslik, biter } = duyuru;
   const denemeler = getDenemeler(slug);
-  if (denemeler.length === 0) return null;
-  const ilk = denemeler[0];
+  const onerilen = onerilenDeneme(slug);
+  if (!onerilen) return null;
   await bitinceYenile(biter);
 
   return (
@@ -34,14 +34,14 @@ export default async function YaziliDuyuru({ duyuru }: { duyuru: SinavDuyurusu }
         <div className="sd-text">
           <p className="sd-title">{baslik}</p>
           <p className="sd-sub">
-            {denemeler.length} ücretsiz deneme · her biri {ilk.sorular.length} açık uçlu soru · adım adım çözümlü
+            {denemeler.length} ücretsiz deneme · her biri {onerilen.sorular.length} açık uçlu soru · adım adım çözümlü
           </p>
         </div>
         <div className="sd-links">
-          <Link className="btn btn-primary" href={`/yazili-sinavlar/${slug}/deneme-${ilk.no}`}>
+          <Link className="btn btn-primary" href={`/yazili-sinavlar/${slug}/deneme-${onerilen.no}`}>
             Denemeyi çöz
           </Link>
-          <a className="btn btn-ghost" href={denemePdfPath(slug, ilk.no)} download>
+          <a className="btn btn-ghost" href={denemePdfPath(slug, onerilen.no)} download>
             PDF indir
           </a>
           <Link className="sd-more" href={`/yazili-sinavlar/${slug}`}>
