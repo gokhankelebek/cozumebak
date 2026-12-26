@@ -18,6 +18,8 @@ export interface DenemeSoru {
   sekil?: Sekil;
   /** Blank squared coordinate plane printed under the question for the student to draw on (integer window). */
   izgara?: { x: [number, number]; y: [number, number]; /** axis names, default x and y (e.g. ["t (dk)", "Konum (m)"]) */ adlar?: [string, string] };
+  /** Height of the printed answer space in mm, when the standard one (30, student PDF 27) is too small. */
+  bosluk?: number;
   cozum: string[];
   /** Figure printed in the answer key (the graph the student was asked to draw). Reviewed on /dev/sekiller. */
   cozumSekli?: Sekil;
@@ -34,6 +36,12 @@ export interface Deneme {
   etiket?: string;
   /** Extra instruction line printed under the standard one on the exam paper. */
   not?: string;
+  /**
+   * Set only on the deneme that follows MEB's official distribution table: makes
+   * it the grade's recommended one (callout link, badge on the class page). The
+   * text is shown on the deneme's own page in place of the grade's `denemeNotu`.
+   */
+  resmiTabloNotu?: string;
   /** Önerilen süre, dakika. */
   sure: number;
   sorular: DenemeSoru[];
@@ -594,6 +602,214 @@ export const DENEMELER: Record<string, Deneme[]> = {
           ],
           cevap: "a) En az 27 öğrenci · b) 27, 28, 29, 30, 31, 32; 27 öğrenciyle biletlerden sonra 3645 TL kalır ve yeter, 26 öğrenciyle 3510 TL kalır ve yetmez",
           puanlama: "Eşitsizlik (3), alt sınır (2), olası sayılar (2), iki değerin kontrolü (3).",
+        },
+      ],
+    },
+    {
+      no: 5,
+      etiket: "Kılavuz Dağılımı",
+      not: "Grafiklerde eksenleri ve önemli noktaları belirtiniz. Özgün çalışmadır. Resmî MEB sınavı değildir.",
+      resmiTabloNotu:
+        "Bu denemede her konudan gelen soru sayısı, MEB'in kılavuzundaki konu–soru dağılım tablosuna uyar. Soruları MEB değil, çözümebak hazırladı. Kılavuz hangi konunun 10, hangisinin 15 puan olduğunu söylemiyor; buradaki puanları biz seçtik.",
+      sure: 40,
+      sorular: [
+        {
+          puan: 10,
+          konu: "Sayı kümelerinin özellikleri",
+          cikti: "MAT.9.1.3",
+          soru: "a) $a$ ve $b$ rasyonel sayılar, $a < b$ ve $c = \\dfrac{a + 2b}{3}$ olsun. $c$'nin rasyonel sayı olduğunu ve $a < c < b$ eşitsizliğini sağladığını gösteriniz. b) Defne, “$a$ ve $b$ tam sayı ve $a < b$ ise $a^2 < b^2$ olur.” diyor. Defne'nin iddiasını bir karşıt örnekle çürütünüz.",
+          bosluk: 50,
+          cozum: [
+            "a) Rasyonel sayılar kümesi toplamaya ve çarpmaya göre kapalıdır. $b$ rasyonel olduğundan $2b$, $a$ ile $2b$ rasyonel olduğundan $a + 2b$ rasyoneldir.",
+            "a) $c = \\dfrac{1}{3} \\cdot (a + 2b)$ de iki rasyonel sayının çarpımıdır; öyleyse $c$ rasyoneldir.",
+            "a) $c$'nin $a$'dan büyük olduğunu göstermek için farka bak: $c - a = \\dfrac{a + 2b - 3a}{3} = \\dfrac{2(b - a)}{3}$. $a < b$ olduğundan $b - a > 0$'dır; fark pozitiftir, yani $a < c$.",
+            "a) $c$'nin $b$'den küçük olduğunu göstermek için öteki farka bak: $b - c = \\dfrac{3b - a - 2b}{3} = \\dfrac{b - a}{3}$. Bu fark da pozitiftir, yani $c < b$.",
+            "a) İkisi birlikte $a < c < b$ verir. $a$ ve $b$ yerine belirli sayılar koymadığın için bu, bütün $a < b$ rasyonel sayıları için geçerli bir ispattır.",
+            "b) Negatif bir sayı dene: $a = -5$ ve $b = 2$ tam sayıdır ve $-5 < 2$'dir.",
+            "b) Kareleri: $(-5)^2 = 25$ ve $2^2 = 4$. $25 < 4$ yanlıştır. Koşul sağlandı ama sonuç sağlanmadı; tek karşıt örnek iddiayı çürütmeye yeter.",
+          ],
+          cevap: "a) $c = \\dfrac{1}{3}(a + 2b)$ rasyoneldir; $c - a = \\dfrac{2(b - a)}{3} > 0$ ve $b - c = \\dfrac{b - a}{3} > 0$ olduğundan $a < c < b$ · b) Örneğin $a = -5$, $b = 2$: $-5 < 2$ ama $25 > 4$; iddia yanlıştır (koşulu sağlayan başka bir karşıt örnek de olur)",
+          puanlama: "$c$'nin rasyonel olduğu (3), $a < c$ (2), $c < b$ (2), karşıt örnek ve çıkarım (3).",
+        },
+        {
+          puan: 10,
+          konu: "İşlem özelliklerini cebirsel ifade etme",
+          cikti: "MAT.9.1.4",
+          soru: "a) “Gerçek sayılarda çarpma işleminin çıkarma işlemi üzerine dağılma özelliği vardır.” önermesini sembolik dille, “$\\forall a \\in \\mathbb{R}$ için $a + (-a) = 0$” önermesini sözel dille yazınız. b) Kerem, $x \\cdot (x - 7) = 3 \\cdot (x - 7)$ eşitliğinin iki tarafını $x - 7$ ile bölüp yalnızca $x = 3$ sonucunu buluyor. Dağılma özelliğinden ve “$a \\cdot b = 0$ ise $a = 0$ veya $b = 0$” önermesinden yararlanarak eşitliği sağlayan bütün gerçek sayıları bulunuz. Kerem'in hatasını açıklayınız.",
+          bosluk: 55,
+          cozum: [
+            "a) Özellik bütün gerçek sayılar için geçerlidir, bu yüzden “her” niceleyicisini kullan: $\\forall a, b, c \\in \\mathbb{R}$ için $a \\cdot (b - c) = a \\cdot b - a \\cdot c$.",
+            "a) $-a$, $a$'nın toplama işlemine göre tersidir. Sözel dille: “Her gerçek sayının, toplama işlemine göre tersi ile toplamı $0$'dır.”",
+            "b) Bölmek yerine bütün terimleri bir tarafa topla: $x \\cdot (x - 7) - 3 \\cdot (x - 7) = 0$.",
+            "b) $x - 7$ iki terimde de çarpandır. Dağılma özelliğini tersten kullan: $(x - 3) \\cdot (x - 7) = 0$.",
+            "b) Çarpım $0$ olduğundan çarpanlardan en az biri $0$'dır: $x - 3 = 0$ veya $x - 7 = 0$. Buradan $x = 3$ veya $x = 7$ çıkar.",
+            "b) Kontrol: $x = 3$ için iki taraf da $3 \\cdot (-4) = -12$; $x = 7$ için iki taraf da $0$ olur.",
+            "b) Kerem'in hatası: $x = 7$ iken $x - 7 = 0$'dır ve sıfıra bölme tanımsızdır. $x - 7$ ile bölmek ancak $x \\ne 7$ iken yapılabilir. Kerem $x = 7$ durumunu ayrıca incelemediği için bu çözümü kaybetmiştir.",
+          ],
+          cevap: "a) $\\forall a, b, c \\in \\mathbb{R}$ için $a \\cdot (b - c) = a \\cdot b - a \\cdot c$; “Her gerçek sayının, toplama işlemine göre tersi ile toplamı $0$'dır.” · b) $x = 3$ ve $x = 7$; Kerem, $x = 7$ iken $0$ olan $x - 7$ ile bölerek $x = 7$ çözümünü kaybetmiştir",
+          puanlama: "Sembolik ifade (2), sözel ifade (2), çarpım biçimi (2), iki çözüm (2), hatanın açıklaması (2).",
+        },
+        {
+          puan: 15,
+          konu: "Doğrusal fonksiyonlar",
+          cikti: "MAT.9.2.1",
+          soru: "Gerçek sayılarda tanımlı $f(x) = x$ ve $g(x) = \\dfrac{1}{2} \\cdot f(x + 4) - 3$ fonksiyonları veriliyor. a) $g$ fonksiyonunun kuralını $g(x) = cx + d$ biçiminde yazınız. $f$'nin grafiğinden $g$'nin grafiğine hangi dönüşümlerle geçildiğini açıklayınız. b) $g$'nin grafiğini, eksenleri kestiği noktaları belirterek aşağıdaki koordinat sisteminde çiziniz. c) $g$'nin sıfırını, pozitif olduğu aralığı ve negatif olduğu aralığı yazınız.",
+          izgara: { x: [-4, 6], y: [-4, 4] },
+          bosluk: 70,
+          cozum: [
+            "a) $f$ her sayıyı kendisiyle eşler: $f(x + 4) = x + 4$.",
+            "a) Yerine koy ve parantezi aç: $g(x) = \\dfrac{1}{2}(x + 4) - 3 = \\dfrac{1}{2}x + 2 - 3 = \\dfrac{1}{2}x - 1$.",
+            "a) Dönüşümleri sade kuraldan oku. Önce her $x$, kendisinin $\\dfrac{1}{2}$ katıyla eşlenir: $y = \\dfrac{1}{2}x$. Sonra bu grafik $y$ ekseni boyunca negatif yönde $1$ birim ötelenir.",
+            "b) $y$ eksenini kestiği nokta: $g(0) = -1$, yani $(0, -1)$.",
+            "b) $x$ eksenini kestiği nokta: $\\dfrac{1}{2}x - 1 = 0 \\Rightarrow \\dfrac{1}{2}x = 1 \\Rightarrow x = 2$, yani $(2, 0)$. Bu iki noktadan geçen doğruyu çiz.",
+            "b) Kontrol için bir nokta daha: $g(6) = 3 - 1 = 2$. Doğru $(6, 2)$ noktasından da geçer.",
+            "c) Sıfırı b maddesinde bulduğun $x = 2$'dir.",
+            "c) $x$'in katsayısı $\\dfrac{1}{2} > 0$ olduğundan $g$ artandır: $2$'nin solunda negatif, sağında pozitiftir. Pozitif olduğu aralık $(2, \\infty)$, negatif olduğu aralık $(-\\infty, 2)$. $g(2) = 0$ olduğundan $2$ iki aralıkta da yoktur.",
+          ],
+          cozumSekli: {
+            aciklama: "g(x) = x/2 − 1 doğrusu: (0, −1) ve (2, 0) noktalarından geçen, soldan sağa yükselen doğru",
+            boyut: [320, 270],
+            eksen: { x: [-4.6, 6.6], y: [-4.6, 4.6] },
+            noktalar: { A: [0, -1], B: [2, 0] },
+            egriler: [{ f: (x) => x / 2 - 1, x: [-4, 6], vurgu: true, metin: "g", metinX: 5, metinYonu: 120 }],
+            isaretli: ["A", "B"],
+            etiketMetni: { A: "(0, −1)", B: "(2, 0)" },
+            etiketYonu: { A: 315, B: 120 },
+          },
+          cevap: "a) $g(x) = \\dfrac{1}{2}x - 1$; önce her $x$, $\\dfrac{1}{2}$ katıyla eşlenir, sonra grafik $y$ ekseni boyunca negatif yönde $1$ birim ötelenir · b) $(0, -1)$ ve $(2, 0)$ noktalarından geçen doğru · c) Sıfırı $x = 2$; $(2, \\infty)$ aralığında pozitif, $(-\\infty, 2)$ aralığında negatif",
+          puanlama: "Kural (3), dönüşümler (3), grafik ve eksenleri kestiği noktalar (5), sıfır (1), işaret (3). Dönüşümleri verilen yazılıştan okuyan (4 birim sola öteleme, $\\dfrac{1}{2}$ ile çarpma, 3 birim aşağı öteleme) doğru açıklama da tam puan alır.",
+        },
+        {
+          puan: 15,
+          konu: "Doğrusal fonksiyonlar",
+          cikti: "MAT.9.2.1",
+          soru: "Aşağıda, tanım kümesi $(-4, 2]$ olan doğrusal $f$ fonksiyonunun grafiği verilmiştir. a) $f$ fonksiyonunun kuralını yazınız. b) $f$'nin görüntü kümesini, pozitif olduğu aralığı ve negatif olduğu aralığı yazınız. c) $f$'nin en büyük değeri ve en küçük değeri var mıdır? Varsa bu değeri ve hangi $x$ için alındığını, yoksa nedenini yazınız.",
+          sekil: {
+            aciklama: "Koordinat düzleminde (−4, 3) noktasından (2, −6) noktasına inen doğru parçası; (−4, 3) ucu boş nokta, (2, −6) ucu dolu nokta",
+            boyut: [250, 300],
+            eksen: { x: [-5.4, 3.8], y: [-7.6, 4.6] },
+            noktalar: { A: [-4, 3], B: [2, -6] },
+            dogrular: [{ p: ["A", "B"], vurgu: true }],
+            isaretli: ["B"],
+            bosNoktalar: ["A"],
+            etiketMetni: { A: "(−4, 3)", B: "(2, −6)" },
+            etiketYonu: { A: 45, B: 270 },
+          },
+          bosluk: 88,
+          cozum: [
+            "a) Eğimi iki uçtan bul: $\\dfrac{-6 - 3}{2 - (-4)} = \\dfrac{-9}{6} = -\\dfrac{3}{2}$. $(-4, 3)$ grafiğe ait değildir, ama grafiği taşıyan doğrunun üzerindedir; eğim için kullanabilirsin.",
+            "a) $f(x) = -\\dfrac{3}{2}x + b$ yaz ve $(2, -6)$ noktasını yerine koy: $-6 = -3 + b \\Rightarrow b = -3$. Kural: $f(x) = -\\dfrac{3}{2}x - 3$.",
+            "b) Eğim negatif olduğundan $f$ azalandır. $x$, $-4$'ten (hariç) $2$'ye (dâhil) giderken değerler $3$'ten (hariç) $-6$'ya (dâhil) iner. Görüntü kümesi $[-6, 3)$.",
+            "b) Sıfırı: $-\\dfrac{3}{2}x - 3 = 0 \\Rightarrow -\\dfrac{3}{2}x = 3 \\Rightarrow x = -2$.",
+            "b) $f$ azalan olduğundan $-2$'nin solunda pozitif, sağında negatiftir. Tanım kümesini de hesaba kat: pozitif olduğu aralık $(-4, -2)$, negatif olduğu aralık $(-2, 2]$.",
+            "c) En küçük değer vardır: $2$ tanım kümesindedir, $f(2) = -6$'dır ve öteki değerler $-6$'dan büyüktür. En küçük değer $-6$'dır, $x = 2$ için alınır.",
+            "c) En büyük değer yoktur. $3$ değeri yalnızca $x = -4$ için çıkardı, ama $-4$ tanım kümesinde değildir. Tanım kümesinden hangi $x$'i seçersen seç, $-4$ ile o $x$ arasında başka bir sayı vardır ve $f$ azalan olduğundan orada daha büyük bir değer alır.",
+          ],
+          cevap: "a) $f(x) = -\\dfrac{3}{2}x - 3$ · b) Görüntü kümesi $[-6, 3)$; $(-4, -2)$ aralığında pozitif, $(-2, 2]$ aralığında negatif · c) En küçük değer $-6$'dır, $x = 2$ için alınır; en büyük değer yoktur, çünkü $x = -4$ tanım kümesinde değildir",
+          puanlama: "Kural (5), görüntü kümesi (3), işaret aralıkları (3), en küçük değer (2), en büyük değerin olmadığını gerekçelendirme (2).",
+        },
+        {
+          puan: 10,
+          konu: "Doğrusal fonksiyonlar",
+          cikti: "MAT.9.2.1",
+          soru: "Gerçek sayılarda tanımlı $h(x) = ax + b$ fonksiyonunda $a < 0$ ve $h(5) = 0$'dır. a) $x_1 < x_2$ koşulunu sağlayan her $x_1, x_2$ gerçek sayısı için $h(x_1) > h(x_2)$ olduğunu gösteriniz. b) $h(-2) \\cdot h(9)$ çarpımının ve $b$ sayısının işaretini, $a$ ve $b$ yerine sayı seçmeden gerekçeleriyle belirleyiniz.",
+          bosluk: 65,
+          cozum: [
+            "a) İki değerin farkına bak: $h(x_1) - h(x_2) = (ax_1 + b) - (ax_2 + b) = a(x_1 - x_2)$.",
+            "a) $x_1 < x_2$ olduğundan $x_1 - x_2 < 0$'dır; $a < 0$ da verilmiştir. İki negatif sayının çarpımı pozitiftir: $a(x_1 - x_2) > 0$.",
+            "a) Fark pozitif olduğundan $h(x_1) > h(x_2)$. Yani $h$ azalandır.",
+            "b) $-2 < 5$ ve $h$ azalan olduğundan $h(-2) > h(5) = 0$: $h(-2)$ pozitiftir.",
+            "b) $5 < 9$ olduğundan $h(5) > h(9)$, yani $h(9) < 0$: $h(9)$ negatiftir.",
+            "b) Pozitif bir sayı ile negatif bir sayının çarpımı negatiftir: $h(-2) \\cdot h(9) < 0$.",
+            "b) $h(0) = a \\cdot 0 + b = b$'dir. $0 < 5$ olduğundan $h(0) > h(5) = 0$, yani $b > 0$.",
+          ],
+          cevap: "a) $h(x_1) - h(x_2) = a(x_1 - x_2) > 0$ olduğundan $h(x_1) > h(x_2)$ · b) $h(-2) \\cdot h(9) < 0$ (negatif), $b > 0$ (pozitif)",
+          puanlama: "Farkı yazma (2), farkın işareti ve sonuç (3), çarpımın işareti (3), $b$'nin işareti (2).",
+        },
+        {
+          puan: 15,
+          konu: "Mutlak değer fonksiyonu",
+          cikti: "MAT.9.2.2",
+          soru: "Gerçek sayılarda tanımlı $m(x) = -|2x + 2| + 6$ fonksiyonu veriliyor. a) $m$ fonksiyonunu parçalı gösterimle yazınız. b) $m$'nin grafiğini, eksenleri kestiği noktaları belirterek aşağıdaki koordinat sisteminde çiziniz. c) $m$'nin maksimum noktasını, görüntü kümesini, artan olduğu aralığı ve azalan olduğu aralığı yazınız.",
+          izgara: { x: [-6, 4], y: [-3, 7] },
+          bosluk: 95,
+          cozum: [
+            "a) Mutlak değerin içini sıfır yap: $2x + 2 = 0 \\Rightarrow x = -1$. $x < -1$ için $2x + 2$ negatiftir.",
+            "a) $x < -1$ için $|2x + 2| = -2x - 2$ olur: $m(x) = -(-2x - 2) + 6 = 2x + 8$.",
+            "a) $x \\ge -1$ için $|2x + 2| = 2x + 2$ olur: $m(x) = -(2x + 2) + 6 = -2x + 4$.",
+            "a) Parçalı gösterim: $$m(x) = \\begin{cases} 2x + 8, & x < -1 \\\\ -2x + 4, & x \\ge -1 \\end{cases}$$",
+            "b) Grafiğin kırıldığı nokta: $m(-1) = -0 + 6 = 6$, yani $(-1, 6)$.",
+            "b) $x$ eksenini kestiği noktalar: $2x + 8 = 0 \\Rightarrow x = -4$ ($-4 < -1$, uygun) ve $-2x + 4 = 0 \\Rightarrow x = 2$ ($2 \\ge -1$, uygun). Noktalar $(-4, 0)$ ve $(2, 0)$.",
+            "b) $y$ eksenini kestiği nokta: $m(0) = -|2| + 6 = 4$, yani $(0, 4)$. $(-1, 6)$'dan başlayıp bir yanda $(-4, 0)$'dan, öteki yanda $(0, 4)$ ve $(2, 0)$'dan geçen iki kolu çiz. Baştaki eksi yüzünden ters V çıkar.",
+            "c) $-|2x + 2| \\le 0$ olduğundan $m(x) \\le 6$'dır ve $m(-1) = 6$. Maksimum noktası $(-1, 6)$, görüntü kümesi $(-\\infty, 6]$.",
+            "c) Grafik $x = -1$'e kadar yükselir, sonra alçalır: $(-\\infty, -1]$ için artan, $[-1, \\infty)$ için azalan.",
+          ],
+          cozumSekli: {
+            aciklama: "m(x) = −|2x + 2| + 6 grafiği: maksimum noktası (−1, 6); x eksenini (−4, 0) ve (2, 0), y eksenini (0, 4) noktasında kesen ters V",
+            boyut: [310, 310],
+            eksen: { x: [-6.6, 4.8], y: [-3.6, 7.8] },
+            noktalar: { T: [-1, 6], P: [-4, 0], Q: [2, 0], R: [0, 4] },
+            egriler: [{ f: (x) => -Math.abs(2 * x + 2) + 6, x: [-5.5, 3.5], vurgu: true }],
+            isaretli: ["T", "P", "Q", "R"],
+            etiketMetni: { T: "(−1, 6)", P: "(−4, 0)", Q: "(2, 0)", R: "(0, 4)" },
+            etiketYonu: { T: 150, P: 135, Q: 45, R: 20 },
+          },
+          cevap: "a) $x < -1$ için $m(x) = 2x + 8$, $x \\ge -1$ için $m(x) = -2x + 4$ · b) $(-4, 0)$, $(2, 0)$ ve $(0, 4)$ noktalarından geçen, kırılma noktası $(-1, 6)$ olan ters V · c) Maksimum noktası $(-1, 6)$; görüntü kümesi $(-\\infty, 6]$; $(-\\infty, -1]$ için artan, $[-1, \\infty)$ için azalan",
+          puanlama: "Parçalı gösterim (4), grafik ve eksenleri kestiği noktalar (5), maksimum noktası (2), görüntü kümesi (2), artan ve azalan aralıklar (2).",
+        },
+        {
+          puan: 15,
+          konu: "Denklem ve eşitsizlik problemleri",
+          cikti: "MAT.9.2.3",
+          soru: "Grafik, aynı anda izlenmeye başlanan A ve B sıcak hava balonlarının yerden yüksekliklerinin 12 dakika boyunca zamana göre doğrusal değişimini göstermektedir. $t$ dakika sonra A balonunun yüksekliği $f(t)$, B balonunun yüksekliği $g(t)$ metredir. a) $f$ ve $g$ fonksiyonlarının kurallarını yazınız. b) Balonların kaçıncı dakikada aynı yükseklikte olduğunu denklem kurarak bulunuz. Bu yükseklik kaç metredir? c) A balonunun B balonundan daha yüksekte olduğu zaman aralığını eşitsizlik kurarak bulunuz. Bulduğunuz aralığın grafikte nasıl görüldüğünü açıklayınız.",
+          sekil: {
+            aciklama: "Zaman (dakika) ile yükseklik (metre) grafiği. A balonu: düşey ekseni 840'ta, yatay ekseni 12'de kesen, alçalan doğru parçası. B balonu: orijinden başlayıp 12. dakikada 600 metreye yükselen doğru parçası",
+            boyut: [320, 240],
+            // Düşey eksende 1 birim 100 metredir; etiketler gerçek değerleri yazar.
+            eksen: { x: [-0.8, 15.6], y: [-0.8, 10], adlar: ["t (dk)", "Yükseklik (m)"] },
+            noktalar: { P: [0, 8.4], Q: [12, 0], R: [12, 6], S: [0, 6] },
+            dogrular: [
+              { p: ["S", "R"], kesik: true },
+              { p: ["R", "Q"], kesik: true },
+            ],
+            egriler: [
+              { f: (x) => 8.4 - 0.7 * x, x: [0, 12], vurgu: true, metin: "A", metinX: 1.6, metinYonu: 45, duz: true },
+              { f: (x) => 0.5 * x, x: [0, 12], vurgu: true, metin: "B", metinX: 9.8, metinYonu: 300, duz: true },
+            ],
+            isaretli: ["P", "Q", "R"],
+            gizli: ["R"],
+            etiketMetni: { P: "840", Q: "12", S: "600" },
+            etiketYonu: { P: 180, Q: 270, S: 180 },
+          },
+          bosluk: 65,
+          cozum: [
+            "a) A balonu $840$ m yükseklikten başlar ve 12. dakikada yere iner. Dakikadaki değişim: $\\dfrac{0 - 840}{12 - 0} = -70$. Kural: $f(t) = 840 - 70t$.",
+            "a) B balonu yerden, yani $0$ m'den başlar ve 12. dakikada $600$ m'ye çıkar. Dakikadaki değişim: $\\dfrac{600 - 0}{12 - 0} = 50$. Kural: $g(t) = 50t$. İki fonksiyonun da tanım kümesi $[0, 12]$'dir.",
+            "b) Yükseklikler eşit olsun: $840 - 70t = 50t \\Rightarrow 840 = 120t \\Rightarrow t = 7$.",
+            "b) Yükseklik: $g(7) = 50 \\cdot 7 = 350$ m. Kontrol: $f(7) = 840 - 490 = 350$ m.",
+            "c) A daha yüksekte olsun: $f(t) > g(t) \\Rightarrow 840 - 70t > 50t \\Rightarrow 840 > 120t \\Rightarrow t < 7$.",
+            "c) İzleme $t = 0$'da başladığından $0 \\le t < 7$ olur: aralık $[0, 7)$'dir. $t = 7$'de yükseklikler eşit olduğu için $7$ hariçtir.",
+            "c) Grafikte: iki doğru parçası $(7, 350)$ noktasında kesişir. Bu noktanın solunda A'nın grafiği B'nin grafiğinin üstündedir; $[0, 7)$ bu kısma karşılık gelir.",
+          ],
+          cevap: "a) $f(t) = 840 - 70t$, $g(t) = 50t$ ($0 \\le t \\le 12$) · b) 7. dakikada, 350 metrede · c) $[0, 7)$; grafikte kesişim noktasının solunda A'nın grafiği B'ninkinin üstündedir",
+          puanlama: "İki kural (6), denklem ve süre (3), yükseklik (1), eşitsizlik ve aralık (3), grafikle yorum (2).",
+        },
+        {
+          puan: 10,
+          konu: "Denklem ve eşitsizlik problemleri",
+          cikti: "MAT.9.2.3",
+          soru: "Bir otelde kullanılan robot süpürge işe başladığında bataryası $\\%96$ doludur. Odalar eş büyüklüktedir ve temizlenen her odada batarya 7 yüzde puanı azalmaktadır. Robot hiçbir odayı yarım bırakmaz ve bataryası $\\%20$'nin altına düşmeden şarja döner. a) $n$ oda temizlendikten sonra bataryanın yüzde kaç dolu olduğunu veren $K$ fonksiyonunun kuralını yazınız. b) Robotun şarja dönmeden en çok kaç oda temizleyebileceğini eşitsizlik kurarak bulunuz. c) Robot her şarjdan sonra işe yine $\\%96$ batarya ile başlıyor. 24 odanın tamamını temizlemek için en az kaç kez işe başlaması gerekir?",
+          bosluk: 42,
+          cozum: [
+            "a) Başlangıç değeri $96$, oda başına değişim $-7$'dir: $K(n) = 96 - 7n$. Burada $n$ oda sayısıdır, yani doğal sayıdır.",
+            "b) “$\\%20$'nin altına düşmesin” demek $K(n) \\ge 20$ demektir: $96 - 7n \\ge 20 \\Rightarrow -7n \\ge -76$.",
+            "b) İki tarafı $-7$'ye böl; negatif sayıya bölündüğü için eşitsizlik yön değiştirir: $n \\le \\dfrac{76}{7}$.",
+            "b) $10 < \\dfrac{76}{7} < 11$'dir ve oda sayısı tam sayıdır. Robot en çok 10 oda temizler.",
+            "b) Kontrol: $K(10) = 96 - 70 = 26 \\ge 20$; $K(11) = 96 - 77 = 19 < 20$.",
+            "c) Robot bir başlayışta en çok 10 oda temizler. İki başlayışta en çok $2 \\cdot 10 = 20$ oda biter; $20 < 24$ olduğundan yetmez. Üç başlayışta $3 \\cdot 10 = 30 \\ge 24$ olduğundan yeter. En az 3 kez başlaması gerekir.",
+          ],
+          cevap: "a) $K(n) = 96 - 7n$ · b) En çok 10 oda · c) En az 3 kez",
+          puanlama: "Kural (2), eşitsizlik (2), çözüm (2), tam sayı yorumu (2), 24 oda için sonuç (2).",
         },
       ],
     },
@@ -1371,6 +1587,12 @@ export function getDenemeler(slug: string): Deneme[] {
 
 export function getDeneme(slug: string, no: number): Deneme | undefined {
   return getDenemeler(slug).find((d) => d.no === no);
+}
+
+/** The deneme to send a student to first: the one that follows the official table, else the first. */
+export function onerilenDeneme(slug: string): Deneme | undefined {
+  const denemeler = getDenemeler(slug);
+  return denemeler.find((d) => d.resmiTabloNotu) ?? denemeler[0];
 }
 
 /** Public path of the generated PDF. */

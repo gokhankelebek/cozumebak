@@ -65,6 +65,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
                 <span className="yd-ad">
                   Deneme {d.no}
                   {d.etiket && <span className="yd-meta">{d.etiket}</span>}
+                  {d.resmiTabloNotu && <span className="yk-soon-badge yd-rozet">Resmî soru dağılımına göre</span>}
                 </span>
                 <span className="yd-links">
                   <Link className="btn btn-primary" href={`/yazili-sinavlar/${slug}/deneme-${d.no}`}>
@@ -264,6 +265,7 @@ export default function YaziliSinav({ slug }: { slug: string }) {
                   <span className="yd-meta">
                     {d.etiket ? `${d.etiket} · ` : ""}{d.sorular.length} soru · 100 puan · {d.sure} dk
                   </span>
+                  {d.resmiTabloNotu && <span className="yk-soon-badge yd-rozet">Resmî soru dağılımına göre</span>}
                 </span>
                 <span className="yd-links">
                   <a className="btn btn-primary" href={denemePdfPath(slug, d.no)} download>

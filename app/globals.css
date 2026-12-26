@@ -1038,7 +1038,7 @@ section[id]{scroll-margin-top:90px}
   .deneme .dk{border:0;border-radius:0;padding:0;margin:0;font-size:11pt}
   .deneme .dk-brand{color:#333}
   .deneme .dk-soru{font-size:11.5pt}
-  .deneme .dk-bosluk{height:30mm}
+  .deneme .dk-bosluk{height:var(--bosluk,30mm)}
   .deneme .dk-not{font-size:9pt;margin-top:6px}
   .deneme .dk-head{padding-bottom:8px;margin-bottom:12px}
   .deneme .dk-fields{margin-top:10px;font-size:9.5pt}
@@ -1048,7 +1048,7 @@ section[id]{scroll-margin-top:90px}
   /* student copy: no key, a QR code to the solutions after the last question */
   #ogrenci:target .dk-key{display:none !important}
   #ogrenci:target .dk-qr{display:flex;align-items:center;gap:4mm;border-top:1px solid #999;padding-top:1.5mm;margin-top:1mm;break-inside:avoid}
-  #ogrenci:target .dk-bosluk{height:27mm}
+  #ogrenci:target .dk-bosluk{height:var(--bosluk,27mm)}
   .dk-qr img{width:21mm;height:21mm}
   .dk-qr p{margin:0;font-size:9pt;line-height:1.4;color:#222}
   .deneme .dk-cozumler ol li,.deneme .dk-cevap{font-size:10.5pt}
@@ -1062,6 +1062,7 @@ section[id]{scroll-margin-top:90px}
 .yazili-deneme-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--paper-2)}
 .yazili-deneme-list .yd-ad{font-family:var(--serif);font-weight:600;font-size:1.12rem;display:flex;flex-direction:column;gap:2px}
 .yazili-deneme-list .yd-meta{font-family:var(--sans);font-weight:400;font-size:.88rem;color:var(--ink-soft)}
+.yazili-deneme-list .yd-rozet{align-self:flex-start;margin-top:4px;color:var(--coral-deep);border-color:var(--coral)}
 .yazili-deneme-list .yd-links{display:flex;flex-wrap:wrap;gap:8px}
 .ys-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2)}
 .ys-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.98rem}
