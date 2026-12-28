@@ -45,7 +45,9 @@ Bir kümedeki herhangi iki eleman bir işleme girdiğinde sonuç yine o kümenin
 | Toplama | $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ |
 | Çıkarma | $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ |
 | Çarpma | $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ |
-| Bölme | Dördü de kapalı değildir |
+| Bölme (bölen $\ne 0$) | $\mathbb{Q}$, $\mathbb{R}$ |
+
+Bölmede bölen sıfırdan farklı olmalıdır. Bu koşulla iki rasyonel sayının bölümü rasyonel, iki gerçek sayının bölümü gerçektir. Sıfıra bölme ise tanımsızdır; bu nedenle bölme, $\mathbb{Q}$ veya $\mathbb{R}$ üzerinde her eleman çifti için tanımlı bir işlem değildir. Tanımsız olmak, kümenin dışında bir sonuç vermekle aynı şey değildir.
 
 Bu kümelerin elemanlarını [Kümeler ve Sayı Kümeleri](/konular/kumelerde-temel-kavramlar) dersinden hatırla.
 
@@ -53,7 +55,7 @@ Bu kümelerin elemanlarını [Kümeler ve Sayı Kümeleri](/konular/kumelerde-te
 
 <Soru>
 
-$\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$ ve $\mathbb{R}$ kümelerinden hangileri çıkarma işlemine göre, hangileri bölme işlemine göre kapalıdır? Kapalı olmayanlar için birer karşıt örnek veriniz.
+$\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$ ve $\mathbb{R}$ kümelerinden hangileri çıkarma işlemine göre, hangileri bölen sıfırdan farklı olmak şartıyla bölme işlemine göre kapalıdır? Kapalı olmayanlar için birer karşıt örnek veriniz. Sıfır bölenin neden ayrı ele alınması gerektiğini açıklayınız.
 
 </Soru>
 
@@ -61,10 +63,10 @@ $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$ ve $\mathbb{R}$ kümelerinden hangileri
 
 1. Çıkarma, $\mathbb{N}$: $5$ ve $9$ doğal sayıdır ama $5-9=-4$ doğal sayı değildir. $\mathbb{N}$ çıkarmaya göre kapalı değildir.
 2. Çıkarma, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$: iki tam sayının farkı tam sayı, iki rasyonel sayının farkı rasyonel sayı, iki gerçek sayının farkı gerçek sayıdır. Üçü de çıkarmaya göre kapalıdır.
-3. Bölme, $\mathbb{N}$ ve $\mathbb{Z}$: $3$ ve $8$ hem doğal sayı hem tam sayıdır; $3:8=\dfrac{3}{8}$ ise ne doğal sayıdır ne tam sayı. İkisi de bölmeye göre kapalı değildir.
-4. Bölme, $\mathbb{Q}$ ve $\mathbb{R}$: $6$ ve $0$ bu iki kümenin de elemanıdır; $6:0$ tanımsızdır, yani sonuç bu kümelerin bir elemanı olmaz. İkisi de bölmeye göre kapalı değildir.
+3. Bölme, $\mathbb{N}$ ve $\mathbb{Z}$: $3$ ve $8$ hem doğal sayı hem tam sayıdır; $3:8=\dfrac{3}{8}$ ise ne doğal sayıdır ne tam sayı. Bölen sıfırdan farklı olsa bile ikisi de bölmeye göre kapalı değildir.
+4. Bölme, $\mathbb{Q}$ ve $\mathbb{R}$: bölen sıfırdan farklı olduğunda iki rasyonel sayının bölümü rasyonel, iki gerçek sayının bölümü gerçektir. Örneğin rasyonel $a,b$ için $b\ne 0$ ise $a:b=a\cdot\dfrac{1}{b}$ yine rasyoneldir. $6:0$ ise tanımsızdır; bu bir küme dışı sonuç değildir. Bölme, iki kümede de her eleman çifti için tanımlı değildir.
 
-<Cevap>Çıkarmaya göre $\mathbb{Z}$, $\mathbb{Q}$ ve $\mathbb{R}$ kapalıdır, $\mathbb{N}$ kapalı değildir. Bölmeye göre dördü de kapalı değildir.</Cevap>
+<Cevap>Çıkarmaya göre $\mathbb{Z}$, $\mathbb{Q}$ ve $\mathbb{R}$ kapalıdır. Bölen sıfırdan farklıysa bölmeye göre $\mathbb{Q}$ ve $\mathbb{R}$ kapalıdır; $\mathbb{N}$ ve $\mathbb{Z}$ değildir. Sıfıra bölme hiçbirinde tanımlı değildir.</Cevap>
 
 </Cozum>
 
